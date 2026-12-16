@@ -131,6 +131,7 @@ All URIs are relative to *https://www.pidginhost.com*
 | [**CloudServersDetachIpv6Create**](CloudApi.md#cloudserversdetachipv6create) | **POST** /api/cloud/servers/{id}/detach-ipv6/ |  |
 | [**CloudServersList**](CloudApi.md#cloudserverslist) | **GET** /api/cloud/servers/ |  |
 | [**CloudServersModifyPackageCreate**](CloudApi.md#cloudserversmodifypackagecreate) | **POST** /api/cloud/servers/{id}/modify-package/ |  |
+| [**CloudServersMonitoringEventsList**](CloudApi.md#cloudserversmonitoringeventslist) | **GET** /api/cloud/servers/{id}/monitoring/events/ |  |
 | [**CloudServersMonitoringRetrieve**](CloudApi.md#cloudserversmonitoringretrieve) | **GET** /api/cloud/servers/{id}/monitoring/ |  |
 | [**CloudServersMonitoringUpdate**](CloudApi.md#cloudserversmonitoringupdate) | **PUT** /api/cloud/servers/{id}/monitoring/ |  |
 | [**CloudServersPartialUpdate**](CloudApi.md#cloudserverspartialupdate) | **PATCH** /api/cloud/servers/{id}/ |  |
@@ -4845,13 +4846,50 @@ Modify server package: downgrade available only for packages with the same disk 
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
+<a id="cloudserversmonitoringeventslist"></a>
+# **CloudServersMonitoringEventsList**
+> PaginatedMonitoringEventList CloudServersMonitoringEventsList (int id, int page = null)
+
+
+
+List this server's monitoring alerts, newest first.
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **id** | **int** | A unique integer value identifying this virtual machine. |  |
+| **page** | **int** | A page number within the paginated result set. | [optional]  |
+
+### Return type
+
+[**PaginatedMonitoringEventList**](PaginatedMonitoringEventList.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
 <a id="cloudserversmonitoringretrieve"></a>
 # **CloudServersMonitoringRetrieve**
 > ServerMonitoring CloudServersMonitoringRetrieve (int id)
 
 
 
-Show whether monitoring alerts are on for this server.
+Show whether monitoring alerts are on for this server and its usage alert thresholds.
 
 
 ### Parameters
@@ -4887,7 +4925,7 @@ Show whether monitoring alerts are on for this server.
 
 
 
-Turn monitoring alerts on or off. Only an active server can change it.
+Turn monitoring alerts on or off and set usage alert thresholds. Omitted thresholds stay as they are; turning monitoring off clears them. Only an active server can change it.
 
 
 ### Parameters

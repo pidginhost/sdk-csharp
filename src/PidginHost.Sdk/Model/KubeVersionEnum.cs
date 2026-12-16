@@ -27,20 +27,20 @@ using PidginHost.Sdk.Client;
 namespace PidginHost.Sdk.Model
 {
     /// <summary>
-    /// * &#x60;1.35.10&#x60; - 1.35.10 * &#x60;1.36.6&#x60; - 1.36.6
+    /// * &#x60;1.35.11&#x60; - 1.35.11 * &#x60;1.36.7&#x60; - 1.36.7
     /// </summary>
-    /// <value>* &#x60;1.35.10&#x60; - 1.35.10 * &#x60;1.36.6&#x60; - 1.36.6</value>
+    /// <value>* &#x60;1.35.11&#x60; - 1.35.11 * &#x60;1.36.7&#x60; - 1.36.7</value>
     public enum KubeVersionEnum
     {
         /// <summary>
-        /// Enum _13510 for value: 1.35.10
+        /// Enum _13511 for value: 1.35.11
         /// </summary>
-        _13510 = 1,
+        _13511 = 1,
 
         /// <summary>
-        /// Enum _1366 for value: 1.36.6
+        /// Enum _1367 for value: 1.36.7
         /// </summary>
-        _1366 = 2
+        _1367 = 2
     }
 
     /// <summary>
@@ -55,11 +55,11 @@ namespace PidginHost.Sdk.Model
         /// <returns></returns>
         public static KubeVersionEnum FromString(string value)
         {
-            if (value.Equals("1.35.10"))
-                return KubeVersionEnum._13510;
+            if (value.Equals("1.35.11"))
+                return KubeVersionEnum._13511;
 
-            if (value.Equals("1.36.6"))
-                return KubeVersionEnum._1366;
+            if (value.Equals("1.36.7"))
+                return KubeVersionEnum._1367;
 
             throw new NotImplementedException($"Could not convert value to type KubeVersionEnum: '{value}'");
         }
@@ -71,11 +71,11 @@ namespace PidginHost.Sdk.Model
         /// <returns></returns>
         public static KubeVersionEnum? FromStringOrDefault(string value)
         {
-            if (value.Equals("1.35.10"))
-                return KubeVersionEnum._13510;
+            if (value.Equals("1.35.11"))
+                return KubeVersionEnum._13511;
 
-            if (value.Equals("1.36.6"))
-                return KubeVersionEnum._1366;
+            if (value.Equals("1.36.7"))
+                return KubeVersionEnum._1367;
 
             return null;
         }
@@ -88,11 +88,11 @@ namespace PidginHost.Sdk.Model
         /// <exception cref="NotImplementedException"></exception>
         public static string ToJsonValue(KubeVersionEnum value)
         {
-            if (value == KubeVersionEnum._13510)
-                return "1.35.10";
+            if (value == KubeVersionEnum._13511)
+                return "1.35.11";
 
-            if (value == KubeVersionEnum._1366)
-                return "1.36.6";
+            if (value == KubeVersionEnum._1367)
+                return "1.36.7";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }

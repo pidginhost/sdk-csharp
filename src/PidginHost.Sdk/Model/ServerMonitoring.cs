@@ -35,10 +35,16 @@ namespace PidginHost.Sdk.Model
         /// Initializes a new instance of the <see cref="ServerMonitoring" /> class.
         /// </summary>
         /// <param name="enabled">Email the account when this server stops unexpectedly or its host stops responding. Free.</param>
+        /// <param name="cpuPercent">Email when CPU usage stays above this percent for 10 minutes. Null turns it off.</param>
+        /// <param name="ramPercent">Email when memory usage stays above this percent for 10 minutes. Null turns it off.</param>
+        /// <param name="netOutMbps">Email when outbound traffic stays above this many Mbps for 10 minutes. Null turns it off.</param>
         [JsonConstructor]
-        public ServerMonitoring(bool enabled)
+        public ServerMonitoring(bool enabled, Option<int?> cpuPercent = default, Option<int?> ramPercent = default, Option<int?> netOutMbps = default)
         {
             Enabled = enabled;
+            CpuPercentOption = cpuPercent;
+            RamPercentOption = ramPercent;
+            NetOutMbpsOption = netOutMbps;
             OnCreated();
         }
 
@@ -52,6 +58,48 @@ namespace PidginHost.Sdk.Model
         public bool Enabled { get; set; }
 
         /// <summary>
+        /// Used to track the state of CpuPercent
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<int?> CpuPercentOption { get; private set; }
+
+        /// <summary>
+        /// Email when CPU usage stays above this percent for 10 minutes. Null turns it off.
+        /// </summary>
+        /// <value>Email when CPU usage stays above this percent for 10 minutes. Null turns it off.</value>
+        [JsonPropertyName("cpu_percent")]
+        public int? CpuPercent { get { return this.CpuPercentOption.Value; } set { this.CpuPercentOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of RamPercent
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<int?> RamPercentOption { get; private set; }
+
+        /// <summary>
+        /// Email when memory usage stays above this percent for 10 minutes. Null turns it off.
+        /// </summary>
+        /// <value>Email when memory usage stays above this percent for 10 minutes. Null turns it off.</value>
+        [JsonPropertyName("ram_percent")]
+        public int? RamPercent { get { return this.RamPercentOption.Value; } set { this.RamPercentOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of NetOutMbps
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<int?> NetOutMbpsOption { get; private set; }
+
+        /// <summary>
+        /// Email when outbound traffic stays above this many Mbps for 10 minutes. Null turns it off.
+        /// </summary>
+        /// <value>Email when outbound traffic stays above this many Mbps for 10 minutes. Null turns it off.</value>
+        [JsonPropertyName("net_out_mbps")]
+        public int? NetOutMbps { get { return this.NetOutMbpsOption.Value; } set { this.NetOutMbpsOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -60,6 +108,9 @@ namespace PidginHost.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class ServerMonitoring {\n");
             sb.Append("  Enabled: ").Append(Enabled).Append("\n");
+            sb.Append("  CpuPercent: ").Append(CpuPercent).Append("\n");
+            sb.Append("  RamPercent: ").Append(RamPercent).Append("\n");
+            sb.Append("  NetOutMbps: ").Append(NetOutMbps).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -71,6 +122,42 @@ namespace PidginHost.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // CpuPercent (int) maximum
+            if (this.CpuPercentOption.IsSet && this.CpuPercentOption.Value > (int)100)
+            {
+                yield return new ValidationResult("Invalid value for CpuPercent, must be a value less than or equal to 100.", new [] { "CpuPercent" });
+            }
+
+            // CpuPercent (int) minimum
+            if (this.CpuPercentOption.IsSet && this.CpuPercentOption.Value < (int)50)
+            {
+                yield return new ValidationResult("Invalid value for CpuPercent, must be a value greater than or equal to 50.", new [] { "CpuPercent" });
+            }
+
+            // RamPercent (int) maximum
+            if (this.RamPercentOption.IsSet && this.RamPercentOption.Value > (int)100)
+            {
+                yield return new ValidationResult("Invalid value for RamPercent, must be a value less than or equal to 100.", new [] { "RamPercent" });
+            }
+
+            // RamPercent (int) minimum
+            if (this.RamPercentOption.IsSet && this.RamPercentOption.Value < (int)50)
+            {
+                yield return new ValidationResult("Invalid value for RamPercent, must be a value greater than or equal to 50.", new [] { "RamPercent" });
+            }
+
+            // NetOutMbps (int) maximum
+            if (this.NetOutMbpsOption.IsSet && this.NetOutMbpsOption.Value > (int)10000)
+            {
+                yield return new ValidationResult("Invalid value for NetOutMbps, must be a value less than or equal to 10000.", new [] { "NetOutMbps" });
+            }
+
+            // NetOutMbps (int) minimum
+            if (this.NetOutMbpsOption.IsSet && this.NetOutMbpsOption.Value < (int)1)
+            {
+                yield return new ValidationResult("Invalid value for NetOutMbps, must be a value greater than or equal to 1.", new [] { "NetOutMbps" });
+            }
+
             yield break;
         }
     }
@@ -108,6 +195,9 @@ namespace PidginHost.Sdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<bool?> enabled = default;
+            Option<int?> cpuPercent = default;
+            Option<int?> ramPercent = default;
+            Option<int?> netOutMbps = default;
 
             while (utf8JsonReader.Read())
             {
@@ -127,6 +217,15 @@ namespace PidginHost.Sdk.Model
                         case "enabled":
                             enabled = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
+                        case "cpu_percent":
+                            cpuPercent = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            break;
+                        case "ram_percent":
+                            ramPercent = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            break;
+                        case "net_out_mbps":
+                            netOutMbps = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            break;
                         default:
                             break;
                     }
@@ -139,7 +238,7 @@ namespace PidginHost.Sdk.Model
             if (enabled.IsSet && enabled.Value == null)
                 throw new JsonException("Property is not nullable for class ServerMonitoring: enabled.");
 
-            return new ServerMonitoring(enabled.Value!.Value!);
+            return new ServerMonitoring(enabled.Value!.Value!, cpuPercent, ramPercent, netOutMbps);
         }
 
         /// <summary>
@@ -165,6 +264,24 @@ namespace PidginHost.Sdk.Model
         public void WriteProperties(Utf8JsonWriter writer, ServerMonitoring serverMonitoring, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteBoolean("enabled", serverMonitoring.Enabled);
+
+            if (serverMonitoring.CpuPercentOption.IsSet)
+                if (serverMonitoring.CpuPercentOption.Value != null)
+                    writer.WriteNumber("cpu_percent", serverMonitoring.CpuPercentOption.Value!.Value);
+                else
+                    writer.WriteNull("cpu_percent");
+
+            if (serverMonitoring.RamPercentOption.IsSet)
+                if (serverMonitoring.RamPercentOption.Value != null)
+                    writer.WriteNumber("ram_percent", serverMonitoring.RamPercentOption.Value!.Value);
+                else
+                    writer.WriteNull("ram_percent");
+
+            if (serverMonitoring.NetOutMbpsOption.IsSet)
+                if (serverMonitoring.NetOutMbpsOption.Value != null)
+                    writer.WriteNumber("net_out_mbps", serverMonitoring.NetOutMbpsOption.Value!.Value);
+                else
+                    writer.WriteNull("net_out_mbps");
         }
     }
 }

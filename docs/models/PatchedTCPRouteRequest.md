@@ -1,5 +1,5 @@
 # PidginHost.Sdk.Model.PatchedTCPRouteRequest
-Serializer for TCPRoute resources with port validation.
+A Service route owns one public port for its protocol.
 
 ## Properties
 
@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | [optional] 
 **Namespace** | **string** |  | [optional] 
-**Port** | **int** | External port to expose (blocked: 22, 6443, 50000, 50001) | [optional] 
+**Port** | **int** | External port to expose and open on the public IP firewall | [optional] 
 **BackendServiceName** | **string** | Name of the backend Kubernetes Service | [optional] 
 **BackendServicePort** | **int** | Port of the backend Service | [optional] 
 **BackendNamespace** | **string** | Namespace of the backend Service | [optional] [default to "default"]

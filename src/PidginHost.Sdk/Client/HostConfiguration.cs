@@ -322,6 +322,11 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new LowBalanceSettingsRequestJsonConverter());
             _jsonOptions.Converters.Add(new ModeEnumJsonConverter());
             _jsonOptions.Converters.Add(new ModeEnumNullableJsonConverter());
+            _jsonOptions.Converters.Add(new MonitoringEventJsonConverter());
+            _jsonOptions.Converters.Add(new MonitoringEventKindEnumJsonConverter());
+            _jsonOptions.Converters.Add(new MonitoringEventKindEnumNullableJsonConverter());
+            _jsonOptions.Converters.Add(new MonitoringEventStateEnumJsonConverter());
+            _jsonOptions.Converters.Add(new MonitoringEventStateEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new NameserversUpdateRequestJsonConverter());
             _jsonOptions.Converters.Add(new NameserversUpdateResponseJsonConverter());
             _jsonOptions.Converters.Add(new NodeMetricsResponseJsonConverter());
@@ -371,6 +376,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new PaginatedInvoiceListListJsonConverter());
             _jsonOptions.Converters.Add(new PaginatedK8sPortForwardListJsonConverter());
             _jsonOptions.Converters.Add(new PaginatedLBFirewallRuleListJsonConverter());
+            _jsonOptions.Converters.Add(new PaginatedMonitoringEventListJsonConverter());
             _jsonOptions.Converters.Add(new PaginatedNodeOperationListJsonConverter());
             _jsonOptions.Converters.Add(new PaginatedOSImageListJsonConverter());
             _jsonOptions.Converters.Add(new PaginatedPoolRemovalJournalListJsonConverter());
@@ -554,6 +560,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new TierEnumJsonConverter());
             _jsonOptions.Converters.Add(new TierEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new ToggleAutoPaymentResponseJsonConverter());
+            _jsonOptions.Converters.Add(new ToggleCloudVMAccessRequestJsonConverter());
             _jsonOptions.Converters.Add(new ToggleCloudVMAccessResponseJsonConverter());
             _jsonOptions.Converters.Add(new ToggleInboundRequestJsonConverter());
             _jsonOptions.Converters.Add(new TransferRoDomainJsonConverter());

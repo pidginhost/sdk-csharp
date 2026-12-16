@@ -112,7 +112,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Update a contact on this domain using a saved DomainRegistrant.
+        /// Update a contact from a saved registrant. The current address must confirm email changes.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>
@@ -125,7 +125,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Update a contact on this domain using a saved DomainRegistrant.
+        /// Update a contact from a saved registrant. The current address must confirm email changes.
         /// </remarks>
         /// <param name="domain"></param>
         /// <param name="contactsUpdateRequest"></param>
@@ -2305,7 +2305,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorDomainDomainContactsCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, ContactsUpdateRequest contactsUpdateRequest);
 
         /// <summary>
-        ///  Update a contact on this domain using a saved DomainRegistrant.
+        ///  Update a contact from a saved registrant. The current address must confirm email changes.
         /// </summary>
         /// <param name="domain"></param>
         /// <param name="contactsUpdateRequest"></param>
@@ -2324,7 +2324,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Update a contact on this domain using a saved DomainRegistrant.
+        ///  Update a contact from a saved registrant. The current address must confirm email changes.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>

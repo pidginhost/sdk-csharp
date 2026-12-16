@@ -27,7 +27,7 @@ using PidginHost.Sdk.Client;
 namespace PidginHost.Sdk.Model
 {
     /// <summary>
-    /// Serializer for TCPRoute resources with port validation.
+    /// A Service route owns one public port for its protocol.
     /// </summary>
     public partial class TCPRoute : IValidatableObject
     {
@@ -36,7 +36,7 @@ namespace PidginHost.Sdk.Model
         /// </summary>
         /// <param name="id">id</param>
         /// <param name="name">name</param>
-        /// <param name="port">External port to expose (blocked: 22, 6443, 50000, 50001)</param>
+        /// <param name="port">External port to expose and open on the public IP firewall</param>
         /// <param name="backendServiceName">Name of the backend Kubernetes Service</param>
         /// <param name="backendServicePort">Port of the backend Service</param>
         /// <param name="statusMessage">statusMessage</param>
@@ -77,9 +77,9 @@ namespace PidginHost.Sdk.Model
         public string Name { get; set; }
 
         /// <summary>
-        /// External port to expose (blocked: 22, 6443, 50000, 50001)
+        /// External port to expose and open on the public IP firewall
         /// </summary>
-        /// <value>External port to expose (blocked: 22, 6443, 50000, 50001)</value>
+        /// <value>External port to expose and open on the public IP firewall</value>
         [JsonPropertyName("port")]
         public int Port { get; set; }
 

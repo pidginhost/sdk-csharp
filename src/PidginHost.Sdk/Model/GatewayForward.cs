@@ -38,7 +38,7 @@ namespace PidginHost.Sdk.Model
         /// <param name="protocol">protocol</param>
         /// <param name="publicPorts">publicPorts</param>
         /// <param name="target">target</param>
-        /// <param name="preserveClientIp">Always false: the target sees the gateway&#39;s address.</param>
+        /// <param name="preserveClientIp">True: the target sees the client&#39;s address. False: it sees the gateway&#39;s address.</param>
         /// <param name="enabled">enabled</param>
         /// <param name="comment">comment</param>
         /// <param name="changedRevision">changedRevision</param>
@@ -87,9 +87,9 @@ namespace PidginHost.Sdk.Model
         public GatewayForwardTarget Target { get; }
 
         /// <summary>
-        /// Always false: the target sees the gateway&#39;s address.
+        /// True: the target sees the client&#39;s address. False: it sees the gateway&#39;s address.
         /// </summary>
-        /// <value>Always false: the target sees the gateway&#39;s address.</value>
+        /// <value>True: the target sees the client&#39;s address. False: it sees the gateway&#39;s address.</value>
         [JsonPropertyName("preserve_client_ip")]
         public bool PreserveClientIp { get; }
 

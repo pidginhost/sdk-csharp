@@ -143,7 +143,7 @@ Manage your domains
 
 
 
-Update a contact on this domain using a saved DomainRegistrant.
+Update a contact from a saved registrant. The current address must confirm email changes.
 
 
 ### Parameters

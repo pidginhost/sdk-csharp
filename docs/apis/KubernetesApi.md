@@ -458,7 +458,7 @@ Read the cluster's encryption state, restart gate and per-node verification evid
 
 
 
-Create new HTTPRoute
+Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 
 
 ### Parameters
@@ -1384,7 +1384,7 @@ A downsize or pool deletion, its milestones, and its staff resume.  The list rou
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 
 ### Parameters
@@ -1421,7 +1421,7 @@ Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection wi
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 
 ### Parameters
@@ -1458,7 +1458,7 @@ void (empty response body)
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 
 ### Parameters
@@ -1495,7 +1495,7 @@ Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection wi
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 
 ### Parameters
@@ -1533,7 +1533,7 @@ Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection wi
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 
 ### Parameters
@@ -1570,7 +1570,7 @@ Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection wi
 
 
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
 
 
 ### Parameters
@@ -2136,7 +2136,7 @@ Upgrade Talos to the next available version.
 
 
 
-Create new TCPRoute
+Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 
 
 ### Parameters
@@ -2173,7 +2173,7 @@ Create new TCPRoute
 
 
 
-ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 
 ### Parameters
@@ -2210,7 +2210,7 @@ void (empty response body)
 
 
 
-ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 
 ### Parameters
@@ -2285,7 +2285,7 @@ Partially update TCPRoute
 
 
 
-ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 
 ### Parameters
@@ -2356,7 +2356,7 @@ Update TCPRoute
 
 <a id="kubernetesclusterstogglecloudvmaccesscreate"></a>
 # **KubernetesClustersToggleCloudVmAccessCreate**
-> ToggleCloudVMAccessResponse KubernetesClustersToggleCloudVmAccessCreate (string id)
+> ToggleCloudVMAccessResponse KubernetesClustersToggleCloudVmAccessCreate (string id, ToggleCloudVMAccessRequest toggleCloudVMAccessRequest = null)
 
 
 
@@ -2368,6 +2368,7 @@ Toggle cloud VM access for this cluster.
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **id** | **string** |  |  |
+| **toggleCloudVMAccessRequest** | [**ToggleCloudVMAccessRequest**](ToggleCloudVMAccessRequest.md) |  | [optional]  |
 
 ### Return type
 
@@ -2379,7 +2380,7 @@ Toggle cloud VM access for this cluster.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2396,7 +2397,7 @@ Toggle cloud VM access for this cluster.
 
 
 
-Create new UDPRoute
+Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 
 
 ### Parameters
@@ -2433,7 +2434,7 @@ Create new UDPRoute
 
 
 
-ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 
 ### Parameters
@@ -2470,7 +2471,7 @@ void (empty response body)
 
 
 
-ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 
 ### Parameters
@@ -2545,7 +2546,7 @@ Partially update UDPRoute
 
 
 
-ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
 
 
 ### Parameters

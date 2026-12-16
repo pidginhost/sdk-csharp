@@ -1659,6 +1659,19 @@ namespace PidginHost.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test CloudServersMonitoringEventsList
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task CloudServersMonitoringEventsListAsyncTest()
+        {
+            int id = default!;
+            Client.Option<int> page = default!;
+            var response = await _instance.CloudServersMonitoringEventsListAsync(id, page);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.PaginatedMonitoringEventList>(model);
+        }
+
+        /// <summary>
         /// Test CloudServersMonitoringRetrieve
         /// </summary>
         [Fact (Skip = "not implemented")]

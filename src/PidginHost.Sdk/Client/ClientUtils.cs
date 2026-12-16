@@ -222,6 +222,10 @@ namespace PidginHost.Sdk.Client
                 return LBReimageOperationStateEnumValueConverter.ToJsonValue(lBReimageOperationStateEnum);
             if (obj is ModeEnum modeEnum)
                 return ModeEnumValueConverter.ToJsonValue(modeEnum);
+            if (obj is MonitoringEventKindEnum monitoringEventKindEnum)
+                return MonitoringEventKindEnumValueConverter.ToJsonValue(monitoringEventKindEnum);
+            if (obj is MonitoringEventStateEnum monitoringEventStateEnum)
+                return MonitoringEventStateEnumValueConverter.ToJsonValue(monitoringEventStateEnum);
             if (obj is NodeOperationKindEnum nodeOperationKindEnum)
                 return NodeOperationKindEnumValueConverter.ToJsonValue(nodeOperationKindEnum);
             if (obj is NodeOperationSourceEnum nodeOperationSourceEnum)

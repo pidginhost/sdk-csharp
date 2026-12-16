@@ -27,7 +27,7 @@ using PidginHost.Sdk.Client;
 namespace PidginHost.Sdk.Model
 {
     /// <summary>
-    /// Serializer for UDPRoute resources with port validation.
+    /// A Service route owns one public port for its protocol.
     /// </summary>
     public partial class PatchedUDPRouteRequest : IValidatableObject
     {
@@ -36,7 +36,7 @@ namespace PidginHost.Sdk.Model
         /// </summary>
         /// <param name="name">name</param>
         /// <param name="namespace">namespace</param>
-        /// <param name="port">External port to expose</param>
+        /// <param name="port">External port to expose and open on the public IP firewall</param>
         /// <param name="backendServiceName">Name of the backend Kubernetes Service</param>
         /// <param name="backendServicePort">Port of the backend Service</param>
         /// <param name="backendNamespace">Namespace of the backend Service (default to &quot;default&quot;)</param>
@@ -88,9 +88,9 @@ namespace PidginHost.Sdk.Model
         public Option<int?> PortOption { get; private set; }
 
         /// <summary>
-        /// External port to expose
+        /// External port to expose and open on the public IP firewall
         /// </summary>
-        /// <value>External port to expose</value>
+        /// <value>External port to expose and open on the public IP firewall</value>
         [JsonPropertyName("port")]
         public int? Port { get { return this.PortOption.Value; } set { this.PortOption = new(value); } }
 

@@ -846,7 +846,8 @@ namespace PidginHost.Sdk.Test.Api
         public async Task KubernetesClustersToggleCloudVmAccessCreateAsyncTest()
         {
             string id = default!;
-            var response = await _instance.KubernetesClustersToggleCloudVmAccessCreateAsync(id);
+            Client.Option<ToggleCloudVMAccessRequest> toggleCloudVMAccessRequest = default!;
+            var response = await _instance.KubernetesClustersToggleCloudVmAccessCreateAsync(id, toggleCloudVMAccessRequest);
             var model = response.Ok();
             Assert.IsType<PidginHost.Sdk.Model.ToggleCloudVMAccessResponse>(model);
         }

@@ -62,5 +62,32 @@ namespace PidginHost.Sdk.Test.Model
         {
             // TODO unit test for the property 'Enabled'
         }
+
+        /// <summary>
+        /// Test the property 'CpuPercent'
+        /// </summary>
+        [Fact]
+        public void CpuPercentTest()
+        {
+            // TODO unit test for the property 'CpuPercent'
+        }
+
+        /// <summary>
+        /// Test the property 'RamPercent'
+        /// </summary>
+        [Fact]
+        public void RamPercentTest()
+        {
+            // TODO unit test for the property 'RamPercent'
+        }
+
+        /// <summary>
+        /// Test the property 'NetOutMbps'
+        /// </summary>
+        [Fact]
+        public void NetOutMbpsTest()
+        {
+            // TODO unit test for the property 'NetOutMbps'
+        }
     }
 }

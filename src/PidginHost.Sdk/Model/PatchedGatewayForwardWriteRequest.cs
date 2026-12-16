@@ -38,7 +38,7 @@ namespace PidginHost.Sdk.Model
         /// <param name="publicPorts">publicPorts</param>
         /// <param name="target">target</param>
         /// <param name="allowedSources">IPv4 networks; empty means any source.</param>
-        /// <param name="preserveClientIp">Only false is accepted for now.</param>
+        /// <param name="preserveClientIp">Keep the client&#39;s address. True needs a server whose default route goes through this gateway, and is refused with the reason otherwise. Left out of a new forward, it is true whenever that holds.</param>
         /// <param name="enabled">enabled</param>
         /// <param name="comment">comment</param>
         [JsonConstructor]
@@ -117,9 +117,9 @@ namespace PidginHost.Sdk.Model
         public Option<bool?> PreserveClientIpOption { get; private set; }
 
         /// <summary>
-        /// Only false is accepted for now.
+        /// Keep the client&#39;s address. True needs a server whose default route goes through this gateway, and is refused with the reason otherwise. Left out of a new forward, it is true whenever that holds.
         /// </summary>
-        /// <value>Only false is accepted for now.</value>
+        /// <value>Keep the client&#39;s address. True needs a server whose default route goes through this gateway, and is refused with the reason otherwise. Left out of a new forward, it is true whenever that holds.</value>
         [JsonPropertyName("preserve_client_ip")]
         public bool? PreserveClientIp { get { return this.PreserveClientIpOption.Value; } set { this.PreserveClientIpOption = new(value); } }
 

@@ -5349,7 +5349,8 @@ paths:
       - cloud
   /api/cloud/servers/{id}/monitoring/:
     get:
-      description: Show whether monitoring alerts are on for this server.
+      description: Show whether monitoring alerts are on for this server and its usage
+        alert thresholds.
       operationId: cloud_servers_monitoring_retrieve
       parameters:
       - description: A unique integer value identifying this virtual machine.
@@ -5373,8 +5374,9 @@ paths:
       tags:
       - cloud
     put:
-      description: Turn monitoring alerts on or off. Only an active server can change
-        it.
+      description: Turn monitoring alerts on or off and set usage alert thresholds.
+        Omitted thresholds stay as they are; turning monitoring off clears them. Only
+        an active server can change it.
       operationId: cloud_servers_monitoring_update
       parameters:
       - description: A unique integer value identifying this virtual machine.
@@ -5397,6 +5399,39 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ServerMonitoring"
+          description: ""
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      tags:
+      - cloud
+  /api/cloud/servers/{id}/monitoring/events/:
+    get:
+      description: "List this server's monitoring alerts, newest first."
+      operationId: cloud_servers_monitoring_events_list
+      parameters:
+      - description: A unique integer value identifying this virtual machine.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: A page number within the paginated result set.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedMonitoringEventList"
           description: ""
       security:
       - tokenAuth: []
@@ -6591,7 +6626,8 @@ paths:
       - domain
   /api/domain/domain/{domain}/contacts/:
     post:
-      description: Update a contact on this domain using a saved DomainRegistrant.
+      description: Update a contact from a saved registrant. The current address must
+        confirm email changes.
       operationId: domain_domain_contacts_create
       parameters:
       - explode: false
@@ -9117,7 +9153,10 @@ paths:
       tags:
       - kubernetes
     post:
-      description: Create new HTTPRoute
+      description: "Create a route to a Service with endpoints reachable on the cluster\
+        \ private network, such as pods on the host network. For ordinary pods, use\
+        \ kubectl or the chart to create a route to an Envoy Gateway Backend at the\
+        \ LoadBalancer Service IP."
       operationId: kubernetes_clusters_httproutes_create
       parameters:
       - explode: false
@@ -9742,14 +9781,11 @@ paths:
   /api/kubernetes/clusters/{cluster_id}/port-forwards/:
     get:
       description: |-
-        Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-        intersection with the route's existing permission classes (spec §6).
+        Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+        Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-        Detail routes (``self.detail``) defer the role/scope check to
-        ``has_object_permission`` so the account-scoped ``get_object`` answers 404
-        for foreign IDs before any role denial; every other route enforces in
-        ``has_permission``. A detail action that never calls ``get_object`` would
-        skip enforcement — the route probes pin the denial for each route.
+        Choose a destination host other than the load balancer. The worker opens the public firewall port.
+        Manage the generated Gateway route through this port forward.
       operationId: kubernetes_clusters_port_forwards_list
       parameters:
       - explode: false
@@ -9781,14 +9817,11 @@ paths:
       - kubernetes
     post:
       description: |-
-        Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-        intersection with the route's existing permission classes (spec §6).
+        Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+        Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-        Detail routes (``self.detail``) defer the role/scope check to
-        ``has_object_permission`` so the account-scoped ``get_object`` answers 404
-        for foreign IDs before any role denial; every other route enforces in
-        ``has_permission``. A detail action that never calls ``get_object`` would
-        skip enforcement — the route probes pin the denial for each route.
+        Choose a destination host other than the load balancer. The worker opens the public firewall port.
+        Manage the generated Gateway route through this port forward.
       operationId: kubernetes_clusters_port_forwards_create
       parameters:
       - explode: false
@@ -9819,14 +9852,11 @@ paths:
   /api/kubernetes/clusters/{cluster_id}/port-forwards/{id}/:
     delete:
       description: |-
-        Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-        intersection with the route's existing permission classes (spec §6).
+        Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+        Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-        Detail routes (``self.detail``) defer the role/scope check to
-        ``has_object_permission`` so the account-scoped ``get_object`` answers 404
-        for foreign IDs before any role denial; every other route enforces in
-        ``has_permission``. A detail action that never calls ``get_object`` would
-        skip enforcement — the route probes pin the denial for each route.
+        Choose a destination host other than the load balancer. The worker opens the public firewall port.
+        Manage the generated Gateway route through this port forward.
       operationId: kubernetes_clusters_port_forwards_destroy
       parameters:
       - explode: false
@@ -9853,14 +9883,11 @@ paths:
       - kubernetes
     get:
       description: |-
-        Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-        intersection with the route's existing permission classes (spec §6).
+        Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+        Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-        Detail routes (``self.detail``) defer the role/scope check to
-        ``has_object_permission`` so the account-scoped ``get_object`` answers 404
-        for foreign IDs before any role denial; every other route enforces in
-        ``has_permission``. A detail action that never calls ``get_object`` would
-        skip enforcement — the route probes pin the denial for each route.
+        Choose a destination host other than the load balancer. The worker opens the public firewall port.
+        Manage the generated Gateway route through this port forward.
       operationId: kubernetes_clusters_port_forwards_retrieve
       parameters:
       - explode: false
@@ -9891,14 +9918,11 @@ paths:
       - kubernetes
     patch:
       description: |-
-        Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-        intersection with the route's existing permission classes (spec §6).
+        Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+        Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-        Detail routes (``self.detail``) defer the role/scope check to
-        ``has_object_permission`` so the account-scoped ``get_object`` answers 404
-        for foreign IDs before any role denial; every other route enforces in
-        ``has_permission``. A detail action that never calls ``get_object`` would
-        skip enforcement — the route probes pin the denial for each route.
+        Choose a destination host other than the load balancer. The worker opens the public firewall port.
+        Manage the generated Gateway route through this port forward.
       operationId: kubernetes_clusters_port_forwards_partial_update
       parameters:
       - explode: false
@@ -9934,14 +9958,11 @@ paths:
       - kubernetes
     put:
       description: |-
-        Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-        intersection with the route's existing permission classes (spec §6).
+        Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+        Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-        Detail routes (``self.detail``) defer the role/scope check to
-        ``has_object_permission`` so the account-scoped ``get_object`` answers 404
-        for foreign IDs before any role denial; every other route enforces in
-        ``has_permission``. A detail action that never calls ``get_object`` would
-        skip enforcement — the route probes pin the denial for each route.
+        Choose a destination host other than the load balancer. The worker opens the public firewall port.
+        Manage the generated Gateway route through this port forward.
       operationId: kubernetes_clusters_port_forwards_update
       parameters:
       - explode: false
@@ -10475,8 +10496,8 @@ paths:
       description: |-
         ViewSet for managing TCPRoute resources.
 
-        TCPRoutes expose TCP services through the Gateway on specific external ports.
-        Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        TCPRoutes expose TCP services through the Gateway on specific external ports
+        and open those ports on the load balancer firewall.
       operationId: kubernetes_clusters_tcproutes_list
       parameters:
       - explode: false
@@ -10507,7 +10528,10 @@ paths:
       tags:
       - kubernetes
     post:
-      description: Create new TCPRoute
+      description: "Create a route to a Service with endpoints reachable on the cluster\
+        \ private network, such as pods on the host network. For ordinary pods, use\
+        \ kubectl or the chart to create a route to an Envoy Gateway Backend at the\
+        \ LoadBalancer Service IP."
       operationId: kubernetes_clusters_tcproutes_create
       parameters:
       - explode: false
@@ -10540,8 +10564,8 @@ paths:
       description: |-
         ViewSet for managing TCPRoute resources.
 
-        TCPRoutes expose TCP services through the Gateway on specific external ports.
-        Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        TCPRoutes expose TCP services through the Gateway on specific external ports
+        and open those ports on the load balancer firewall.
       operationId: kubernetes_clusters_tcproutes_destroy
       parameters:
       - explode: false
@@ -10570,8 +10594,8 @@ paths:
       description: |-
         ViewSet for managing TCPRoute resources.
 
-        TCPRoutes expose TCP services through the Gateway on specific external ports.
-        Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        TCPRoutes expose TCP services through the Gateway on specific external ports
+        and open those ports on the load balancer firewall.
       operationId: kubernetes_clusters_tcproutes_retrieve
       parameters:
       - explode: false
@@ -10676,7 +10700,8 @@ paths:
       description: |-
         ViewSet for managing UDPRoute resources.
 
-        UDPRoutes expose UDP services through the Gateway on specific external ports.
+        UDPRoutes expose UDP services through the Gateway on specific external ports
+        and open those ports on the load balancer firewall.
       operationId: kubernetes_clusters_udproutes_list
       parameters:
       - explode: false
@@ -10707,7 +10732,10 @@ paths:
       tags:
       - kubernetes
     post:
-      description: Create new UDPRoute
+      description: "Create a route to a Service with endpoints reachable on the cluster\
+        \ private network, such as pods on the host network. For ordinary pods, use\
+        \ kubectl or the chart to create a route to an Envoy Gateway Backend at the\
+        \ LoadBalancer Service IP."
       operationId: kubernetes_clusters_udproutes_create
       parameters:
       - explode: false
@@ -10740,7 +10768,8 @@ paths:
       description: |-
         ViewSet for managing UDPRoute resources.
 
-        UDPRoutes expose UDP services through the Gateway on specific external ports.
+        UDPRoutes expose UDP services through the Gateway on specific external ports
+        and open those ports on the load balancer firewall.
       operationId: kubernetes_clusters_udproutes_destroy
       parameters:
       - explode: false
@@ -10769,7 +10798,8 @@ paths:
       description: |-
         ViewSet for managing UDPRoute resources.
 
-        UDPRoutes expose UDP services through the Gateway on specific external ports.
+        UDPRoutes expose UDP services through the Gateway on specific external ports
+        and open those ports on the load balancer firewall.
       operationId: kubernetes_clusters_udproutes_retrieve
       parameters:
       - explode: false
@@ -11443,6 +11473,11 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ToggleCloudVMAccessRequest"
       responses:
         "200":
           content:
@@ -12678,7 +12713,7 @@ components:
         kube_version:
           allOf:
           - $ref: "#/components/schemas/KubeVersionEnum"
-          default: 1.36.6
+          default: 1.36.7
         features:
           items:
             $ref: "#/components/schemas/FeaturesEnum"
@@ -16629,7 +16664,8 @@ components:
           - $ref: "#/components/schemas/GatewayForwardTarget"
           readOnly: true
         preserve_client_ip:
-          description: "Always false: the target sees the gateway's address."
+          description: "True: the target sees the client's address. False: it sees\
+            \ the gateway's address."
           readOnly: true
           type: boolean
         enabled:
@@ -16737,7 +16773,9 @@ components:
             type: string
           type: array
         preserve_client_ip:
-          description: Only false is accepted for now.
+          description: "Keep the client's address. True needs a server whose default\
+            \ route goes through this gateway, and is refused with the reason otherwise.\
+            \ Left out of a new forward, it is true whenever that holds."
           type: boolean
         enabled:
           type: boolean
@@ -18506,11 +18544,11 @@ components:
       type: object
     KubeVersionEnum:
       description: |-
-        * `1.35.10` - 1.35.10
-        * `1.36.6` - 1.36.6
+        * `1.35.11` - 1.35.11
+        * `1.36.7` - 1.36.7
       enum:
-      - 1.35.10
-      - 1.36.6
+      - 1.35.11
+      - 1.36.7
       type: string
     LBFirewallRule:
       example:
@@ -18851,6 +18889,56 @@ components:
       enum:
       - webhook
       - forward
+      type: string
+    MonitoringEvent:
+      example:
+        id: 0
+        kind: stopped
+        state: firing
+        created: created
+        message: message
+      properties:
+        id:
+          readOnly: true
+          type: integer
+        kind:
+          $ref: "#/components/schemas/MonitoringEventKindEnum"
+        state:
+          $ref: "#/components/schemas/MonitoringEventStateEnum"
+        created:
+          readOnly: true
+          type: string
+        message:
+          readOnly: true
+          type: string
+      required:
+      - created
+      - id
+      - kind
+      - message
+      - state
+      type: object
+    MonitoringEventKindEnum:
+      description: |-
+        * `stopped` - Server stopped
+        * `host_unreachable` - Host unreachable
+        * `cpu` - High CPU
+        * `ram` - High RAM
+        * `net_out` - High outbound traffic
+      enum:
+      - stopped
+      - host_unreachable
+      - cpu
+      - ram
+      - net_out
+      type: string
+    MonitoringEventStateEnum:
+      description: |-
+        * `firing` - Firing
+        * `resolved` - Resolved
+      enum:
+      - firing
+      - resolved
       type: string
     NameserversUpdateRequest:
       example:
@@ -20782,6 +20870,44 @@ components:
       - count
       - results
       type: object
+    PaginatedMonitoringEventList:
+      example:
+        count: 123
+        next: http://api.example.org/accounts/?page=4
+        previous: http://api.example.org/accounts/?page=2
+        results:
+        - id: 0
+          kind: stopped
+          state: firing
+          created: created
+          message: message
+        - id: 0
+          kind: stopped
+          state: firing
+          created: created
+          message: message
+      properties:
+        count:
+          example: 123
+          type: integer
+        next:
+          example: http://api.example.org/accounts/?page=4
+          format: uri
+          nullable: true
+          type: string
+        previous:
+          example: http://api.example.org/accounts/?page=2
+          format: uri
+          nullable: true
+          type: string
+        results:
+          items:
+            $ref: "#/components/schemas/MonitoringEvent"
+          type: array
+      required:
+      - count
+      - results
+      type: object
     PaginatedNodeOperationList:
       example:
         count: 123
@@ -22170,7 +22296,9 @@ components:
             type: string
           type: array
         preserve_client_ip:
-          description: Only false is accepted for now.
+          description: "Keep the client's address. True needs a server whose default\
+            \ route goes through this gateway, and is refused with the reason otherwise.\
+            \ Left out of a new forward, it is true whenever that holds."
           type: boolean
         enabled:
           type: boolean
@@ -22515,7 +22643,7 @@ components:
           type: string
       type: object
     PatchedTCPRouteRequest:
-      description: Serializer for TCPRoute resources with port validation.
+      description: A Service route owns one public port for its protocol.
       example:
         name: name
         namespace: namespace
@@ -22534,7 +22662,7 @@ components:
           minLength: 1
           type: string
         port:
-          description: "External port to expose (blocked: 22, 6443, 50000, 50001)"
+          description: External port to expose and open on the public IP firewall
           maximum: 65535
           minimum: 1
           type: integer
@@ -22556,7 +22684,7 @@ components:
           type: string
       type: object
     PatchedUDPRouteRequest:
-      description: Serializer for UDPRoute resources with port validation.
+      description: A Service route owns one public port for its protocol.
       example:
         name: name
         namespace: namespace
@@ -22575,7 +22703,7 @@ components:
           minLength: 1
           type: string
         port:
-          description: External port to expose
+          description: External port to expose and open on the public IP firewall
           maximum: 65535
           minimum: 1
           type: integer
@@ -24357,22 +24485,70 @@ components:
     ServerMonitoring:
       example:
         enabled: true
+        cpu_percent: 54
+        ram_percent: 80
+        net_out_mbps: 1466
       properties:
         enabled:
           description: Email the account when this server stops unexpectedly or its
             host stops responding. Free.
           type: boolean
+        cpu_percent:
+          description: Email when CPU usage stays above this percent for 10 minutes.
+            Null turns it off.
+          maximum: 100
+          minimum: 50
+          nullable: true
+          type: integer
+        ram_percent:
+          description: Email when memory usage stays above this percent for 10 minutes.
+            Null turns it off.
+          maximum: 100
+          minimum: 50
+          nullable: true
+          type: integer
+        net_out_mbps:
+          description: Email when outbound traffic stays above this many Mbps for
+            10 minutes. Null turns it off.
+          maximum: 10000
+          minimum: 1
+          nullable: true
+          type: integer
       required:
       - enabled
       type: object
     ServerMonitoringRequest:
       example:
         enabled: true
+        cpu_percent: 54
+        ram_percent: 80
+        net_out_mbps: 1466
       properties:
         enabled:
           description: Email the account when this server stops unexpectedly or its
             host stops responding. Free.
           type: boolean
+        cpu_percent:
+          description: Email when CPU usage stays above this percent for 10 minutes.
+            Null turns it off.
+          maximum: 100
+          minimum: 50
+          nullable: true
+          type: integer
+        ram_percent:
+          description: Email when memory usage stays above this percent for 10 minutes.
+            Null turns it off.
+          maximum: 100
+          minimum: 50
+          nullable: true
+          type: integer
+        net_out_mbps:
+          description: Email when outbound traffic stays above this many Mbps for
+            10 minutes. Null turns it off.
+          maximum: 10000
+          minimum: 1
+          nullable: true
+          type: integer
       required:
       - enabled
       type: object
@@ -25250,7 +25426,7 @@ components:
       - reason
       type: object
     TCPRoute:
-      description: Serializer for TCPRoute resources with port validation.
+      description: A Service route owns one public port for its protocol.
       example:
         id: 0
         name: name
@@ -25275,7 +25451,7 @@ components:
           maxLength: 253
           type: string
         port:
-          description: "External port to expose (blocked: 22, 6443, 50000, 50001)"
+          description: External port to expose and open on the public IP firewall
           maximum: 65535
           minimum: 1
           type: integer
@@ -25319,7 +25495,7 @@ components:
       - updated
       type: object
     TCPRouteRequest:
-      description: Serializer for TCPRoute resources with port validation.
+      description: A Service route owns one public port for its protocol.
       example:
         name: name
         namespace: namespace
@@ -25338,7 +25514,7 @@ components:
           minLength: 1
           type: string
         port:
-          description: "External port to expose (blocked: 22, 6443, 50000, 50001)"
+          description: External port to expose and open on the public IP firewall
           maximum: 65535
           minimum: 1
           type: integer
@@ -25776,6 +25952,14 @@ components:
       - auto_payment
       - message
       type: object
+    ToggleCloudVMAccessRequest:
+      example:
+        enabled: true
+      properties:
+        enabled:
+          description: The state to set. Without it the current state is flipped.
+          type: boolean
+      type: object
     ToggleCloudVMAccessResponse:
       example:
         enabled: true
@@ -25833,7 +26017,7 @@ components:
       - domain
       type: object
     UDPRoute:
-      description: Serializer for UDPRoute resources with port validation.
+      description: A Service route owns one public port for its protocol.
       example:
         id: 0
         name: name
@@ -25858,7 +26042,7 @@ components:
           maxLength: 253
           type: string
         port:
-          description: External port to expose
+          description: External port to expose and open on the public IP firewall
           maximum: 65535
           minimum: 1
           type: integer
@@ -25902,7 +26086,7 @@ components:
       - updated
       type: object
     UDPRouteRequest:
-      description: Serializer for UDPRoute resources with port validation.
+      description: A Service route owns one public port for its protocol.
       example:
         name: name
         namespace: namespace
@@ -25921,7 +26105,7 @@ components:
           minLength: 1
           type: string
         port:
-          description: External port to expose
+          description: External port to expose and open on the public IP firewall
           maximum: 65535
           minimum: 1
           type: integer

@@ -3162,7 +3162,32 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Show whether monitoring alerts are on for this server.
+        /// List this server&#39;s monitoring alerts, newest first.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">A unique integer value identifying this virtual machine.</param>
+        /// <param name="page">A page number within the paginated result set. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICloudServersMonitoringEventsListApiResponse"/>&gt;</returns>
+        Task<ICloudServersMonitoringEventsListApiResponse> CloudServersMonitoringEventsListAsync(int id, Option<int> page = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// List this server&#39;s monitoring alerts, newest first.
+        /// </remarks>
+        /// <param name="id">A unique integer value identifying this virtual machine.</param>
+        /// <param name="page">A page number within the paginated result set. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICloudServersMonitoringEventsListApiResponse"/>?&gt;</returns>
+        Task<ICloudServersMonitoringEventsListApiResponse?> CloudServersMonitoringEventsListOrDefaultAsync(int id, Option<int> page = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Show whether monitoring alerts are on for this server and its usage alert thresholds.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique integer value identifying this virtual machine.</param>
@@ -3174,7 +3199,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Show whether monitoring alerts are on for this server.
+        /// Show whether monitoring alerts are on for this server and its usage alert thresholds.
         /// </remarks>
         /// <param name="id">A unique integer value identifying this virtual machine.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3185,7 +3210,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Turn monitoring alerts on or off. Only an active server can change it.
+        /// Turn monitoring alerts on or off and set usage alert thresholds. Omitted thresholds stay as they are; turning monitoring off clears them. Only an active server can change it.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique integer value identifying this virtual machine.</param>
@@ -3198,7 +3223,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Turn monitoring alerts on or off. Only an active server can change it.
+        /// Turn monitoring alerts on or off and set usage alert thresholds. Omitted thresholds stay as they are; turning monitoring off clears them. Only an active server can change it.
         /// </remarks>
         /// <param name="id">A unique integer value identifying this virtual machine.</param>
         /// <param name="serverMonitoringRequest"></param>
@@ -5649,6 +5674,18 @@ namespace PidginHost.Sdk.Api
     /// The <see cref="ICloudServersModifyPackageCreateApiResponse"/>
     /// </summary>
     public interface ICloudServersModifyPackageCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.ServerUpgradeResponse?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="ICloudServersMonitoringEventsListApiResponse"/>
+    /// </summary>
+    public interface ICloudServersMonitoringEventsListApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.PaginatedMonitoringEventList?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -8638,6 +8675,26 @@ namespace PidginHost.Sdk.Api
         internal void ExecuteOnErrorCloudServersModifyPackageCreate(Exception exception)
         {
             OnErrorCloudServersModifyPackageCreate?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnCloudServersMonitoringEventsList;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorCloudServersMonitoringEventsList;
+
+        internal void ExecuteOnCloudServersMonitoringEventsList(CloudApi.CloudServersMonitoringEventsListApiResponse apiResponse)
+        {
+            OnCloudServersMonitoringEventsList?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorCloudServersMonitoringEventsList(Exception exception)
+        {
+            OnErrorCloudServersMonitoringEventsList?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -44200,6 +44257,268 @@ namespace PidginHost.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatCloudServersMonitoringEventsList(ref int id, ref Option<int> page);
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="page"></param>
+        private void AfterCloudServersMonitoringEventsListDefaultImplementation(ICloudServersMonitoringEventsListApiResponse apiResponseLocalVar, int id, Option<int> page)
+        {
+            bool suppressDefaultLog = false;
+            AfterCloudServersMonitoringEventsList(ref suppressDefaultLog, apiResponseLocalVar, id, page);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="page"></param>
+        partial void AfterCloudServersMonitoringEventsList(ref bool suppressDefaultLog, ICloudServersMonitoringEventsListApiResponse apiResponseLocalVar, int id, Option<int> page);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="page"></param>
+        private void OnErrorCloudServersMonitoringEventsListDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id, Option<int> page)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorCloudServersMonitoringEventsList(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, page);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="page"></param>
+        partial void OnErrorCloudServersMonitoringEventsList(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id, Option<int> page);
+
+        /// <summary>
+        ///  List this server&#39;s monitoring alerts, newest first.
+        /// </summary>
+        /// <param name="id">A unique integer value identifying this virtual machine.</param>
+        /// <param name="page">A page number within the paginated result set. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICloudServersMonitoringEventsListApiResponse"/>&gt;</returns>
+        public async Task<ICloudServersMonitoringEventsListApiResponse?> CloudServersMonitoringEventsListOrDefaultAsync(int id, Option<int> page = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await CloudServersMonitoringEventsListAsync(id, page, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///  List this server&#39;s monitoring alerts, newest first.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id">A unique integer value identifying this virtual machine.</param>
+        /// <param name="page">A page number within the paginated result set. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICloudServersMonitoringEventsListApiResponse"/>&gt;</returns>
+        public async Task<ICloudServersMonitoringEventsListApiResponse> CloudServersMonitoringEventsListAsync(int id, Option<int> page = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                FormatCloudServersMonitoringEventsList(ref id, ref page);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/api/cloud/servers/{id}/monitoring/events/"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/cloud/servers/{id}/monitoring/events/");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (page.IsSet)
+                        parseQueryStringLocalVar["page"] = ClientUtils.ParameterToString(page.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        CloudServersMonitoringEventsListApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/cloud/servers/{id}/monitoring/events/", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterCloudServersMonitoringEventsListDefaultImplementation(apiResponseLocalVar, id, page);
+
+                        Events.ExecuteOnCloudServersMonitoringEventsList(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorCloudServersMonitoringEventsListDefaultImplementation(e, "/api/cloud/servers/{id}/monitoring/events/", uriBuilderLocalVar.Path, id, page);
+                Events.ExecuteOnErrorCloudServersMonitoringEventsList(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="CloudServersMonitoringEventsListApiResponse"/>
+        /// </summary>
+        public partial class CloudServersMonitoringEventsListApiResponse : PidginHost.Sdk.Client.ApiResponse, ICloudServersMonitoringEventsListApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<CloudApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="CloudServersMonitoringEventsListApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public CloudServersMonitoringEventsListApiResponse(ILogger<CloudApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="CloudServersMonitoringEventsListApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public CloudServersMonitoringEventsListApiResponse(ILogger<CloudApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.PaginatedMonitoringEventList? Ok()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.PaginatedMonitoringEventList? result = null;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.PaginatedMonitoringEventList? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.PaginatedMonitoringEventList>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.PaginatedMonitoringEventList? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.PaginatedMonitoringEventList? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatCloudServersMonitoringRetrieve(ref int id);
 
         /// <summary>
@@ -44249,7 +44568,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorCloudServersMonitoringRetrieve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id);
 
         /// <summary>
-        ///  Show whether monitoring alerts are on for this server.
+        ///  Show whether monitoring alerts are on for this server and its usage alert thresholds.
         /// </summary>
         /// <param name="id">A unique integer value identifying this virtual machine.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -44267,7 +44586,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Show whether monitoring alerts are on for this server.
+        ///  Show whether monitoring alerts are on for this server and its usage alert thresholds.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique integer value identifying this virtual machine.</param>
@@ -44513,7 +44832,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorCloudServersMonitoringUpdate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id, ServerMonitoringRequest serverMonitoringRequest);
 
         /// <summary>
-        ///  Turn monitoring alerts on or off. Only an active server can change it.
+        ///  Turn monitoring alerts on or off and set usage alert thresholds. Omitted thresholds stay as they are; turning monitoring off clears them. Only an active server can change it.
         /// </summary>
         /// <param name="id">A unique integer value identifying this virtual machine.</param>
         /// <param name="serverMonitoringRequest"></param>
@@ -44532,7 +44851,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Turn monitoring alerts on or off. Only an active server can change it.
+        ///  Turn monitoring alerts on or off and set usage alert thresholds. Omitted thresholds stay as they are; turning monitoring off clears them. Only an active server can change it.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique integer value identifying this virtual machine.</param>

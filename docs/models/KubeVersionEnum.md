@@ -1,5 +1,5 @@
 # PidginHost.Sdk.Model.KubeVersionEnum
-* `1.35.10` - 1.35.10 * `1.36.6` - 1.36.6
+* `1.35.11` - 1.35.11 * `1.36.7` - 1.36.7
 
 ## Properties
 

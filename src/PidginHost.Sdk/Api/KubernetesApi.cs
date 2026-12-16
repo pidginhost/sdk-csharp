@@ -279,7 +279,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Create new HTTPRoute
+        /// Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -292,7 +292,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Create new HTTPRoute
+        /// Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="hTTPRouteRequest"></param>
@@ -904,7 +904,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -917,7 +917,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="k8sPortForwardRequest"></param>
@@ -929,7 +929,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -942,7 +942,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -954,7 +954,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -967,7 +967,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
@@ -979,7 +979,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -993,7 +993,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -1006,7 +1006,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -1019,7 +1019,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -1031,7 +1031,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -1045,7 +1045,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -1428,7 +1428,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Create new TCPRoute
+        /// Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -1441,7 +1441,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Create new TCPRoute
+        /// Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="tCPRouteRequest"></param>
@@ -1453,7 +1453,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -1466,7 +1466,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -1478,7 +1478,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -1491,7 +1491,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
@@ -1530,7 +1530,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -1543,7 +1543,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        /// ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -1586,9 +1586,10 @@ namespace PidginHost.Sdk.Api
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
+        /// <param name="toggleCloudVMAccessRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IKubernetesClustersToggleCloudVmAccessCreateApiResponse"/>&gt;</returns>
-        Task<IKubernetesClustersToggleCloudVmAccessCreateApiResponse> KubernetesClustersToggleCloudVmAccessCreateAsync(string id, System.Threading.CancellationToken cancellationToken = default);
+        Task<IKubernetesClustersToggleCloudVmAccessCreateApiResponse> KubernetesClustersToggleCloudVmAccessCreateAsync(string id, Option<ToggleCloudVMAccessRequest> toggleCloudVMAccessRequest = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -1597,15 +1598,16 @@ namespace PidginHost.Sdk.Api
         /// Toggle cloud VM access for this cluster.
         /// </remarks>
         /// <param name="id"></param>
+        /// <param name="toggleCloudVMAccessRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IKubernetesClustersToggleCloudVmAccessCreateApiResponse"/>?&gt;</returns>
-        Task<IKubernetesClustersToggleCloudVmAccessCreateApiResponse?> KubernetesClustersToggleCloudVmAccessCreateOrDefaultAsync(string id, System.Threading.CancellationToken cancellationToken = default);
+        Task<IKubernetesClustersToggleCloudVmAccessCreateApiResponse?> KubernetesClustersToggleCloudVmAccessCreateOrDefaultAsync(string id, Option<ToggleCloudVMAccessRequest> toggleCloudVMAccessRequest = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Create new UDPRoute
+        /// Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -1618,7 +1620,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Create new UDPRoute
+        /// Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="uDPRouteRequest"></param>
@@ -1630,7 +1632,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -1643,7 +1645,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -1655,7 +1657,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -1668,7 +1670,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
@@ -1707,7 +1709,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -1720,7 +1722,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        /// ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </remarks>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -7602,7 +7604,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersHttproutesCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, HTTPRouteRequest hTTPRouteRequest);
 
         /// <summary>
-        ///  Create new HTTPRoute
+        ///  Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="hTTPRouteRequest"></param>
@@ -7621,7 +7623,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Create new HTTPRoute
+        ///  Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -14390,7 +14392,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersPortForwardsCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, K8sPortForwardRequest k8sPortForwardRequest);
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="k8sPortForwardRequest"></param>
@@ -14409,7 +14411,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -14671,7 +14673,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersPortForwardsDestroy(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, string id);
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -14690,7 +14692,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -14876,7 +14878,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersPortForwardsList(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, Option<int> page);
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
@@ -14895,7 +14897,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -15157,7 +15159,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersPortForwardsPartialUpdate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, string id, Option<PatchedK8sPortForwardRequest> patchedK8sPortForwardRequest);
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -15177,7 +15179,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -15444,7 +15446,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersPortForwardsRetrieve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, string id);
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -15463,7 +15465,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -15721,7 +15723,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersPortForwardsUpdate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, string id, K8sPortForwardRequest k8sPortForwardRequest);
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -15741,7 +15743,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        ///  Request a TCP or UDP forward to the same port on an IPv4 address in the cluster&#39;s private /24. Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.  Choose a destination host other than the load balancer. The worker opens the public firewall port. Manage the generated Gateway route through this port forward.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -19891,7 +19893,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersTcproutesCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, TCPRouteRequest tCPRouteRequest);
 
         /// <summary>
-        ///  Create new TCPRoute
+        ///  Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="tCPRouteRequest"></param>
@@ -19910,7 +19912,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Create new TCPRoute
+        ///  Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -20172,7 +20174,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersTcproutesDestroy(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, string id);
 
         /// <summary>
-        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -20191,7 +20193,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -20377,7 +20379,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersTcproutesList(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, Option<int> page);
 
         /// <summary>
-        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
@@ -20396,7 +20398,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -20945,7 +20947,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersTcproutesRetrieve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, string id);
 
         /// <summary>
-        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -20964,7 +20966,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports. Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+        ///  ViewSet for managing TCPRoute resources.  TCPRoutes expose TCP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -21442,17 +21444,21 @@ namespace PidginHost.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatKubernetesClustersToggleCloudVmAccessCreate(ref string id);
+        partial void FormatKubernetesClustersToggleCloudVmAccessCreate(ref string id, Option<ToggleCloudVMAccessRequest> toggleCloudVMAccessRequest);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
         /// <param name="id"></param>
+        /// <param name="toggleCloudVMAccessRequest"></param>
         /// <returns></returns>
-        private void ValidateKubernetesClustersToggleCloudVmAccessCreate(string id)
+        private void ValidateKubernetesClustersToggleCloudVmAccessCreate(string id, Option<ToggleCloudVMAccessRequest> toggleCloudVMAccessRequest)
         {
             if (id == null)
                 throw new ArgumentNullException(nameof(id));
+
+            if (toggleCloudVMAccessRequest.IsSet && toggleCloudVMAccessRequest.Value == null)
+                throw new ArgumentNullException(nameof(toggleCloudVMAccessRequest));
         }
 
         /// <summary>
@@ -21460,10 +21466,11 @@ namespace PidginHost.Sdk.Api
         /// </summary>
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="id"></param>
-        private void AfterKubernetesClustersToggleCloudVmAccessCreateDefaultImplementation(IKubernetesClustersToggleCloudVmAccessCreateApiResponse apiResponseLocalVar, string id)
+        /// <param name="toggleCloudVMAccessRequest"></param>
+        private void AfterKubernetesClustersToggleCloudVmAccessCreateDefaultImplementation(IKubernetesClustersToggleCloudVmAccessCreateApiResponse apiResponseLocalVar, string id, Option<ToggleCloudVMAccessRequest> toggleCloudVMAccessRequest)
         {
             bool suppressDefaultLog = false;
-            AfterKubernetesClustersToggleCloudVmAccessCreate(ref suppressDefaultLog, apiResponseLocalVar, id);
+            AfterKubernetesClustersToggleCloudVmAccessCreate(ref suppressDefaultLog, apiResponseLocalVar, id, toggleCloudVMAccessRequest);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -21474,7 +21481,8 @@ namespace PidginHost.Sdk.Api
         /// <param name="suppressDefaultLog"></param>
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="id"></param>
-        partial void AfterKubernetesClustersToggleCloudVmAccessCreate(ref bool suppressDefaultLog, IKubernetesClustersToggleCloudVmAccessCreateApiResponse apiResponseLocalVar, string id);
+        /// <param name="toggleCloudVMAccessRequest"></param>
+        partial void AfterKubernetesClustersToggleCloudVmAccessCreate(ref bool suppressDefaultLog, IKubernetesClustersToggleCloudVmAccessCreateApiResponse apiResponseLocalVar, string id, Option<ToggleCloudVMAccessRequest> toggleCloudVMAccessRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -21483,10 +21491,11 @@ namespace PidginHost.Sdk.Api
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
         /// <param name="id"></param>
-        private void OnErrorKubernetesClustersToggleCloudVmAccessCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id)
+        /// <param name="toggleCloudVMAccessRequest"></param>
+        private void OnErrorKubernetesClustersToggleCloudVmAccessCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, Option<ToggleCloudVMAccessRequest> toggleCloudVMAccessRequest)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorKubernetesClustersToggleCloudVmAccessCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id);
+            OnErrorKubernetesClustersToggleCloudVmAccessCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, toggleCloudVMAccessRequest);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -21499,19 +21508,21 @@ namespace PidginHost.Sdk.Api
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
         /// <param name="id"></param>
-        partial void OnErrorKubernetesClustersToggleCloudVmAccessCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id);
+        /// <param name="toggleCloudVMAccessRequest"></param>
+        partial void OnErrorKubernetesClustersToggleCloudVmAccessCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, Option<ToggleCloudVMAccessRequest> toggleCloudVMAccessRequest);
 
         /// <summary>
         ///  Toggle cloud VM access for this cluster.
         /// </summary>
         /// <param name="id"></param>
+        /// <param name="toggleCloudVMAccessRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IKubernetesClustersToggleCloudVmAccessCreateApiResponse"/>&gt;</returns>
-        public async Task<IKubernetesClustersToggleCloudVmAccessCreateApiResponse?> KubernetesClustersToggleCloudVmAccessCreateOrDefaultAsync(string id, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IKubernetesClustersToggleCloudVmAccessCreateApiResponse?> KubernetesClustersToggleCloudVmAccessCreateOrDefaultAsync(string id, Option<ToggleCloudVMAccessRequest> toggleCloudVMAccessRequest = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await KubernetesClustersToggleCloudVmAccessCreateAsync(id, cancellationToken).ConfigureAwait(false);
+                return await KubernetesClustersToggleCloudVmAccessCreateAsync(id, toggleCloudVMAccessRequest, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -21524,17 +21535,18 @@ namespace PidginHost.Sdk.Api
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
+        /// <param name="toggleCloudVMAccessRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IKubernetesClustersToggleCloudVmAccessCreateApiResponse"/>&gt;</returns>
-        public async Task<IKubernetesClustersToggleCloudVmAccessCreateApiResponse> KubernetesClustersToggleCloudVmAccessCreateAsync(string id, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IKubernetesClustersToggleCloudVmAccessCreateApiResponse> KubernetesClustersToggleCloudVmAccessCreateAsync(string id, Option<ToggleCloudVMAccessRequest> toggleCloudVMAccessRequest = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateKubernetesClustersToggleCloudVmAccessCreate(id);
+                ValidateKubernetesClustersToggleCloudVmAccessCreate(id, toggleCloudVMAccessRequest);
 
-                FormatKubernetesClustersToggleCloudVmAccessCreate(ref id);
+                FormatKubernetesClustersToggleCloudVmAccessCreate(ref id, toggleCloudVMAccessRequest);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -21546,12 +21558,28 @@ namespace PidginHost.Sdk.Api
                         : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/kubernetes/clusters/{id}/toggle-cloud-vm-access/");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
 
+                    if (toggleCloudVMAccessRequest.IsSet)
+                    {
+                      httpRequestMessageLocalVar.Content = (toggleCloudVMAccessRequest.Value as object) is PidginHost.Sdk.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(toggleCloudVMAccessRequest.Value, _jsonSerializerOptions));
+                    }
+
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
                     tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
                     apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
 
                     httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
 
                     string[] acceptLocalVars = new string[] {
                         "application/json"
@@ -21579,7 +21607,7 @@ namespace PidginHost.Sdk.Api
                             }
                         }
 
-                        AfterKubernetesClustersToggleCloudVmAccessCreateDefaultImplementation(apiResponseLocalVar, id);
+                        AfterKubernetesClustersToggleCloudVmAccessCreateDefaultImplementation(apiResponseLocalVar, id, toggleCloudVMAccessRequest);
 
                         Events.ExecuteOnKubernetesClustersToggleCloudVmAccessCreate(apiResponseLocalVar);
 
@@ -21593,7 +21621,7 @@ namespace PidginHost.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorKubernetesClustersToggleCloudVmAccessCreateDefaultImplementation(e, "/api/kubernetes/clusters/{id}/toggle-cloud-vm-access/", uriBuilderLocalVar.Path, id);
+                OnErrorKubernetesClustersToggleCloudVmAccessCreateDefaultImplementation(e, "/api/kubernetes/clusters/{id}/toggle-cloud-vm-access/", uriBuilderLocalVar.Path, id, toggleCloudVMAccessRequest);
                 Events.ExecuteOnErrorKubernetesClustersToggleCloudVmAccessCreate(e);
                 throw;
             }
@@ -21768,7 +21796,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersUdproutesCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, UDPRouteRequest uDPRouteRequest);
 
         /// <summary>
-        ///  Create new UDPRoute
+        ///  Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="uDPRouteRequest"></param>
@@ -21787,7 +21815,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Create new UDPRoute
+        ///  Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -22049,7 +22077,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersUdproutesDestroy(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, string id);
 
         /// <summary>
-        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -22068,7 +22096,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -22254,7 +22282,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersUdproutesList(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, Option<int> page);
 
         /// <summary>
-        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
@@ -22273,7 +22301,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>
@@ -22822,7 +22850,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorKubernetesClustersUdproutesRetrieve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int clusterId, string id);
 
         /// <summary>
-        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <param name="clusterId"></param>
         /// <param name="id"></param>
@@ -22841,7 +22869,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports.
+        ///  ViewSet for managing UDPRoute resources.  UDPRoutes expose UDP services through the Gateway on specific external ports and open those ports on the load balancer firewall.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="clusterId"></param>

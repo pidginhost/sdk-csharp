@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **PublicPorts** | [**GatewayPortRangeRequest**](GatewayPortRangeRequest.md) |  | 
 **Target** | [**GatewayForwardTargetRequest**](GatewayForwardTargetRequest.md) |  | 
 **AllowedSources** | **List&lt;string&gt;** | IPv4 networks; empty means any source. | [optional] 
-**PreserveClientIp** | **bool** | Only false is accepted for now. | [optional] 
+**PreserveClientIp** | **bool** | Keep the client&#39;s address. True needs a server whose default route goes through this gateway, and is refused with the reason otherwise. Left out of a new forward, it is true whenever that holds. | [optional] 
 **Enabled** | **bool** |  | [optional] 
 **Comment** | **string** |  | [optional] 
 

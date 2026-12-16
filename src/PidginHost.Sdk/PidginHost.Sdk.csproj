@@ -12,7 +12,7 @@
     <Description>Official .NET client for the PidginHost API</Description>
     <Copyright>No Copyright</Copyright>
     <RootNamespace>PidginHost.Sdk</RootNamespace>
-    <Version>0.18.0</Version>
+    <Version>0.19.0</Version>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\PidginHost.Sdk.xml</DocumentationFile>
     <RepositoryUrl>https://github.com/pidginhost/sdk-csharp.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
