@@ -2784,7 +2784,7 @@ namespace PidginHost.Sdk.Api
     /// <summary>
     /// The <see cref="IKubernetesClustersUpgradeLbCreateApiResponse"/>
     /// </summary>
-    public interface IKubernetesClustersUpgradeLbCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.LBUpgradePlanResponse?>, IAccepted<PidginHost.Sdk.Model.LBUpgradeDispatchResponse?>
+    public interface IKubernetesClustersUpgradeLbCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.LBUpgradePlanResponse?>, IAccepted<PidginHost.Sdk.Model.LBUpgradeDispatchResponse?>, IConflict<PidginHost.Sdk.Model.LBUpgradeConflictResponse?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -2797,6 +2797,12 @@ namespace PidginHost.Sdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsAccepted { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
     }
 
     /// <summary>
@@ -24466,6 +24472,56 @@ namespace PidginHost.Sdk.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)202);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.LBUpgradeConflictResponse? Conflict()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.LBUpgradeConflictResponse? result = null;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.LBUpgradeConflictResponse? DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.LBUpgradeConflictResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref PidginHost.Sdk.Model.LBUpgradeConflictResponse? result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict([NotNullWhen(true)]out PidginHost.Sdk.Model.LBUpgradeConflictResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
                 }
 
                 return result != null;

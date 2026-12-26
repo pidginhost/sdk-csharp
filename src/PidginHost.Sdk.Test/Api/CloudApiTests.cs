@@ -1483,7 +1483,7 @@ namespace PidginHost.Sdk.Test.Api
         {
             var response = await _instance.CloudServerPackagesByGenerationRetrieveAsync();
             var model = response.Ok();
-            Assert.IsType<PidginHost.Sdk.Model.ServerProduct>(model);
+            Assert.IsType<Dictionary<string, List<GenerationPackage>>>(model);
         }
 
         /// <summary>

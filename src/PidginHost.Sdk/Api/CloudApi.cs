@@ -2807,7 +2807,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// List of available server products
+        /// List the packages of every hardware generation with their prices, keyed by generation slug.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2818,7 +2818,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// List of available server products
+        /// List the packages of every hardware generation with their prices, keyed by generation slug.
         /// </remarks>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ICloudServerPackagesByGenerationRetrieveApiResponse"/>?&gt;</returns>
@@ -5560,7 +5560,7 @@ namespace PidginHost.Sdk.Api
     /// <summary>
     /// The <see cref="ICloudServerPackagesByGenerationRetrieveApiResponse"/>
     /// </summary>
-    public interface ICloudServerPackagesByGenerationRetrieveApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.ServerProduct?>
+    public interface ICloudServerPackagesByGenerationRetrieveApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<Dictionary<string, List<GenerationPackage>>?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -40777,7 +40777,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorCloudServerPackagesByGenerationRetrieve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar);
 
         /// <summary>
-        ///  List of available server products
+        ///  List the packages of every hardware generation with their prices, keyed by generation slug.
         /// </summary>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ICloudServerPackagesByGenerationRetrieveApiResponse"/>&gt;</returns>
@@ -40794,7 +40794,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  List of available server products
+        ///  List the packages of every hardware generation with their prices, keyed by generation slug.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -40921,32 +40921,32 @@ namespace PidginHost.Sdk.Api
             /// Deserializes the response if the response is 200 Ok
             /// </summary>
             /// <returns></returns>
-            public PidginHost.Sdk.Model.ServerProduct? Ok()
+            public Dictionary<string, List<GenerationPackage>>? Ok()
             {
                 bool suppressDefault = false;
-                PidginHost.Sdk.Model.ServerProduct? result = null;
+                Dictionary<string, List<GenerationPackage>>? result = null;
                 OnOk(ref suppressDefault, ref result);
                 if (!suppressDefault)
                     result = DefaultOk();
                 return result;
             }
 
-            private PidginHost.Sdk.Model.ServerProduct? DefaultOk()
+            private Dictionary<string, List<GenerationPackage>>? DefaultOk()
             {
                 // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
                 return IsOk
-                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.ServerProduct>(RawContent, _jsonSerializerOptions)
+                    ? System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, List<GenerationPackage>>>(RawContent, _jsonSerializerOptions)
                     : null;
             }
 
-            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.ServerProduct? result);
+            partial void OnOk(ref bool suppressDefault, ref Dictionary<string, List<GenerationPackage>>? result);
 
             /// <summary>
             /// Returns true if the response is 200 Ok and the deserialized response is not null
             /// </summary>
             /// <param name="result"></param>
             /// <returns></returns>
-            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.ServerProduct? result)
+            public bool TryOk([NotNullWhen(true)]out Dictionary<string, List<GenerationPackage>>? result)
             {
                 result = null;
 

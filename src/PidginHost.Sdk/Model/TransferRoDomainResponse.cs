@@ -27,38 +27,28 @@ using PidginHost.Sdk.Client;
 namespace PidginHost.Sdk.Model
 {
     /// <summary>
-    /// TransferRoDomain
+    /// TransferRoDomainResponse
     /// </summary>
-    public partial class TransferRoDomain : IValidatableObject
+    public partial class TransferRoDomainResponse : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="TransferRoDomain" /> class.
+        /// Initializes a new instance of the <see cref="TransferRoDomainResponse" /> class.
         /// </summary>
-        /// <param name="domain">Domain with tld, ex: example.com</param>
-        /// <param name="authCode">Auth code</param>
+        /// <param name="success">success</param>
         [JsonConstructor]
-        public TransferRoDomain(string domain, string authCode)
+        public TransferRoDomainResponse(bool success)
         {
-            Domain = domain;
-            AuthCode = authCode;
+            Success = success;
             OnCreated();
         }
 
         partial void OnCreated();
 
         /// <summary>
-        /// Domain with tld, ex: example.com
+        /// Gets or Sets Success
         /// </summary>
-        /// <value>Domain with tld, ex: example.com</value>
-        [JsonPropertyName("domain")]
-        public string Domain { get; set; }
-
-        /// <summary>
-        /// Auth code
-        /// </summary>
-        /// <value>Auth code</value>
-        [JsonPropertyName("auth_code")]
-        public string AuthCode { get; set; }
+        [JsonPropertyName("success")]
+        public bool Success { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -67,9 +57,8 @@ namespace PidginHost.Sdk.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class TransferRoDomain {\n");
-            sb.Append("  Domain: ").Append(Domain).Append("\n");
-            sb.Append("  AuthCode: ").Append(AuthCode).Append("\n");
+            sb.Append("class TransferRoDomainResponse {\n");
+            sb.Append("  Success: ").Append(Success).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -81,46 +70,34 @@ namespace PidginHost.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Domain (string) maxLength
-            if (this.Domain != null && this.Domain.Length > 255)
-            {
-                yield return new ValidationResult("Invalid value for Domain, length must be less than 255.", new [] { "Domain" });
-            }
-
-            // AuthCode (string) maxLength
-            if (this.AuthCode != null && this.AuthCode.Length > 255)
-            {
-                yield return new ValidationResult("Invalid value for AuthCode, length must be less than 255.", new [] { "AuthCode" });
-            }
-
             yield break;
         }
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="TransferRoDomain" />
+    /// A Json converter for type <see cref="TransferRoDomainResponse" />
     /// </summary>
-    public partial class TransferRoDomainJsonConverter : JsonConverter<TransferRoDomain>
+    public partial class TransferRoDomainResponseJsonConverter : JsonConverter<TransferRoDomainResponse>
     {
         partial void OnCreated();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TransferRoDomainJsonConverter" /> class.
+        /// Initializes a new instance of the <see cref="TransferRoDomainResponseJsonConverter" /> class.
         /// </summary>
-        public TransferRoDomainJsonConverter()
+        public TransferRoDomainResponseJsonConverter()
         {
             OnCreated();
         }
 
         /// <summary>
-        /// Deserializes json to <see cref="TransferRoDomain" />
+        /// Deserializes json to <see cref="TransferRoDomainResponse" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override TransferRoDomain Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override TransferRoDomainResponse Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -129,8 +106,7 @@ namespace PidginHost.Sdk.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<string?> domain = default;
-            Option<string?> authCode = default;
+            Option<bool?> success = default;
 
             while (utf8JsonReader.Read())
             {
@@ -147,11 +123,8 @@ namespace PidginHost.Sdk.Model
 
                     switch (localVarJsonPropertyName)
                     {
-                        case "domain":
-                            domain = new Option<string?>(utf8JsonReader.GetString()!);
-                            break;
-                        case "auth_code":
-                            authCode = new Option<string?>(utf8JsonReader.GetString()!);
+                        case "success":
+                            success = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         default:
                             break;
@@ -159,46 +132,38 @@ namespace PidginHost.Sdk.Model
                 }
             }
 
-            if (!domain.IsSet)
-                throw new JsonException("Property is required for class TransferRoDomain: domain.");
+            if (!success.IsSet)
+                throw new JsonException("Property is required for class TransferRoDomainResponse: success.");
 
-            if (!authCode.IsSet)
-                throw new JsonException("Property is required for class TransferRoDomain: auth_code.");
+            if (success.IsSet && success.Value == null)
+                throw new JsonException("Property is not nullable for class TransferRoDomainResponse: success.");
 
-            if (domain.IsSet && domain.Value == null)
-                throw new JsonException("Property is not nullable for class TransferRoDomain: domain.");
-
-            if (authCode.IsSet && authCode.Value == null)
-                throw new JsonException("Property is not nullable for class TransferRoDomain: auth_code.");
-
-            return new TransferRoDomain(domain.Value!, authCode.Value!);
+            return new TransferRoDomainResponse(success.Value!.Value!);
         }
 
         /// <summary>
-        /// Serializes a <see cref="TransferRoDomain" />
+        /// Serializes a <see cref="TransferRoDomainResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="transferRoDomain"></param>
+        /// <param name="transferRoDomainResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public override void Write(Utf8JsonWriter writer, TransferRoDomain transferRoDomain, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, TransferRoDomainResponse transferRoDomainResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, transferRoDomain, jsonSerializerOptions);
+            WriteProperties(writer, transferRoDomainResponse, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="TransferRoDomain" />
+        /// Serializes the properties of <see cref="TransferRoDomainResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="transferRoDomain"></param>
+        /// <param name="transferRoDomainResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public void WriteProperties(Utf8JsonWriter writer, TransferRoDomain transferRoDomain, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, TransferRoDomainResponse transferRoDomainResponse, JsonSerializerOptions jsonSerializerOptions)
         {
-            writer.WriteString("domain", transferRoDomain.Domain);
-
-            writer.WriteString("auth_code", transferRoDomain.AuthCode);
+            writer.WriteBoolean("success", transferRoDomainResponse.Success);
         }
     }
 }

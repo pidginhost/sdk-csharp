@@ -39,16 +39,14 @@ namespace PidginHost.Sdk.Model
         /// <param name="message">message</param>
         /// <param name="priority">priority</param>
         /// <param name="serviceId">serviceId</param>
-        /// <param name="attachment">attachment</param>
         [JsonConstructor]
-        public TicketCreateRequest(string subject, int department, string message, Option<TicketCreatePriorityEnum?> priority = default, Option<int?> serviceId = default, Option<System.IO.Stream?> attachment = default)
+        public TicketCreateRequest(string subject, int department, string message, Option<TicketCreatePriorityEnum?> priority = default, Option<int?> serviceId = default)
         {
             Subject = subject;
             Department = department;
             Message = message;
             PriorityOption = priority;
             ServiceIdOption = serviceId;
-            AttachmentOption = attachment;
             OnCreated();
         }
 
@@ -99,19 +97,6 @@ namespace PidginHost.Sdk.Model
         public int? ServiceId { get { return this.ServiceIdOption.Value; } set { this.ServiceIdOption = new(value); } }
 
         /// <summary>
-        /// Used to track the state of Attachment
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<System.IO.Stream?> AttachmentOption { get; private set; }
-
-        /// <summary>
-        /// Gets or Sets Attachment
-        /// </summary>
-        [JsonPropertyName("attachment")]
-        public System.IO.Stream? Attachment { get { return this.AttachmentOption.Value; } set { this.AttachmentOption = new(value); } }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -124,7 +109,6 @@ namespace PidginHost.Sdk.Model
             sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("  Priority: ").Append(Priority).Append("\n");
             sb.Append("  ServiceId: ").Append(ServiceId).Append("\n");
-            sb.Append("  Attachment: ").Append(Attachment).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -195,7 +179,6 @@ namespace PidginHost.Sdk.Model
             Option<string?> message = default;
             Option<TicketCreatePriorityEnum?> priority = default;
             Option<int?> serviceId = default;
-            Option<System.IO.Stream?> attachment = default;
 
             while (utf8JsonReader.Read())
             {
@@ -227,9 +210,6 @@ namespace PidginHost.Sdk.Model
                         case "service_id":
                             serviceId = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
-                        case "attachment":
-                            attachment = new Option<System.IO.Stream?>(JsonSerializer.Deserialize<System.IO.Stream>(ref utf8JsonReader, jsonSerializerOptions)!);
-                            break;
                         default:
                             break;
                     }
@@ -257,10 +237,7 @@ namespace PidginHost.Sdk.Model
             if (priority.IsSet && priority.Value == null)
                 throw new JsonException("Property is not nullable for class TicketCreateRequest: priority.");
 
-            if (attachment.IsSet && attachment.Value == null)
-                throw new JsonException("Property is not nullable for class TicketCreateRequest: attachment.");
-
-            return new TicketCreateRequest(subject.Value!, department.Value!.Value!, message.Value!, priority, serviceId, attachment);
+            return new TicketCreateRequest(subject.Value!, department.Value!.Value!, message.Value!, priority, serviceId);
         }
 
         /// <summary>
@@ -288,9 +265,6 @@ namespace PidginHost.Sdk.Model
             if (ticketCreateRequest.PriorityOption.IsSet && ticketCreateRequest.Priority == null)
                 throw new JsonException("Cannot write null property TicketCreateRequest.Priority to non-nullable JSON property 'priority'.");
 
-            if (ticketCreateRequest.AttachmentOption.IsSet && ticketCreateRequest.Attachment == null)
-                throw new JsonException("Cannot write null property TicketCreateRequest.Attachment to non-nullable JSON property 'attachment'.");
-
             writer.WriteString("subject", ticketCreateRequest.Subject);
 
             writer.WriteNumber("department", ticketCreateRequest.Department);
@@ -307,12 +281,6 @@ namespace PidginHost.Sdk.Model
                     writer.WriteNumber("service_id", ticketCreateRequest.ServiceIdOption.Value!.Value);
                 else
                     writer.WriteNull("service_id");
-
-            if (ticketCreateRequest.AttachmentOption.IsSet)
-            {
-                writer.WritePropertyName("attachment");
-                JsonSerializer.Serialize(writer, ticketCreateRequest.Attachment, jsonSerializerOptions);
-            }
         }
     }
 }

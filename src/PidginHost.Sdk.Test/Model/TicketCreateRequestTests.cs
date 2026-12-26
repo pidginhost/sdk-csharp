@@ -98,14 +98,5 @@ namespace PidginHost.Sdk.Test.Model
         {
             // TODO unit test for the property 'ServiceId'
         }
-
-        /// <summary>
-        /// Test the property 'Attachment'
-        /// </summary>
-        [Fact]
-        public void AttachmentTest()
-        {
-            // TODO unit test for the property 'Attachment'
-        }
     }
 }

@@ -4312,18 +4312,18 @@ Manage private networks
 
 <a id="cloudserverpackagesbygenerationretrieve"></a>
 # **CloudServerPackagesByGenerationRetrieve**
-> ServerProduct CloudServerPackagesByGenerationRetrieve ()
+> Dictionary&lt;string, List&lt;GenerationPackage&gt;&gt; CloudServerPackagesByGenerationRetrieve ()
 
 
 
-List of available server products
+List the packages of every hardware generation with their prices, keyed by generation slug.
 
 
 ### Parameters
 This endpoint does not need any parameter.
 ### Return type
 
-[**ServerProduct**](ServerProduct.md)
+**Dictionary<string, List<GenerationPackage>>**
 
 ### Authorization
 

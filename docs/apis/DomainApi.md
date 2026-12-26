@@ -434,7 +434,7 @@ Manage your domains
 
 <a id="domaindomainrenewcreate"></a>
 # **DomainDomainRenewCreate**
-> RenewDomain DomainDomainRenewCreate (string domain, RenewDomainRequest renewDomainRequest)
+> RenewDomainResponse DomainDomainRenewCreate (string domain, RenewDomainRequest renewDomainRequest)
 
 
 
@@ -450,7 +450,7 @@ Manage your domains
 
 ### Return type
 
-[**RenewDomain**](RenewDomain.md)
+[**RenewDomainResponse**](RenewDomainResponse.md)
 
 ### Authorization
 
@@ -507,7 +507,7 @@ Manage your domains
 
 <a id="domaindomaintransferrodomaincreate"></a>
 # **DomainDomainTransferRoDomainCreate**
-> TransferRoDomain DomainDomainTransferRoDomainCreate (TransferRoDomainRequest transferRoDomainRequest)
+> TransferRoDomainResponse DomainDomainTransferRoDomainCreate (TransferRoDomainRequest transferRoDomainRequest)
 
 
 
@@ -522,7 +522,7 @@ Manage your domains
 
 ### Return type
 
-[**TransferRoDomain**](TransferRoDomain.md)
+[**TransferRoDomainResponse**](TransferRoDomainResponse.md)
 
 ### Authorization
 

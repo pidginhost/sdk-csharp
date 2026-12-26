@@ -35,12 +35,10 @@ namespace PidginHost.Sdk.Model
         /// Initializes a new instance of the <see cref="TicketReplyRequest" /> class.
         /// </summary>
         /// <param name="message">message</param>
-        /// <param name="attachment">attachment</param>
         [JsonConstructor]
-        public TicketReplyRequest(string message, Option<System.IO.Stream?> attachment = default)
+        public TicketReplyRequest(string message)
         {
             Message = message;
-            AttachmentOption = attachment;
             OnCreated();
         }
 
@@ -53,19 +51,6 @@ namespace PidginHost.Sdk.Model
         public string Message { get; set; }
 
         /// <summary>
-        /// Used to track the state of Attachment
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<System.IO.Stream?> AttachmentOption { get; private set; }
-
-        /// <summary>
-        /// Gets or Sets Attachment
-        /// </summary>
-        [JsonPropertyName("attachment")]
-        public System.IO.Stream? Attachment { get { return this.AttachmentOption.Value; } set { this.AttachmentOption = new(value); } }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -74,7 +59,6 @@ namespace PidginHost.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class TicketReplyRequest {\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
-            sb.Append("  Attachment: ").Append(Attachment).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -129,7 +113,6 @@ namespace PidginHost.Sdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string?> message = default;
-            Option<System.IO.Stream?> attachment = default;
 
             while (utf8JsonReader.Read())
             {
@@ -149,9 +132,6 @@ namespace PidginHost.Sdk.Model
                         case "message":
                             message = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
-                        case "attachment":
-                            attachment = new Option<System.IO.Stream?>(JsonSerializer.Deserialize<System.IO.Stream>(ref utf8JsonReader, jsonSerializerOptions)!);
-                            break;
                         default:
                             break;
                     }
@@ -164,10 +144,7 @@ namespace PidginHost.Sdk.Model
             if (message.IsSet && message.Value == null)
                 throw new JsonException("Property is not nullable for class TicketReplyRequest: message.");
 
-            if (attachment.IsSet && attachment.Value == null)
-                throw new JsonException("Property is not nullable for class TicketReplyRequest: attachment.");
-
-            return new TicketReplyRequest(message.Value!, attachment);
+            return new TicketReplyRequest(message.Value!);
         }
 
         /// <summary>
@@ -192,16 +169,7 @@ namespace PidginHost.Sdk.Model
         /// <param name="jsonSerializerOptions"></param>
         public void WriteProperties(Utf8JsonWriter writer, TicketReplyRequest ticketReplyRequest, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (ticketReplyRequest.AttachmentOption.IsSet && ticketReplyRequest.Attachment == null)
-                throw new JsonException("Cannot write null property TicketReplyRequest.Attachment to non-nullable JSON property 'attachment'.");
-
             writer.WriteString("message", ticketReplyRequest.Message);
-
-            if (ticketReplyRequest.AttachmentOption.IsSet)
-            {
-                writer.WritePropertyName("attachment");
-                JsonSerializer.Serialize(writer, ticketReplyRequest.Attachment, jsonSerializerOptions);
-            }
         }
     }
 }

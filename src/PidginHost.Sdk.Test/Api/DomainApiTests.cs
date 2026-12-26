@@ -198,7 +198,7 @@ namespace PidginHost.Sdk.Test.Api
             RenewDomainRequest renewDomainRequest = default!;
             var response = await _instance.DomainDomainRenewCreateAsync(domain, renewDomainRequest);
             var model = response.Ok();
-            Assert.IsType<PidginHost.Sdk.Model.RenewDomain>(model);
+            Assert.IsType<PidginHost.Sdk.Model.RenewDomainResponse>(model);
         }
 
         /// <summary>
@@ -222,7 +222,7 @@ namespace PidginHost.Sdk.Test.Api
             TransferRoDomainRequest transferRoDomainRequest = default!;
             var response = await _instance.DomainDomainTransferRoDomainCreateAsync(transferRoDomainRequest);
             var model = response.Ok();
-            Assert.IsType<PidginHost.Sdk.Model.TransferRoDomain>(model);
+            Assert.IsType<PidginHost.Sdk.Model.TransferRoDomainResponse>(model);
         }
 
         /// <summary>

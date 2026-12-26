@@ -73,6 +73,42 @@ namespace PidginHost.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Contact'
+        /// </summary>
+        [Fact]
+        public void ContactTest()
+        {
+            // TODO unit test for the property 'Contact'
+        }
+
+        /// <summary>
+        /// Test the property 'Technical'
+        /// </summary>
+        [Fact]
+        public void TechnicalTest()
+        {
+            // TODO unit test for the property 'Technical'
+        }
+
+        /// <summary>
+        /// Test the property 'Admin'
+        /// </summary>
+        [Fact]
+        public void AdminTest()
+        {
+            // TODO unit test for the property 'Admin'
+        }
+
+        /// <summary>
+        /// Test the property 'Billing'
+        /// </summary>
+        [Fact]
+        public void BillingTest()
+        {
+            // TODO unit test for the property 'Billing'
+        }
+
+        /// <summary>
         /// Test the property 'Years'
         /// </summary>
         [Fact]

@@ -27,28 +27,28 @@ using PidginHost.Sdk.Client;
 namespace PidginHost.Sdk.Model
 {
     /// <summary>
-    /// RenewDomain
+    /// RenewDomainResponse
     /// </summary>
-    public partial class RenewDomain : IValidatableObject
+    public partial class RenewDomainResponse : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="RenewDomain" /> class.
+        /// Initializes a new instance of the <see cref="RenewDomainResponse" /> class.
         /// </summary>
-        /// <param name="years">years</param>
+        /// <param name="status">status</param>
         [JsonConstructor]
-        public RenewDomain(int years)
+        public RenewDomainResponse(string status)
         {
-            Years = years;
+            Status = status;
             OnCreated();
         }
 
         partial void OnCreated();
 
         /// <summary>
-        /// Gets or Sets Years
+        /// Gets or Sets Status
         /// </summary>
-        [JsonPropertyName("years")]
-        public int Years { get; set; }
+        [JsonPropertyName("status")]
+        public string Status { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -57,8 +57,8 @@ namespace PidginHost.Sdk.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class RenewDomain {\n");
-            sb.Append("  Years: ").Append(Years).Append("\n");
+            sb.Append("class RenewDomainResponse {\n");
+            sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -70,40 +70,34 @@ namespace PidginHost.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Years (int) minimum
-            if (this.Years < (int)1)
-            {
-                yield return new ValidationResult("Invalid value for Years, must be a value greater than or equal to 1.", new [] { "Years" });
-            }
-
             yield break;
         }
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="RenewDomain" />
+    /// A Json converter for type <see cref="RenewDomainResponse" />
     /// </summary>
-    public partial class RenewDomainJsonConverter : JsonConverter<RenewDomain>
+    public partial class RenewDomainResponseJsonConverter : JsonConverter<RenewDomainResponse>
     {
         partial void OnCreated();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RenewDomainJsonConverter" /> class.
+        /// Initializes a new instance of the <see cref="RenewDomainResponseJsonConverter" /> class.
         /// </summary>
-        public RenewDomainJsonConverter()
+        public RenewDomainResponseJsonConverter()
         {
             OnCreated();
         }
 
         /// <summary>
-        /// Deserializes json to <see cref="RenewDomain" />
+        /// Deserializes json to <see cref="RenewDomainResponse" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override RenewDomain Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override RenewDomainResponse Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -112,7 +106,7 @@ namespace PidginHost.Sdk.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<int?> years = default;
+            Option<string?> status = default;
 
             while (utf8JsonReader.Read())
             {
@@ -129,8 +123,8 @@ namespace PidginHost.Sdk.Model
 
                     switch (localVarJsonPropertyName)
                     {
-                        case "years":
-                            years = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                        case "status":
+                            status = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         default:
                             break;
@@ -138,38 +132,38 @@ namespace PidginHost.Sdk.Model
                 }
             }
 
-            if (!years.IsSet)
-                throw new JsonException("Property is required for class RenewDomain: years.");
+            if (!status.IsSet)
+                throw new JsonException("Property is required for class RenewDomainResponse: status.");
 
-            if (years.IsSet && years.Value == null)
-                throw new JsonException("Property is not nullable for class RenewDomain: years.");
+            if (status.IsSet && status.Value == null)
+                throw new JsonException("Property is not nullable for class RenewDomainResponse: status.");
 
-            return new RenewDomain(years.Value!.Value!);
+            return new RenewDomainResponse(status.Value!);
         }
 
         /// <summary>
-        /// Serializes a <see cref="RenewDomain" />
+        /// Serializes a <see cref="RenewDomainResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="renewDomain"></param>
+        /// <param name="renewDomainResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public override void Write(Utf8JsonWriter writer, RenewDomain renewDomain, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, RenewDomainResponse renewDomainResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, renewDomain, jsonSerializerOptions);
+            WriteProperties(writer, renewDomainResponse, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="RenewDomain" />
+        /// Serializes the properties of <see cref="RenewDomainResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="renewDomain"></param>
+        /// <param name="renewDomainResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public void WriteProperties(Utf8JsonWriter writer, RenewDomain renewDomain, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, RenewDomainResponse renewDomainResponse, JsonSerializerOptions jsonSerializerOptions)
         {
-            writer.WriteNumber("years", renewDomain.Years);
+            writer.WriteString("status", renewDomainResponse.Status);
         }
     }
 }

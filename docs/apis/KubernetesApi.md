@@ -2728,6 +2728,7 @@ Inspect or perform the load-balancer upgrade the server computes for this cluste
 |-------------|-------------|------------------|
 | **200** |  |  -  |
 | **202** |  |  -  |
+| **409** | A refused upgrade returns the current plan. If the account has no cloud service, the response contains code, message and extra instead. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

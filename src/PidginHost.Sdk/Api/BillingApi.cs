@@ -225,7 +225,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Download invoice PDF. Use ?type&#x3D;proforma or ?type&#x3D;fiscal.
+        /// Download the invoice as a PDF: the fiscal invoice once it is issued, the proforma before that.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
@@ -237,7 +237,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Download invoice PDF. Use ?type&#x3D;proforma or ?type&#x3D;fiscal.
+        /// Download the invoice as a PDF: the fiscal invoice once it is issued, the proforma before that.
         /// </remarks>
         /// <param name="id"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3221,7 +3221,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorBillingInvoicesPdfRetrieve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id);
 
         /// <summary>
-        ///  Download invoice PDF. Use ?type&#x3D;proforma or ?type&#x3D;fiscal.
+        ///  Download the invoice as a PDF: the fiscal invoice once it is issued, the proforma before that.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3239,7 +3239,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Download invoice PDF. Use ?type&#x3D;proforma or ?type&#x3D;fiscal.
+        ///  Download the invoice as a PDF: the fiscal invoice once it is issued, the proforma before that.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>

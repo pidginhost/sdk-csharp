@@ -36,12 +36,20 @@ namespace PidginHost.Sdk.Model
         /// </summary>
         /// <param name="domain">Domain with tld, ex: example.com</param>
         /// <param name="nameservers">List of 2-5 name-servers separated by comma.</param>
+        /// <param name="contact">contact</param>
+        /// <param name="technical">technical</param>
+        /// <param name="admin">admin</param>
+        /// <param name="billing">billing</param>
         /// <param name="years">years (default to 1)</param>
         [JsonConstructor]
-        public DomainCreateRequest(string domain, string nameservers, Option<int?> years = default)
+        public DomainCreateRequest(string domain, string nameservers, DomainRegistrantRequest contact, DomainRegistrantRequest technical, DomainRegistrantRequest admin, DomainRegistrantRequest billing, Option<int?> years = default)
         {
             Domain = domain;
             Nameservers = nameservers;
+            Contact = contact;
+            Technical = technical;
+            Admin = admin;
+            Billing = billing;
             YearsOption = years;
             OnCreated();
         }
@@ -61,6 +69,30 @@ namespace PidginHost.Sdk.Model
         /// <value>List of 2-5 name-servers separated by comma.</value>
         [JsonPropertyName("nameservers")]
         public string Nameservers { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Contact
+        /// </summary>
+        [JsonPropertyName("contact")]
+        public DomainRegistrantRequest Contact { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Technical
+        /// </summary>
+        [JsonPropertyName("technical")]
+        public DomainRegistrantRequest Technical { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Admin
+        /// </summary>
+        [JsonPropertyName("admin")]
+        public DomainRegistrantRequest Admin { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Billing
+        /// </summary>
+        [JsonPropertyName("billing")]
+        public DomainRegistrantRequest Billing { get; set; }
 
         /// <summary>
         /// Used to track the state of Years
@@ -85,6 +117,10 @@ namespace PidginHost.Sdk.Model
             sb.Append("class DomainCreateRequest {\n");
             sb.Append("  Domain: ").Append(Domain).Append("\n");
             sb.Append("  Nameservers: ").Append(Nameservers).Append("\n");
+            sb.Append("  Contact: ").Append(Contact).Append("\n");
+            sb.Append("  Technical: ").Append(Technical).Append("\n");
+            sb.Append("  Admin: ").Append(Admin).Append("\n");
+            sb.Append("  Billing: ").Append(Billing).Append("\n");
             sb.Append("  Years: ").Append(Years).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -165,6 +201,10 @@ namespace PidginHost.Sdk.Model
 
             Option<string?> domain = default;
             Option<string?> nameservers = default;
+            Option<DomainRegistrantRequest?> contact = default;
+            Option<DomainRegistrantRequest?> technical = default;
+            Option<DomainRegistrantRequest?> admin = default;
+            Option<DomainRegistrantRequest?> billing = default;
             Option<int?> years = default;
 
             while (utf8JsonReader.Read())
@@ -188,6 +228,18 @@ namespace PidginHost.Sdk.Model
                         case "nameservers":
                             nameservers = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "contact":
+                            contact = new Option<DomainRegistrantRequest?>(JsonSerializer.Deserialize<DomainRegistrantRequest>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "technical":
+                            technical = new Option<DomainRegistrantRequest?>(JsonSerializer.Deserialize<DomainRegistrantRequest>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "admin":
+                            admin = new Option<DomainRegistrantRequest?>(JsonSerializer.Deserialize<DomainRegistrantRequest>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "billing":
+                            billing = new Option<DomainRegistrantRequest?>(JsonSerializer.Deserialize<DomainRegistrantRequest>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "years":
                             years = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
@@ -203,16 +255,40 @@ namespace PidginHost.Sdk.Model
             if (!nameservers.IsSet)
                 throw new JsonException("Property is required for class DomainCreateRequest: nameservers.");
 
+            if (!contact.IsSet)
+                throw new JsonException("Property is required for class DomainCreateRequest: contact.");
+
+            if (!technical.IsSet)
+                throw new JsonException("Property is required for class DomainCreateRequest: technical.");
+
+            if (!admin.IsSet)
+                throw new JsonException("Property is required for class DomainCreateRequest: admin.");
+
+            if (!billing.IsSet)
+                throw new JsonException("Property is required for class DomainCreateRequest: billing.");
+
             if (domain.IsSet && domain.Value == null)
                 throw new JsonException("Property is not nullable for class DomainCreateRequest: domain.");
 
             if (nameservers.IsSet && nameservers.Value == null)
                 throw new JsonException("Property is not nullable for class DomainCreateRequest: nameservers.");
 
+            if (contact.IsSet && contact.Value == null)
+                throw new JsonException("Property is not nullable for class DomainCreateRequest: contact.");
+
+            if (technical.IsSet && technical.Value == null)
+                throw new JsonException("Property is not nullable for class DomainCreateRequest: technical.");
+
+            if (admin.IsSet && admin.Value == null)
+                throw new JsonException("Property is not nullable for class DomainCreateRequest: admin.");
+
+            if (billing.IsSet && billing.Value == null)
+                throw new JsonException("Property is not nullable for class DomainCreateRequest: billing.");
+
             if (years.IsSet && years.Value == null)
                 throw new JsonException("Property is not nullable for class DomainCreateRequest: years.");
 
-            return new DomainCreateRequest(domain.Value!, nameservers.Value!, years);
+            return new DomainCreateRequest(domain.Value!, nameservers.Value!, contact.Value!, technical.Value!, admin.Value!, billing.Value!, years);
         }
 
         /// <summary>
@@ -244,6 +320,14 @@ namespace PidginHost.Sdk.Model
 
             writer.WriteString("nameservers", domainCreateRequest.Nameservers);
 
+            writer.WritePropertyName("contact");
+            JsonSerializer.Serialize(writer, domainCreateRequest.Contact, jsonSerializerOptions);
+            writer.WritePropertyName("technical");
+            JsonSerializer.Serialize(writer, domainCreateRequest.Technical, jsonSerializerOptions);
+            writer.WritePropertyName("admin");
+            JsonSerializer.Serialize(writer, domainCreateRequest.Admin, jsonSerializerOptions);
+            writer.WritePropertyName("billing");
+            JsonSerializer.Serialize(writer, domainCreateRequest.Billing, jsonSerializerOptions);
             if (domainCreateRequest.YearsOption.IsSet)
                 writer.WriteNumber("years", domainCreateRequest.YearsOption.Value!.Value);
         }

@@ -282,6 +282,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new GatewayStateEnumJsonConverter());
             _jsonOptions.Converters.Add(new GatewayStateEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new GatewayStatusJsonConverter());
+            _jsonOptions.Converters.Add(new GenerationPackageJsonConverter());
             _jsonOptions.Converters.Add(new HTTPRouteJsonConverter());
             _jsonOptions.Converters.Add(new HTTPRouteRequestJsonConverter());
             _jsonOptions.Converters.Add(new HardwareGenerationJsonConverter());
@@ -327,6 +328,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new LBReimageStartJsonConverter());
             _jsonOptions.Converters.Add(new LBReimageStartedJsonConverter());
             _jsonOptions.Converters.Add(new LBReimageStatusJsonConverter());
+            _jsonOptions.Converters.Add(new LBUpgradeConflictResponseJsonConverter());
             _jsonOptions.Converters.Add(new LBUpgradeDispatchResponseJsonConverter());
             _jsonOptions.Converters.Add(new LBUpgradePlanResponseJsonConverter());
             _jsonOptions.Converters.Add(new LBUpgradeRequestJsonConverter());
@@ -475,8 +477,8 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new ReinstallRequestJsonConverter());
             _jsonOptions.Converters.Add(new ReinstallResponseJsonConverter());
             _jsonOptions.Converters.Add(new RemoveServerResponseJsonConverter());
-            _jsonOptions.Converters.Add(new RenewDomainJsonConverter());
             _jsonOptions.Converters.Add(new RenewDomainRequestJsonConverter());
+            _jsonOptions.Converters.Add(new RenewDomainResponseJsonConverter());
             _jsonOptions.Converters.Add(new RescueEnterQueuedJsonConverter());
             _jsonOptions.Converters.Add(new RescueExitQueuedJsonConverter());
             _jsonOptions.Converters.Add(new ResourceBillingJsonConverter());
@@ -595,8 +597,8 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new ToggleCloudVMAccessRequestJsonConverter());
             _jsonOptions.Converters.Add(new ToggleCloudVMAccessResponseJsonConverter());
             _jsonOptions.Converters.Add(new ToggleInboundRequestJsonConverter());
-            _jsonOptions.Converters.Add(new TransferRoDomainJsonConverter());
             _jsonOptions.Converters.Add(new TransferRoDomainRequestJsonConverter());
+            _jsonOptions.Converters.Add(new TransferRoDomainResponseJsonConverter());
             _jsonOptions.Converters.Add(new UDPRouteJsonConverter());
             _jsonOptions.Converters.Add(new UDPRouteRequestJsonConverter());
             _jsonOptions.Converters.Add(new VersionEnumJsonConverter());

@@ -42,7 +42,7 @@ namespace PidginHost.Sdk.Model
         /// <param name="exchange">Mail exchange host (MX).</param>
         /// <param name="preference">MX preference / priority.</param>
         /// <param name="txtdata">TXT record data.</param>
-        /// <param name="unencoded">Unencoded TXT value.</param>
+        /// <param name="unencoded">1 when txtdata is plain text, 0 when it is already in zone file format (TXT).</param>
         /// <param name="target">SRV target host.</param>
         /// <param name="priority">SRV priority.</param>
         /// <param name="weight">SRV weight.</param>
@@ -175,9 +175,9 @@ namespace PidginHost.Sdk.Model
         public Option<string?> UnencodedOption { get; private set; }
 
         /// <summary>
-        /// Unencoded TXT value.
+        /// 1 when txtdata is plain text, 0 when it is already in zone file format (TXT).
         /// </summary>
-        /// <value>Unencoded TXT value.</value>
+        /// <value>1 when txtdata is plain text, 0 when it is already in zone file format (TXT).</value>
         [JsonPropertyName("unencoded")]
         public string? Unencoded { get { return this.UnencodedOption.Value; } set { this.UnencodedOption = new(value); } }
 

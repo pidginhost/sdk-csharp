@@ -767,7 +767,8 @@ paths:
       - billing
   /api/billing/invoices/{id}/pdf/:
     get:
-      description: Download invoice PDF. Use ?type=proforma or ?type=fiscal.
+      description: "Download the invoice as a PDF: the fiscal invoice once it is issued,\
+        \ the proforma before that."
       operationId: billing_invoices_pdf_retrieve
       parameters:
       - explode: false
@@ -4943,14 +4944,15 @@ paths:
       - cloud
   /api/cloud/server-packages/by-generation/:
     get:
-      description: List of available server products
+      description: "List the packages of every hardware generation with their prices,\
+        \ keyed by generation slug."
       operationId: cloud_server_packages_by_generation_retrieve
       responses:
         "200":
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ServerProduct"
+                $ref: "#/components/schemas/PackagesByGeneration"
           description: ""
       security:
       - tokenAuth: []
@@ -6908,7 +6910,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/RenewDomain"
+                $ref: "#/components/schemas/RenewDomainResponse"
           description: ""
       security:
       - tokenAuth: []
@@ -6978,7 +6980,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TransferRoDomain"
+                $ref: "#/components/schemas/TransferRoDomainResponse"
           description: ""
       security:
       - tokenAuth: []
@@ -12704,6 +12706,14 @@ paths:
               schema:
                 $ref: "#/components/schemas/LBUpgradeDispatchResponse"
           description: ""
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LBUpgradeConflictResponse"
+          description: "A refused upgrade returns the current plan. If the account\
+            \ has no cloud service, the response contains code, message and extra\
+            \ instead."
       security:
       - tokenAuth: []
       - cookieAuth: []
@@ -12817,7 +12827,7 @@ paths:
               $ref: "#/components/schemas/TicketCreateRequest"
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/TicketCreateRequest"
+              $ref: "#/components/schemas/TicketCreateUploadRequest"
         required: true
       responses:
         "201":
@@ -12955,7 +12965,7 @@ paths:
               $ref: "#/components/schemas/TicketReplyRequest"
           multipart/form-data:
             schema:
-              $ref: "#/components/schemas/TicketReplyRequest"
+              $ref: "#/components/schemas/TicketReplyUploadRequest"
         required: true
       responses:
         "201":
@@ -15435,7 +15445,8 @@ components:
           minLength: 1
           type: string
         unencoded:
-          description: Unencoded TXT value.
+          description: "1 when txtdata is plain text, 0 when it is already in zone\
+            \ file format (TXT)."
           minLength: 1
           type: string
         target:
@@ -16168,6 +16179,58 @@ components:
         domain: domain
         nameservers: nameservers
         years: 1
+        contact:
+          first_name: first_name
+          last_name: last_name
+          company: company
+          address: address
+          city: city
+          region: region
+          postal_code: postal_code
+          country: AF
+          email: email
+          phone: phone
+          cif_cnp: cif_cnp
+          reg_com: reg_com
+        technical:
+          first_name: first_name
+          last_name: last_name
+          company: company
+          address: address
+          city: city
+          region: region
+          postal_code: postal_code
+          country: AF
+          email: email
+          phone: phone
+          cif_cnp: cif_cnp
+          reg_com: reg_com
+        admin:
+          first_name: first_name
+          last_name: last_name
+          company: company
+          address: address
+          city: city
+          region: region
+          postal_code: postal_code
+          country: AF
+          email: email
+          phone: phone
+          cif_cnp: cif_cnp
+          reg_com: reg_com
+        billing:
+          first_name: first_name
+          last_name: last_name
+          company: company
+          address: address
+          city: city
+          region: region
+          postal_code: postal_code
+          country: AF
+          email: email
+          phone: phone
+          cif_cnp: cif_cnp
+          reg_com: reg_com
       properties:
         domain:
           description: "Domain with tld, ex: example.com"
@@ -16183,9 +16246,21 @@ components:
           maximum: 10
           minimum: 1
           type: integer
+        contact:
+          $ref: "#/components/schemas/DomainRegistrantRequest"
+        technical:
+          $ref: "#/components/schemas/DomainRegistrantRequest"
+        admin:
+          $ref: "#/components/schemas/DomainRegistrantRequest"
+        billing:
+          $ref: "#/components/schemas/DomainRegistrantRequest"
       required:
+      - admin
+      - billing
+      - contact
       - domain
       - nameservers
+      - technical
       type: object
     DomainRegistrant:
       example:
@@ -18884,6 +18959,49 @@ components:
       - state_reason
       - uptime_s
       type: object
+    GenerationPackage:
+      description: A server package priced for one hardware generation.
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+        cpu:
+          nullable: true
+          type: integer
+        ram:
+          description: "Memory, in GB."
+          nullable: true
+          type: integer
+        disk_size:
+          description: "Disk size, in GB."
+          nullable: true
+          type: integer
+        traffic:
+          description: "Included monthly traffic, in TB."
+          nullable: true
+          type: integer
+        price:
+          format: decimal
+          pattern: "^-?\\d{0,9}(?:\\.\\d{0,2})?$"
+          type: string
+        price_per_hour:
+          format: decimal
+          pattern: "^-?\\d{0,7}(?:\\.\\d{0,4})?$"
+          type: string
+      required:
+      - cpu
+      - disk_size
+      - id
+      - name
+      - price
+      - price_per_hour
+      - ram
+      - slug
+      - traffic
+      type: object
     HTTPRoute:
       description: New routes use HTTP by default. Omit enable_tls on updates to keep
         the current listener.
@@ -20123,6 +20241,48 @@ components:
       - operation
       - start
       type: object
+    LBUpgradeConflictResponse:
+      example:
+        inspection_id: inspection_id
+        convergence: convergence
+        level: 6
+        actions:
+        - actions
+        - actions
+        blockers:
+        - blockers
+        - blockers
+        can_execute: true
+        code: code
+        message: message
+        extra:
+          key: ""
+      properties:
+        inspection_id:
+          type: string
+        convergence:
+          type: string
+        level:
+          nullable: true
+          type: integer
+        actions:
+          items:
+            type: string
+          type: array
+        blockers:
+          items:
+            type: string
+          type: array
+        can_execute:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        extra:
+          additionalProperties: {}
+          type: object
+      type: object
     LBUpgradeDispatchResponse:
       example:
         operation_id: operation_id
@@ -20686,6 +20846,12 @@ components:
       - referral_reward
       - used_for_wishlist
       type: string
+    PackagesByGeneration:
+      additionalProperties:
+        items:
+          $ref: "#/components/schemas/GenerationPackage"
+        type: array
+      type: object
     PaginatedAPITokenListList:
       example:
         count: 123
@@ -24796,16 +24962,6 @@ components:
       required:
       - removed
       type: object
-    RenewDomain:
-      example:
-        years: 1
-      properties:
-        years:
-          minimum: 1
-          type: integer
-      required:
-      - years
-      type: object
     RenewDomainRequest:
       example:
         years: 1
@@ -24815,6 +24971,15 @@ components:
           type: integer
       required:
       - years
+      type: object
+    RenewDomainResponse:
+      example:
+        status: status
+      properties:
+        status:
+          type: string
+      required:
+      - status
       type: object
     RescueEnterQueued:
       example:
@@ -27502,7 +27667,29 @@ components:
         priority: ""
         service_id: 6
         message: message
-        attachment: ""
+      properties:
+        subject:
+          maxLength: 1000
+          minLength: 1
+          type: string
+        department:
+          type: integer
+        priority:
+          allOf:
+          - $ref: "#/components/schemas/TicketCreatePriorityEnum"
+          default: low
+        service_id:
+          nullable: true
+          type: integer
+        message:
+          minLength: 1
+          type: string
+      required:
+      - department
+      - message
+      - subject
+      type: object
+    TicketCreateUploadRequest:
       properties:
         subject:
           maxLength: 1000
@@ -27693,13 +27880,9 @@ components:
     TicketReplyRequest:
       example:
         message: message
-        attachment: ""
       properties:
         message:
           minLength: 1
-          type: string
-        attachment:
-          format: binary
           type: string
       required:
       - message
@@ -27709,6 +27892,17 @@ components:
         message: message
       properties:
         message:
+          type: string
+      required:
+      - message
+      type: object
+    TicketReplyUploadRequest:
+      properties:
+        message:
+          minLength: 1
+          type: string
+        attachment:
+          format: binary
           type: string
       required:
       - message
@@ -27776,23 +27970,6 @@ components:
         enable:
           type: boolean
       type: object
-    TransferRoDomain:
-      example:
-        domain: domain
-        auth_code: auth_code
-      properties:
-        domain:
-          description: "Domain with tld, ex: example.com"
-          maxLength: 255
-          type: string
-        auth_code:
-          description: Auth code
-          maxLength: 255
-          type: string
-      required:
-      - auth_code
-      - domain
-      type: object
     TransferRoDomainRequest:
       example:
         domain: domain
@@ -27811,6 +27988,15 @@ components:
       required:
       - auth_code
       - domain
+      type: object
+    TransferRoDomainResponse:
+      example:
+        success: true
+      properties:
+        success:
+          type: boolean
+      required:
+      - success
       type: object
     UDPRoute:
       description: A Service route owns one public port for its protocol.

@@ -747,7 +747,7 @@ namespace PidginHost.Sdk.Api
     /// <summary>
     /// The <see cref="IDomainDomainRenewCreateApiResponse"/>
     /// </summary>
-    public interface IDomainDomainRenewCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.RenewDomain?>
+    public interface IDomainDomainRenewCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.RenewDomainResponse?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -771,7 +771,7 @@ namespace PidginHost.Sdk.Api
     /// <summary>
     /// The <see cref="IDomainDomainTransferRoDomainCreateApiResponse"/>
     /// </summary>
-    public interface IDomainDomainTransferRoDomainCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.TransferRoDomain?>
+    public interface IDomainDomainTransferRoDomainCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.TransferRoDomainResponse?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -4660,32 +4660,32 @@ namespace PidginHost.Sdk.Api
             /// Deserializes the response if the response is 200 Ok
             /// </summary>
             /// <returns></returns>
-            public PidginHost.Sdk.Model.RenewDomain? Ok()
+            public PidginHost.Sdk.Model.RenewDomainResponse? Ok()
             {
                 bool suppressDefault = false;
-                PidginHost.Sdk.Model.RenewDomain? result = null;
+                PidginHost.Sdk.Model.RenewDomainResponse? result = null;
                 OnOk(ref suppressDefault, ref result);
                 if (!suppressDefault)
                     result = DefaultOk();
                 return result;
             }
 
-            private PidginHost.Sdk.Model.RenewDomain? DefaultOk()
+            private PidginHost.Sdk.Model.RenewDomainResponse? DefaultOk()
             {
                 // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
                 return IsOk
-                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.RenewDomain>(RawContent, _jsonSerializerOptions)
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.RenewDomainResponse>(RawContent, _jsonSerializerOptions)
                     : null;
             }
 
-            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.RenewDomain? result);
+            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.RenewDomainResponse? result);
 
             /// <summary>
             /// Returns true if the response is 200 Ok and the deserialized response is not null
             /// </summary>
             /// <param name="result"></param>
             /// <returns></returns>
-            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.RenewDomain? result)
+            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.RenewDomainResponse? result)
             {
                 result = null;
 
@@ -5196,32 +5196,32 @@ namespace PidginHost.Sdk.Api
             /// Deserializes the response if the response is 200 Ok
             /// </summary>
             /// <returns></returns>
-            public PidginHost.Sdk.Model.TransferRoDomain? Ok()
+            public PidginHost.Sdk.Model.TransferRoDomainResponse? Ok()
             {
                 bool suppressDefault = false;
-                PidginHost.Sdk.Model.TransferRoDomain? result = null;
+                PidginHost.Sdk.Model.TransferRoDomainResponse? result = null;
                 OnOk(ref suppressDefault, ref result);
                 if (!suppressDefault)
                     result = DefaultOk();
                 return result;
             }
 
-            private PidginHost.Sdk.Model.TransferRoDomain? DefaultOk()
+            private PidginHost.Sdk.Model.TransferRoDomainResponse? DefaultOk()
             {
                 // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
                 return IsOk
-                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.TransferRoDomain>(RawContent, _jsonSerializerOptions)
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.TransferRoDomainResponse>(RawContent, _jsonSerializerOptions)
                     : null;
             }
 
-            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.TransferRoDomain? result);
+            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.TransferRoDomainResponse? result);
 
             /// <summary>
             /// Returns true if the response is 200 Ok and the deserialized response is not null
             /// </summary>
             /// <param name="result"></param>
             /// <returns></returns>
-            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.TransferRoDomain? result)
+            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.TransferRoDomainResponse? result)
             {
                 result = null;
 
