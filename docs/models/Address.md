@@ -6,10 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **int** |  | [readonly] 
 **Country** | **CountryEnum** |  | 
+**VarAddress** | **string** |  | 
 **City** | **string** |  | [optional] 
 **Region** | **string** |  | [optional] 
 **Zipcode** | **string** |  | [optional] 
-**VarAddress** | **string** |  | [optional] 
 **RegionFk** | **int** |  | [optional] 
 **LocalityFk** | **int** |  | [optional] 
 

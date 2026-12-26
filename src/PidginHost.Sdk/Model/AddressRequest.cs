@@ -35,20 +35,20 @@ namespace PidginHost.Sdk.Model
         /// Initializes a new instance of the <see cref="AddressRequest" /> class.
         /// </summary>
         /// <param name="country">country</param>
+        /// <param name="address">address</param>
         /// <param name="city">city</param>
         /// <param name="region">region</param>
         /// <param name="zipcode">zipcode</param>
-        /// <param name="address">address</param>
         /// <param name="regionFk">regionFk</param>
         /// <param name="localityFk">localityFk</param>
         [JsonConstructor]
-        public AddressRequest(CountryEnum country, Option<string?> city = default, Option<string?> region = default, Option<string?> zipcode = default, Option<string?> address = default, Option<int?> regionFk = default, Option<int?> localityFk = default)
+        public AddressRequest(CountryEnum country, string address, Option<string?> city = default, Option<string?> region = default, Option<string?> zipcode = default, Option<int?> regionFk = default, Option<int?> localityFk = default)
         {
             Country = country;
+            Address = address;
             CityOption = city;
             RegionOption = region;
             ZipcodeOption = zipcode;
-            AddressOption = address;
             RegionFkOption = regionFk;
             LocalityFkOption = localityFk;
             OnCreated();
@@ -61,6 +61,12 @@ namespace PidginHost.Sdk.Model
         /// </summary>
         [JsonPropertyName("country")]
         public CountryEnum Country { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Address
+        /// </summary>
+        [JsonPropertyName("address")]
+        public string Address { get; set; }
 
         /// <summary>
         /// Used to track the state of City
@@ -102,19 +108,6 @@ namespace PidginHost.Sdk.Model
         public string? Zipcode { get { return this.ZipcodeOption.Value; } set { this.ZipcodeOption = new(value); } }
 
         /// <summary>
-        /// Used to track the state of Address
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<string?> AddressOption { get; private set; }
-
-        /// <summary>
-        /// Gets or Sets Address
-        /// </summary>
-        [JsonPropertyName("address")]
-        public string? Address { get { return this.AddressOption.Value; } set { this.AddressOption = new(value); } }
-
-        /// <summary>
         /// Used to track the state of RegionFk
         /// </summary>
         [JsonIgnore]
@@ -149,10 +142,10 @@ namespace PidginHost.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AddressRequest {\n");
             sb.Append("  Country: ").Append(Country).Append("\n");
+            sb.Append("  Address: ").Append(Address).Append("\n");
             sb.Append("  City: ").Append(City).Append("\n");
             sb.Append("  Region: ").Append(Region).Append("\n");
             sb.Append("  Zipcode: ").Append(Zipcode).Append("\n");
-            sb.Append("  Address: ").Append(Address).Append("\n");
             sb.Append("  RegionFk: ").Append(RegionFk).Append("\n");
             sb.Append("  LocalityFk: ").Append(LocalityFk).Append("\n");
             sb.Append("}\n");
@@ -166,6 +159,18 @@ namespace PidginHost.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Address (string) maxLength
+            if (this.Address != null && this.Address.Length > 100)
+            {
+                yield return new ValidationResult("Invalid value for Address, length must be less than 100.", new [] { "Address" });
+            }
+
+            // Address (string) minLength
+            if (this.Address != null && this.Address.Length < 1)
+            {
+                yield return new ValidationResult("Invalid value for Address, length must be greater than 1.", new [] { "Address" });
+            }
+
             // City (string) maxLength
             if (this.City != null && this.City.Length > 100)
             {
@@ -182,12 +187,6 @@ namespace PidginHost.Sdk.Model
             if (this.Zipcode != null && this.Zipcode.Length > 100)
             {
                 yield return new ValidationResult("Invalid value for Zipcode, length must be less than 100.", new [] { "Zipcode" });
-            }
-
-            // Address (string) maxLength
-            if (this.Address != null && this.Address.Length > 200)
-            {
-                yield return new ValidationResult("Invalid value for Address, length must be less than 200.", new [] { "Address" });
             }
 
             yield break;
@@ -227,10 +226,10 @@ namespace PidginHost.Sdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<CountryEnum?> country = default;
+            Option<string?> address = default;
             Option<string?> city = default;
             Option<string?> region = default;
             Option<string?> zipcode = default;
-            Option<string?> address = default;
             Option<int?> regionFk = default;
             Option<int?> localityFk = default;
 
@@ -252,6 +251,9 @@ namespace PidginHost.Sdk.Model
                         case "country":
                             country = new Option<CountryEnum?>(JsonSerializer.Deserialize<CountryEnum?>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "address":
+                            address = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "city":
                             city = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -260,9 +262,6 @@ namespace PidginHost.Sdk.Model
                             break;
                         case "zipcode":
                             zipcode = new Option<string?>(utf8JsonReader.GetString()!);
-                            break;
-                        case "address":
-                            address = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "region_fk":
                             regionFk = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
@@ -279,8 +278,14 @@ namespace PidginHost.Sdk.Model
             if (!country.IsSet)
                 throw new JsonException("Property is required for class AddressRequest: country.");
 
+            if (!address.IsSet)
+                throw new JsonException("Property is required for class AddressRequest: address.");
+
             if (country.IsSet && country.Value == null)
                 throw new JsonException("Property is not nullable for class AddressRequest: country.");
+
+            if (address.IsSet && address.Value == null)
+                throw new JsonException("Property is not nullable for class AddressRequest: address.");
 
             if (city.IsSet && city.Value == null)
                 throw new JsonException("Property is not nullable for class AddressRequest: city.");
@@ -291,10 +296,7 @@ namespace PidginHost.Sdk.Model
             if (zipcode.IsSet && zipcode.Value == null)
                 throw new JsonException("Property is not nullable for class AddressRequest: zipcode.");
 
-            if (address.IsSet && address.Value == null)
-                throw new JsonException("Property is not nullable for class AddressRequest: address.");
-
-            return new AddressRequest(country.Value!.Value!, city, region, zipcode, address, regionFk, localityFk);
+            return new AddressRequest(country.Value!.Value!, address.Value!, city, region, zipcode, regionFk, localityFk);
         }
 
         /// <summary>
@@ -328,11 +330,10 @@ namespace PidginHost.Sdk.Model
             if (addressRequest.ZipcodeOption.IsSet && addressRequest.Zipcode == null)
                 throw new JsonException("Cannot write null property AddressRequest.Zipcode to non-nullable JSON property 'zipcode'.");
 
-            if (addressRequest.AddressOption.IsSet && addressRequest.Address == null)
-                throw new JsonException("Cannot write null property AddressRequest.Address to non-nullable JSON property 'address'.");
-
             var countryRawValue = CountryEnumValueConverter.ToJsonValue(addressRequest.Country);
             writer.WriteString("country", countryRawValue);
+
+            writer.WriteString("address", addressRequest.Address);
 
             if (addressRequest.CityOption.IsSet)
                 writer.WriteString("city", addressRequest.City);
@@ -342,9 +343,6 @@ namespace PidginHost.Sdk.Model
 
             if (addressRequest.ZipcodeOption.IsSet)
                 writer.WriteString("zipcode", addressRequest.Zipcode);
-
-            if (addressRequest.AddressOption.IsSet)
-                writer.WriteString("address", addressRequest.Address);
 
             if (addressRequest.RegionFkOption.IsSet)
                 if (addressRequest.RegionFkOption.Value != null)

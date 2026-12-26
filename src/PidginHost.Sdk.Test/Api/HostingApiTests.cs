@@ -57,7 +57,7 @@ namespace PidginHost.Sdk.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task HostingHostingChangePasswordCreateAsyncTest()
         {
-            string id = default!;
+            int id = default!;
             ChangePasswordRequest changePasswordRequest = default!;
             var response = await _instance.HostingHostingChangePasswordCreateAsync(id, changePasswordRequest);
             var model = response.Ok();
@@ -71,7 +71,8 @@ namespace PidginHost.Sdk.Test.Api
         public async Task HostingHostingListAsyncTest()
         {
             Client.Option<int> page = default!;
-            var response = await _instance.HostingHostingListAsync(page);
+            Client.Option<string> type = default!;
+            var response = await _instance.HostingHostingListAsync(page, type);
             var model = response.Ok();
             Assert.IsType<PidginHost.Sdk.Model.PaginatedHostingServiceList>(model);
         }
@@ -82,10 +83,243 @@ namespace PidginHost.Sdk.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task HostingHostingRetrieveAsyncTest()
         {
-            string id = default!;
+            int id = default!;
             var response = await _instance.HostingHostingRetrieveAsync(id);
             var model = response.Ok();
             Assert.IsType<PidginHost.Sdk.Model.HostingService>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesCreate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesCreateAsyncTest()
+        {
+            int id = default!;
+            AddStaticSiteRequest addStaticSiteRequest = default!;
+            var response = await _instance.HostingHostingSitesCreateAsync(id, addStaticSiteRequest);
+            var model = response.Created();
+            Assert.IsType<PidginHost.Sdk.Model.StaticSite>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesDeploysCreate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesDeploysCreateAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            OpenStaticDeployRequest openStaticDeployRequest = default!;
+            var response = await _instance.HostingHostingSitesDeploysCreateAsync(domain, id, openStaticDeployRequest);
+            var model = response.Created();
+            Assert.IsType<PidginHost.Sdk.Model.StaticTicket>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesDeploysRetrieve
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesDeploysRetrieveAsyncTest()
+        {
+            string deployId = default!;
+            string domain = default!;
+            int id = default!;
+            var response = await _instance.HostingHostingSitesDeploysRetrieveAsync(deployId, domain, id);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.StaticDeploy>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesDestroy
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesDestroyAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            await _instance.HostingHostingSitesDestroyAsync(domain, id);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesInventoryCreate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesInventoryCreateAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            var response = await _instance.HostingHostingSitesInventoryCreateAsync(domain, id);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.StaticInventory>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesList
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesListAsyncTest()
+        {
+            int id = default!;
+            var response = await _instance.HostingHostingSitesListAsync(id);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.StaticSiteList>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesNamesCreate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesNamesCreateAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            AddStaticNameRequest addStaticNameRequest = default!;
+            var response = await _instance.HostingHostingSitesNamesCreateAsync(domain, id, addStaticNameRequest);
+            var model = response.Created();
+            Assert.IsType<PidginHost.Sdk.Model.StaticName>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesNamesDestroy
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesNamesDestroyAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            string name = default!;
+            await _instance.HostingHostingSitesNamesDestroyAsync(domain, id, name);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesNamesList
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesNamesListAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            var response = await _instance.HostingHostingSitesNamesListAsync(domain, id);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.StaticNameList>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesNamesProveCreate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesNamesProveCreateAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            string name = default!;
+            var response = await _instance.HostingHostingSitesNamesProveCreateAsync(domain, id, name);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.StaticName>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesPartialUpdate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesPartialUpdateAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            Client.Option<PatchedUpdateStaticSiteRequest> patchedUpdateStaticSiteRequest = default!;
+            var response = await _instance.HostingHostingSitesPartialUpdateAsync(domain, id, patchedUpdateStaticSiteRequest);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.StaticSite>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesReleasesActivateCreate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesReleasesActivateCreateAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            string releaseId = default!;
+            await _instance.HostingHostingSitesReleasesActivateCreateAsync(domain, id, releaseId);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesReleasesDestroy
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesReleasesDestroyAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            string releaseId = default!;
+            await _instance.HostingHostingSitesReleasesDestroyAsync(domain, id, releaseId);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesReleasesList
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesReleasesListAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            var response = await _instance.HostingHostingSitesReleasesListAsync(domain, id);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.StaticReleaseList>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesRetrieve
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesRetrieveAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            var response = await _instance.HostingHostingSitesRetrieveAsync(domain, id);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.StaticSite>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesTokensCreate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesTokensCreateAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            CreateStaticTokenRequest createStaticTokenRequest = default!;
+            var response = await _instance.HostingHostingSitesTokensCreateAsync(domain, id, createStaticTokenRequest);
+            var model = response.Created();
+            Assert.IsType<PidginHost.Sdk.Model.CreatedStaticToken>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesTokensDestroy
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesTokensDestroyAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            string tokenId = default!;
+            await _instance.HostingHostingSitesTokensDestroyAsync(domain, id, tokenId);
+        }
+
+        /// <summary>
+        /// Test HostingHostingSitesTokensList
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingSitesTokensListAsyncTest()
+        {
+            string domain = default!;
+            int id = default!;
+            var response = await _instance.HostingHostingSitesTokensListAsync(domain, id);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.StaticTokenList>(model);
         }
 
         /// <summary>
@@ -94,7 +328,7 @@ namespace PidginHost.Sdk.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task HostingHostingUpgradeOptionsRetrieveAsyncTest()
         {
-            string id = default!;
+            int id = default!;
             var response = await _instance.HostingHostingUpgradeOptionsRetrieveAsync(id);
             var model = response.Ok();
             Assert.IsType<PidginHost.Sdk.Model.HostingUpgradeOptions>(model);
@@ -106,7 +340,7 @@ namespace PidginHost.Sdk.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task HostingHostingUsageRetrieveAsyncTest()
         {
-            string id = default!;
+            int id = default!;
             var response = await _instance.HostingHostingUsageRetrieveAsync(id);
             var model = response.Ok();
             Assert.IsType<PidginHost.Sdk.Model.HostingUsage>(model);

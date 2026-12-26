@@ -112,6 +112,18 @@ namespace PidginHost.Sdk.Model
                 }
             }
 
+            // ThresholdDays (int) maximum
+            if (this.ThresholdDaysOption.IsSet && this.ThresholdDaysOption.Value > (int)90)
+            {
+                yield return new ValidationResult("Invalid value for ThresholdDays, must be a value less than or equal to 90.", new [] { "ThresholdDays" });
+            }
+
+            // ThresholdDays (int) minimum
+            if (this.ThresholdDaysOption.IsSet && this.ThresholdDaysOption.Value < (int)1)
+            {
+                yield return new ValidationResult("Invalid value for ThresholdDays, must be a value greater than or equal to 1.", new [] { "ThresholdDays" });
+            }
+
             yield break;
         }
     }

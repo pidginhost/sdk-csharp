@@ -176,13 +176,19 @@ namespace PidginHost.Sdk.Api
     /// <summary>
     /// The <see cref="IDedicatedServersPowerCreateApiResponse"/>
     /// </summary>
-    public interface IDedicatedServersPowerCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.PowerActionResponse?>
+    public interface IDedicatedServersPowerCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.PowerActionResponse?>, IConflict<PidginHost.Sdk.Model.DedicatedBusy?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
         /// </summary>
         /// <returns></returns>
         bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
     }
 
     /// <summary>
@@ -200,13 +206,19 @@ namespace PidginHost.Sdk.Api
     /// <summary>
     /// The <see cref="IDedicatedServersReinstallCreateApiResponse"/>
     /// </summary>
-    public interface IDedicatedServersReinstallCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.ReinstallResponse?>
+    public interface IDedicatedServersReinstallCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.ReinstallResponse?>, IConflict<PidginHost.Sdk.Model.DedicatedBusy?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
         /// </summary>
         /// <returns></returns>
         bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
     }
 
     /// <summary>
@@ -904,6 +916,56 @@ namespace PidginHost.Sdk.Api
                 return result != null;
             }
 
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.DedicatedBusy? Conflict()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.DedicatedBusy? result = null;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.DedicatedBusy? DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.DedicatedBusy>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref PidginHost.Sdk.Model.DedicatedBusy? result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict([NotNullWhen(true)]out PidginHost.Sdk.Model.DedicatedBusy? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
+                }
+
+                return result != null;
+            }
+
             private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
             {
                 bool suppressDefaultLog = false;
@@ -1469,6 +1531,56 @@ namespace PidginHost.Sdk.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.DedicatedBusy? Conflict()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.DedicatedBusy? result = null;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.DedicatedBusy? DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.DedicatedBusy>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref PidginHost.Sdk.Model.DedicatedBusy? result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict([NotNullWhen(true)]out PidginHost.Sdk.Model.DedicatedBusy? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
                 }
 
                 return result != null;

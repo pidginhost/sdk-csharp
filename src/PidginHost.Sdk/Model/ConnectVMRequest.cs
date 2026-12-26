@@ -34,7 +34,7 @@ namespace PidginHost.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ConnectVMRequest" /> class.
         /// </summary>
-        /// <param name="server">VM resource PK or hostname</param>
+        /// <param name="server">VM resource PK</param>
         [JsonConstructor]
         public ConnectVMRequest(int server)
         {
@@ -45,9 +45,9 @@ namespace PidginHost.Sdk.Model
         partial void OnCreated();
 
         /// <summary>
-        /// VM resource PK or hostname
+        /// VM resource PK
         /// </summary>
-        /// <value>VM resource PK or hostname</value>
+        /// <value>VM resource PK</value>
         [JsonPropertyName("server")]
         public int Server { get; set; }
 

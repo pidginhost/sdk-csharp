@@ -1151,7 +1151,8 @@ namespace PidginHost.Sdk.Api
                     httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
 
                     string[] contentTypes = new string[] {
-                        "application/json"
+                        "application/json",
+                        "multipart/form-data"
                     };
 
                     string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
@@ -2234,7 +2235,8 @@ namespace PidginHost.Sdk.Api
                     httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
 
                     string[] contentTypes = new string[] {
-                        "application/json"
+                        "application/json",
+                        "multipart/form-data"
                     };
 
                     string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);

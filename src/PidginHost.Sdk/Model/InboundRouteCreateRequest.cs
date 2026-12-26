@@ -123,6 +123,18 @@ namespace PidginHost.Sdk.Model
                 yield return new ValidationResult("Invalid value for Pattern, length must be greater than 1.", new [] { "Pattern" });
             }
 
+            // WebhookUrl (string) maxLength
+            if (this.WebhookUrl != null && this.WebhookUrl.Length > 200)
+            {
+                yield return new ValidationResult("Invalid value for WebhookUrl, length must be less than 200.", new [] { "WebhookUrl" });
+            }
+
+            // ForwardTo (string) maxLength
+            if (this.ForwardTo != null && this.ForwardTo.Length > 254)
+            {
+                yield return new ValidationResult("Invalid value for ForwardTo, length must be less than 254.", new [] { "ForwardTo" });
+            }
+
             yield break;
         }
     }

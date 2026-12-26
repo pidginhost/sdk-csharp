@@ -64,6 +64,15 @@ namespace PidginHost.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Address'
+        /// </summary>
+        [Fact]
+        public void AddressTest()
+        {
+            // TODO unit test for the property 'Address'
+        }
+
+        /// <summary>
         /// Test the property 'City'
         /// </summary>
         [Fact]
@@ -88,15 +97,6 @@ namespace PidginHost.Sdk.Test.Model
         public void ZipcodeTest()
         {
             // TODO unit test for the property 'Zipcode'
-        }
-
-        /// <summary>
-        /// Test the property 'Address'
-        /// </summary>
-        [Fact]
-        public void AddressTest()
-        {
-            // TODO unit test for the property 'Address'
         }
 
         /// <summary>

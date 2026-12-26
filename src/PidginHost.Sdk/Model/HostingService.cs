@@ -27,13 +27,16 @@ using PidginHost.Sdk.Client;
 namespace PidginHost.Sdk.Model
 {
     /// <summary>
-    /// Read-only serializer for shared/cPanel hosting services.
+    /// Read-only serializer for web and static hosting services.
     /// </summary>
     public partial class HostingService : IValidatableObject
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="HostingService" /> class.
         /// </summary>
+        /// <param name="type">type</param>
+        /// <param name="panel">panel</param>
+        /// <param name="operations">operations</param>
         /// <param name="id">id</param>
         /// <param name="hostname">hostname</param>
         /// <param name="status">status</param>
@@ -42,12 +45,16 @@ namespace PidginHost.Sdk.Model
         /// <param name="created">created</param>
         /// <param name="billingCycle">billingCycle</param>
         /// <param name="billing">billing</param>
+        /// <param name="hosting">hosting</param>
         /// <param name="packageName">packageName</param>
         /// <param name="nodeUrl">nodeUrl</param>
         /// <param name="username">username</param>
         [JsonConstructor]
-        internal HostingService(int id, string hostname, ServiceStatusEnum status, string price, DateOnly nextInvoice, string created, string billingCycle, ResourceBilling? billing = default, string? packageName = default, string? nodeUrl = default, string? username = default)
+        public HostingService(string type, string panel, List<string> operations, int id, string hostname, ServiceStatusEnum status, string price, DateOnly nextInvoice, string created, string billingCycle, ResourceBilling? billing = default, Option<ServiceHostingStatus?> hosting = default, string? packageName = default, string? nodeUrl = default, string? username = default)
         {
+            Type = type;
+            Panel = panel;
+            Operations = operations;
             Id = id;
             Hostname = hostname;
             Status = status;
@@ -56,6 +63,7 @@ namespace PidginHost.Sdk.Model
             Created = created;
             BillingCycle = billingCycle;
             Billing = billing;
+            HostingOption = hosting;
             PackageName = packageName;
             NodeUrl = nodeUrl;
             Username = username;
@@ -69,6 +77,24 @@ namespace PidginHost.Sdk.Model
         /// </summary>
         [JsonPropertyName("status")]
         public ServiceStatusEnum Status { get; }
+
+        /// <summary>
+        /// Gets or Sets Type
+        /// </summary>
+        [JsonPropertyName("type")]
+        public string Type { get; }
+
+        /// <summary>
+        /// Gets or Sets Panel
+        /// </summary>
+        [JsonPropertyName("panel")]
+        public string Panel { get; }
+
+        /// <summary>
+        /// Gets or Sets Operations
+        /// </summary>
+        [JsonPropertyName("operations")]
+        public List<string> Operations { get; }
 
         /// <summary>
         /// Gets or Sets Id
@@ -114,6 +140,19 @@ namespace PidginHost.Sdk.Model
         public ResourceBilling? Billing { get; }
 
         /// <summary>
+        /// Used to track the state of Hosting
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<ServiceHostingStatus?> HostingOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Hosting
+        /// </summary>
+        [JsonPropertyName("hosting")]
+        public ServiceHostingStatus? Hosting { get { return this.HostingOption.Value; } set { this.HostingOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets PackageName
         /// </summary>
         [JsonPropertyName("package_name")]
@@ -139,6 +178,9 @@ namespace PidginHost.Sdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class HostingService {\n");
+            sb.Append("  Type: ").Append(Type).Append("\n");
+            sb.Append("  Panel: ").Append(Panel).Append("\n");
+            sb.Append("  Operations: ").Append(Operations).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Hostname: ").Append(Hostname).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
@@ -147,6 +189,7 @@ namespace PidginHost.Sdk.Model
             sb.Append("  Created: ").Append(Created).Append("\n");
             sb.Append("  BillingCycle: ").Append(BillingCycle).Append("\n");
             sb.Append("  Billing: ").Append(Billing).Append("\n");
+            sb.Append("  Hosting: ").Append(Hosting).Append("\n");
             sb.Append("  PackageName: ").Append(PackageName).Append("\n");
             sb.Append("  NodeUrl: ").Append(NodeUrl).Append("\n");
             sb.Append("  Username: ").Append(Username).Append("\n");
@@ -212,6 +255,9 @@ namespace PidginHost.Sdk.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<string?> type = default;
+            Option<string?> panel = default;
+            Option<List<string>?> operations = default;
             Option<int?> id = default;
             Option<string?> hostname = default;
             Option<ServiceStatusEnum?> status = default;
@@ -220,6 +266,7 @@ namespace PidginHost.Sdk.Model
             Option<string?> created = default;
             Option<string?> billingCycle = default;
             Option<ResourceBilling?> billing = default;
+            Option<ServiceHostingStatus?> hosting = default;
             Option<string?> packageName = default;
             Option<string?> nodeUrl = default;
             Option<string?> username = default;
@@ -239,6 +286,15 @@ namespace PidginHost.Sdk.Model
 
                     switch (localVarJsonPropertyName)
                     {
+                        case "type":
+                            type = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "panel":
+                            panel = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "operations":
+                            operations = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "id":
                             id = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
@@ -263,6 +319,9 @@ namespace PidginHost.Sdk.Model
                         case "billing":
                             billing = new Option<ResourceBilling?>(JsonSerializer.Deserialize<ResourceBilling>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "hosting":
+                            hosting = new Option<ServiceHostingStatus?>(JsonSerializer.Deserialize<ServiceHostingStatus>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "package_name":
                             packageName = new Option<string?>(utf8JsonReader.GetString());
                             break;
@@ -277,6 +336,15 @@ namespace PidginHost.Sdk.Model
                     }
                 }
             }
+
+            if (!type.IsSet)
+                throw new JsonException("Property is required for class HostingService: type.");
+
+            if (!panel.IsSet)
+                throw new JsonException("Property is required for class HostingService: panel.");
+
+            if (!operations.IsSet)
+                throw new JsonException("Property is required for class HostingService: operations.");
 
             if (!id.IsSet)
                 throw new JsonException("Property is required for class HostingService: id.");
@@ -311,6 +379,15 @@ namespace PidginHost.Sdk.Model
             if (!username.IsSet)
                 throw new JsonException("Property is required for class HostingService: username.");
 
+            if (type.IsSet && type.Value == null)
+                throw new JsonException("Property is not nullable for class HostingService: type.");
+
+            if (panel.IsSet && panel.Value == null)
+                throw new JsonException("Property is not nullable for class HostingService: panel.");
+
+            if (operations.IsSet && operations.Value == null)
+                throw new JsonException("Property is not nullable for class HostingService: operations.");
+
             if (id.IsSet && id.Value == null)
                 throw new JsonException("Property is not nullable for class HostingService: id.");
 
@@ -332,7 +409,10 @@ namespace PidginHost.Sdk.Model
             if (billingCycle.IsSet && billingCycle.Value == null)
                 throw new JsonException("Property is not nullable for class HostingService: billing_cycle.");
 
-            return new HostingService(id.Value!.Value!, hostname.Value!, status.Value!.Value!, price.Value!, nextInvoice.Value!.Value!, created.Value!, billingCycle.Value!, billing.Value!, packageName.Value!, nodeUrl.Value!, username.Value!);
+            if (hosting.IsSet && hosting.Value == null)
+                throw new JsonException("Property is not nullable for class HostingService: hosting.");
+
+            return new HostingService(type.Value!, panel.Value!, operations.Value!, id.Value!.Value!, hostname.Value!, status.Value!.Value!, price.Value!, nextInvoice.Value!.Value!, created.Value!, billingCycle.Value!, billing.Value!, hosting, packageName.Value!, nodeUrl.Value!, username.Value!);
         }
 
         /// <summary>
@@ -357,6 +437,15 @@ namespace PidginHost.Sdk.Model
         /// <param name="jsonSerializerOptions"></param>
         public void WriteProperties(Utf8JsonWriter writer, HostingService hostingService, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (hostingService.HostingOption.IsSet && hostingService.Hosting == null)
+                throw new JsonException("Cannot write null property HostingService.Hosting to non-nullable JSON property 'hosting'.");
+
+            writer.WriteString("type", hostingService.Type);
+
+            writer.WriteString("panel", hostingService.Panel);
+
+            writer.WritePropertyName("operations");
+            JsonSerializer.Serialize(writer, hostingService.Operations, jsonSerializerOptions);
             writer.WriteNumber("id", hostingService.Id);
 
             writer.WriteString("hostname", hostingService.Hostname);
@@ -379,6 +468,11 @@ namespace PidginHost.Sdk.Model
             }
             else
                 writer.WriteNull("billing");
+            if (hostingService.HostingOption.IsSet)
+            {
+                writer.WritePropertyName("hosting");
+                JsonSerializer.Serialize(writer, hostingService.Hosting, jsonSerializerOptions);
+            }
             if (hostingService.PackageName != null)
                 writer.WriteString("package_name", hostingService.PackageName);
             else

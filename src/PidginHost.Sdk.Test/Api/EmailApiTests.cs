@@ -563,7 +563,7 @@ namespace PidginHost.Sdk.Test.Api
             int servicePk = default!;
             SuppressionAddRequest suppressionAddRequest = default!;
             var response = await _instance.EmailServicesSuppressionsCreateAsync(servicePk, suppressionAddRequest);
-            var model = response.Created();
+            var model = response.Ok();
             Assert.IsType<PidginHost.Sdk.Model.SuppressionEntry>(model);
         }
 
@@ -634,7 +634,7 @@ namespace PidginHost.Sdk.Test.Api
         {
             SuppressionAddRequest suppressionAddRequest = default!;
             var response = await _instance.EmailSuppressionsCreateAsync(suppressionAddRequest);
-            var model = response.Created();
+            var model = response.Ok();
             Assert.IsType<PidginHost.Sdk.Model.SuppressionEntry>(model);
         }
 

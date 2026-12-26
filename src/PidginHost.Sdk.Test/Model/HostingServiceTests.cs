@@ -55,6 +55,33 @@ namespace PidginHost.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Type'
+        /// </summary>
+        [Fact]
+        public void TypeTest()
+        {
+            // TODO unit test for the property 'Type'
+        }
+
+        /// <summary>
+        /// Test the property 'Panel'
+        /// </summary>
+        [Fact]
+        public void PanelTest()
+        {
+            // TODO unit test for the property 'Panel'
+        }
+
+        /// <summary>
+        /// Test the property 'Operations'
+        /// </summary>
+        [Fact]
+        public void OperationsTest()
+        {
+            // TODO unit test for the property 'Operations'
+        }
+
+        /// <summary>
         /// Test the property 'Id'
         /// </summary>
         [Fact]
@@ -124,6 +151,15 @@ namespace PidginHost.Sdk.Test.Model
         public void BillingTest()
         {
             // TODO unit test for the property 'Billing'
+        }
+
+        /// <summary>
+        /// Test the property 'Hosting'
+        /// </summary>
+        [Fact]
+        public void HostingTest()
+        {
+            // TODO unit test for the property 'Hosting'
         }
 
         /// <summary>

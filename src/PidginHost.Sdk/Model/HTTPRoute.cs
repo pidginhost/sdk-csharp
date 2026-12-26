@@ -27,7 +27,7 @@ using PidginHost.Sdk.Client;
 namespace PidginHost.Sdk.Model
 {
     /// <summary>
-    /// Serializer for HTTPRoute resources with automatic certificate issuance.
+    /// New routes use HTTP by default. Omit enable_tls on updates to keep the current listener.
     /// </summary>
     public partial class HTTPRoute : IValidatableObject
     {
@@ -45,7 +45,7 @@ namespace PidginHost.Sdk.Model
         /// <param name="namespace">namespace</param>
         /// <param name="backendNamespace">Namespace of the backend Service (default to &quot;default&quot;)</param>
         /// <param name="pathPrefix">Path prefix to match (default: /) (default to &quot;/&quot;)</param>
-        /// <param name="enableTls">Enable TLS termination with automatic certificate issuance (default to true)</param>
+        /// <param name="enableTls">Attach the route to the Gateway listener named https. New clusters do not have one: add it with your own certificate first, as the cluster documentation shows.</param>
         /// <param name="statusReady">statusReady</param>
         [JsonConstructor]
         public HTTPRoute(int id, string name, List<string> hostnames, string backendServiceName, int backendServicePort, string statusMessage, string created, string updated, Option<string?> @namespace = default, Option<string?> backendNamespace = default, Option<string?> pathPrefix = default, Option<bool?> enableTls = default, bool? statusReady = default)
@@ -168,9 +168,9 @@ namespace PidginHost.Sdk.Model
         public Option<bool?> EnableTlsOption { get; private set; }
 
         /// <summary>
-        /// Enable TLS termination with automatic certificate issuance
+        /// Attach the route to the Gateway listener named https. New clusters do not have one: add it with your own certificate first, as the cluster documentation shows.
         /// </summary>
-        /// <value>Enable TLS termination with automatic certificate issuance</value>
+        /// <value>Attach the route to the Gateway listener named https. New clusters do not have one: add it with your own certificate first, as the cluster documentation shows.</value>
         [JsonPropertyName("enable_tls")]
         public bool? EnableTls { get { return this.EnableTlsOption.Value; } set { this.EnableTlsOption = new(value); } }
 

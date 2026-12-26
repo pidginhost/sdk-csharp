@@ -53,6 +53,8 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new ActivityLogEntryJsonConverter());
             _jsonOptions.Converters.Add(new ActivityLogResponseJsonConverter());
             _jsonOptions.Converters.Add(new AddServerResponseJsonConverter());
+            _jsonOptions.Converters.Add(new AddStaticNameRequestJsonConverter());
+            _jsonOptions.Converters.Add(new AddStaticSiteRequestJsonConverter());
             _jsonOptions.Converters.Add(new AddressJsonConverter());
             _jsonOptions.Converters.Add(new AddressRequestJsonConverter());
             _jsonOptions.Converters.Add(new ApiCredentialJsonConverter());
@@ -69,9 +71,11 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new BlankEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new BootISOJsonConverter());
             _jsonOptions.Converters.Add(new BucketJsonConverter());
+            _jsonOptions.Converters.Add(new BucketBusyJsonConverter());
             _jsonOptions.Converters.Add(new BucketCancelResponseJsonConverter());
             _jsonOptions.Converters.Add(new BucketCreateRequestJsonConverter());
             _jsonOptions.Converters.Add(new BucketCredentialsJsonConverter());
+            _jsonOptions.Converters.Add(new BucketErrorJsonConverter());
             _jsonOptions.Converters.Add(new BucketResizeRequestJsonConverter());
             _jsonOptions.Converters.Add(new BucketVisibilityRequestJsonConverter());
             _jsonOptions.Converters.Add(new CLISessionCreateResponseJsonConverter());
@@ -115,6 +119,8 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new ContactsUpdateResponseJsonConverter());
             _jsonOptions.Converters.Add(new CountryEnumJsonConverter());
             _jsonOptions.Converters.Add(new CountryEnumNullableJsonConverter());
+            _jsonOptions.Converters.Add(new CreateStaticTokenRequestJsonConverter());
+            _jsonOptions.Converters.Add(new CreatedStaticTokenJsonConverter());
             _jsonOptions.Converters.Add(new CredentialCreateRequestJsonConverter());
             _jsonOptions.Converters.Add(new CurrencyEnumJsonConverter());
             _jsonOptions.Converters.Add(new CurrencyEnumNullableJsonConverter());
@@ -131,6 +137,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new DashboardServerJsonConverter());
             _jsonOptions.Converters.Add(new DeactivateFreeDNSRequestJsonConverter());
             _jsonOptions.Converters.Add(new DeactivateFreeDNSResponseJsonConverter());
+            _jsonOptions.Converters.Add(new DedicatedBusyJsonConverter());
             _jsonOptions.Converters.Add(new DedicatedHardwareJsonConverter());
             _jsonOptions.Converters.Add(new DedicatedRDNSRequestJsonConverter());
             _jsonOptions.Converters.Add(new DedicatedServerJsonConverter());
@@ -202,6 +209,8 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new FloatingIPv6AuthorizeResponseJsonConverter());
             _jsonOptions.Converters.Add(new FloatingIPv6CreateRequestJsonConverter());
             _jsonOptions.Converters.Add(new FloatingIPv6UnauthorizeResponseJsonConverter());
+            _jsonOptions.Converters.Add(new FormatEnumJsonConverter());
+            _jsonOptions.Converters.Add(new FormatEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new FreeDNSDomainJsonConverter());
             _jsonOptions.Converters.Add(new FundsBalanceResponseJsonConverter());
             _jsonOptions.Converters.Add(new FundsLogJsonConverter());
@@ -277,7 +286,9 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new HTTPRouteRequestJsonConverter());
             _jsonOptions.Converters.Add(new HardwareGenerationJsonConverter());
             _jsonOptions.Converters.Add(new HostingChangePasswordResponseJsonConverter());
+            _jsonOptions.Converters.Add(new HostingChangePasswordUnavailableJsonConverter());
             _jsonOptions.Converters.Add(new HostingLVEPeriodJsonConverter());
+            _jsonOptions.Converters.Add(new HostingPlanChangeProcessingJsonConverter());
             _jsonOptions.Converters.Add(new HostingServiceJsonConverter());
             _jsonOptions.Converters.Add(new HostingUpgradeOptionJsonConverter());
             _jsonOptions.Converters.Add(new HostingUpgradeOptionsJsonConverter());
@@ -343,6 +354,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new NodeRRDResponseJsonConverter());
             _jsonOptions.Converters.Add(new NotificationSettingsResponseJsonConverter());
             _jsonOptions.Converters.Add(new OSImageJsonConverter());
+            _jsonOptions.Converters.Add(new OpenStaticDeployRequestJsonConverter());
             _jsonOptions.Converters.Add(new OperationEnumJsonConverter());
             _jsonOptions.Converters.Add(new OperationEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new PaginatedAPITokenListListJsonConverter());
@@ -424,6 +436,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new PatchedServerDetailRequestJsonConverter());
             _jsonOptions.Converters.Add(new PatchedTCPRouteRequestJsonConverter());
             _jsonOptions.Converters.Add(new PatchedUDPRouteRequestJsonConverter());
+            _jsonOptions.Converters.Add(new PatchedUpdateStaticSiteRequestJsonConverter());
             _jsonOptions.Converters.Add(new PatchedVolumeUpdateRequestJsonConverter());
             _jsonOptions.Converters.Add(new PayWithFundsResponseJsonConverter());
             _jsonOptions.Converters.Add(new PoolRemovalItemJsonConverter());
@@ -501,6 +514,8 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new ServerDetachIPv4ResponseJsonConverter());
             _jsonOptions.Converters.Add(new ServerDetailJsonConverter());
             _jsonOptions.Converters.Add(new ServerDetailRequestJsonConverter());
+            _jsonOptions.Converters.Add(new ServerGenerationResponseJsonConverter());
+            _jsonOptions.Converters.Add(new ServerGenerationUpgradeRequestJsonConverter());
             _jsonOptions.Converters.Add(new ServerMonitoringJsonConverter());
             _jsonOptions.Converters.Add(new ServerMonitoringRequestJsonConverter());
             _jsonOptions.Converters.Add(new ServerNetworksJsonConverter());
@@ -515,6 +530,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new ServerUsageResponseJsonConverter());
             _jsonOptions.Converters.Add(new ServiceJsonConverter());
             _jsonOptions.Converters.Add(new ServiceCompanyJsonConverter());
+            _jsonOptions.Converters.Add(new ServiceHostingStatusJsonConverter());
             _jsonOptions.Converters.Add(new ServiceListJsonConverter());
             _jsonOptions.Converters.Add(new ServiceStatusEnumJsonConverter());
             _jsonOptions.Converters.Add(new ServiceStatusEnumNullableJsonConverter());
@@ -527,6 +543,22 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new SnapshotRollbackQueuedJsonConverter());
             _jsonOptions.Converters.Add(new SourceEnumJsonConverter());
             _jsonOptions.Converters.Add(new SourceEnumNullableJsonConverter());
+            _jsonOptions.Converters.Add(new SpaEnumJsonConverter());
+            _jsonOptions.Converters.Add(new SpaEnumNullableJsonConverter());
+            _jsonOptions.Converters.Add(new StaticAPIErrorJsonConverter());
+            _jsonOptions.Converters.Add(new StaticDeployJsonConverter());
+            _jsonOptions.Converters.Add(new StaticDeployErrorJsonConverter());
+            _jsonOptions.Converters.Add(new StaticHostingStatusJsonConverter());
+            _jsonOptions.Converters.Add(new StaticInventoryJsonConverter());
+            _jsonOptions.Converters.Add(new StaticNameJsonConverter());
+            _jsonOptions.Converters.Add(new StaticNameListJsonConverter());
+            _jsonOptions.Converters.Add(new StaticReleaseJsonConverter());
+            _jsonOptions.Converters.Add(new StaticReleaseListJsonConverter());
+            _jsonOptions.Converters.Add(new StaticSiteJsonConverter());
+            _jsonOptions.Converters.Add(new StaticSiteListJsonConverter());
+            _jsonOptions.Converters.Add(new StaticTicketJsonConverter());
+            _jsonOptions.Converters.Add(new StaticTokenJsonConverter());
+            _jsonOptions.Converters.Add(new StaticTokenListJsonConverter());
             _jsonOptions.Converters.Add(new StatsDayJsonConverter());
             _jsonOptions.Converters.Add(new StatsTotalsJsonConverter());
             _jsonOptions.Converters.Add(new StorageProductJsonConverter());

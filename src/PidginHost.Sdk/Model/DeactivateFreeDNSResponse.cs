@@ -35,10 +35,12 @@ namespace PidginHost.Sdk.Model
         /// Initializes a new instance of the <see cref="DeactivateFreeDNSResponse" /> class.
         /// </summary>
         /// <param name="message">message</param>
+        /// <param name="warning">warning</param>
         [JsonConstructor]
-        public DeactivateFreeDNSResponse(string message)
+        public DeactivateFreeDNSResponse(string message, Option<string?> warning = default)
         {
             Message = message;
+            WarningOption = warning;
             OnCreated();
         }
 
@@ -51,6 +53,19 @@ namespace PidginHost.Sdk.Model
         public string Message { get; set; }
 
         /// <summary>
+        /// Used to track the state of Warning
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> WarningOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Warning
+        /// </summary>
+        [JsonPropertyName("warning")]
+        public string? Warning { get { return this.WarningOption.Value; } set { this.WarningOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -59,6 +74,7 @@ namespace PidginHost.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class DeactivateFreeDNSResponse {\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
+            sb.Append("  Warning: ").Append(Warning).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -107,6 +123,7 @@ namespace PidginHost.Sdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string?> message = default;
+            Option<string?> warning = default;
 
             while (utf8JsonReader.Read())
             {
@@ -126,6 +143,9 @@ namespace PidginHost.Sdk.Model
                         case "message":
                             message = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "warning":
+                            warning = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         default:
                             break;
                     }
@@ -138,7 +158,10 @@ namespace PidginHost.Sdk.Model
             if (message.IsSet && message.Value == null)
                 throw new JsonException("Property is not nullable for class DeactivateFreeDNSResponse: message.");
 
-            return new DeactivateFreeDNSResponse(message.Value!);
+            if (warning.IsSet && warning.Value == null)
+                throw new JsonException("Property is not nullable for class DeactivateFreeDNSResponse: warning.");
+
+            return new DeactivateFreeDNSResponse(message.Value!, warning);
         }
 
         /// <summary>
@@ -163,7 +186,13 @@ namespace PidginHost.Sdk.Model
         /// <param name="jsonSerializerOptions"></param>
         public void WriteProperties(Utf8JsonWriter writer, DeactivateFreeDNSResponse deactivateFreeDNSResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (deactivateFreeDNSResponse.WarningOption.IsSet && deactivateFreeDNSResponse.Warning == null)
+                throw new JsonException("Cannot write null property DeactivateFreeDNSResponse.Warning to non-nullable JSON property 'warning'.");
+
             writer.WriteString("message", deactivateFreeDNSResponse.Message);
+
+            if (deactivateFreeDNSResponse.WarningOption.IsSet)
+                writer.WriteString("warning", deactivateFreeDNSResponse.Warning);
         }
     }
 }

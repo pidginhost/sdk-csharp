@@ -182,6 +182,8 @@ namespace PidginHost.Sdk.Client
                 return FirewallRuleDirectionEnumValueConverter.ToJsonValue(firewallRuleDirectionEnum);
             if (obj is FirewallRulesSetStatusEnum firewallRulesSetStatusEnum)
                 return FirewallRulesSetStatusEnumValueConverter.ToJsonValue(firewallRulesSetStatusEnum);
+            if (obj is FormatEnum formatEnum)
+                return FormatEnumValueConverter.ToJsonValue(formatEnum);
             if (obj is FwPolicyOutEnum fwPolicyOutEnum)
                 return FwPolicyOutEnumValueConverter.ToJsonValue(fwPolicyOutEnum);
             if (obj is GatewayBackendHealthEnum gatewayBackendHealthEnum)
@@ -262,6 +264,8 @@ namespace PidginHost.Sdk.Client
                 return ServiceStatusEnumValueConverter.ToJsonValue(serviceStatusEnum);
             if (obj is SourceEnum sourceEnum)
                 return SourceEnumValueConverter.ToJsonValue(sourceEnum);
+            if (obj is SpaEnum spaEnum)
+                return SpaEnumValueConverter.ToJsonValue(spaEnum);
             if (obj is SubscriptionStatusEnum subscriptionStatusEnum)
                 return SubscriptionStatusEnumValueConverter.ToJsonValue(subscriptionStatusEnum);
             if (obj is ThresholdTypeEnum thresholdTypeEnum)

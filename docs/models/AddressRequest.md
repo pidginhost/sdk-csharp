@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Country** | **CountryEnum** |  | 
+**Address** | **string** |  | 
 **City** | **string** |  | [optional] 
 **Region** | **string** |  | [optional] 
 **Zipcode** | **string** |  | [optional] 
-**Address** | **string** |  | [optional] 
 **RegionFk** | **int** |  | [optional] 
 **LocalityFk** | **int** |  | [optional] 
 

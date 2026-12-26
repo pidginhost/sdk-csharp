@@ -130,6 +130,7 @@ All URIs are relative to *https://www.pidginhost.com*
 | [**CloudServersDetachIpv4Create**](CloudApi.md#cloudserversdetachipv4create) | **POST** /api/cloud/servers/{id}/detach-ipv4/ |  |
 | [**CloudServersDetachIpv6Create**](CloudApi.md#cloudserversdetachipv6create) | **POST** /api/cloud/servers/{id}/detach-ipv6/ |  |
 | [**CloudServersList**](CloudApi.md#cloudserverslist) | **GET** /api/cloud/servers/ |  |
+| [**CloudServersModifyGenerationCreate**](CloudApi.md#cloudserversmodifygenerationcreate) | **POST** /api/cloud/servers/{id}/modify-generation/ |  |
 | [**CloudServersModifyPackageCreate**](CloudApi.md#cloudserversmodifypackagecreate) | **POST** /api/cloud/servers/{id}/modify-package/ |  |
 | [**CloudServersMonitoringEventsList**](CloudApi.md#cloudserversmonitoringeventslist) | **GET** /api/cloud/servers/{id}/monitoring/events/ |  |
 | [**CloudServersMonitoringRetrieve**](CloudApi.md#cloudserversmonitoringretrieve) | **GET** /api/cloud/servers/{id}/monitoring/ |  |
@@ -236,6 +237,7 @@ Reveal bucket credentials
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** |  |  * Cache-Control - Prevents clients and intermediaries from caching credentials. <br>  |
+| **409** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -272,6 +274,8 @@ Rotate bucket credentials
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** |  |  * Cache-Control - Prevents clients and intermediaries from caching credentials. <br>  |
+| **409** |  |  -  |
+| **502** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -487,6 +491,8 @@ Set bucket visibility
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** |  |  -  |
+| **409** |  |  -  |
+| **502** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -4809,6 +4815,43 @@ Cloud servers
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
+<a id="cloudserversmodifygenerationcreate"></a>
+# **CloudServersModifyGenerationCreate**
+> ServerGenerationResponse CloudServersModifyGenerationCreate (int id, ServerGenerationUpgradeRequest serverGenerationUpgradeRequest)
+
+
+
+Move a server from shared to dedicated vCPUs, keeping its package. A running server stays online while it moves, then restarts once. The new price applies after the move. This cannot be reversed.
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **id** | **int** | A unique integer value identifying this virtual machine. |  |
+| **serverGenerationUpgradeRequest** | [**ServerGenerationUpgradeRequest**](ServerGenerationUpgradeRequest.md) |  |  |
+
+### Return type
+
+[**ServerGenerationResponse**](ServerGenerationResponse.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
 <a id="cloudserversmodifypackagecreate"></a>
 # **CloudServersModifyPackageCreate**
 > ServerUpgradeResponse CloudServersModifyPackageCreate (int id, ServerProductUpgradeRequest serverProductUpgradeRequest)
@@ -5641,13 +5684,14 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | No response body |  -  |
+| **409** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -5908,6 +5952,7 @@ Attach existing volume to a server
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** |  |  -  |
+| **409** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -5937,13 +5982,14 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | No response body |  -  |
+| **409** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -5980,6 +6026,7 @@ Detach volume from server
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** |  |  -  |
+| **409** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

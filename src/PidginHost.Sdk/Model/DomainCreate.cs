@@ -38,10 +38,10 @@ namespace PidginHost.Sdk.Model
         /// <param name="nameservers">List of 2-5 name-servers separated by comma.</param>
         /// <param name="years">years (default to 1)</param>
         [JsonConstructor]
-        public DomainCreate(string domain, Option<string?> nameservers = default, Option<int?> years = default)
+        public DomainCreate(string domain, string nameservers, Option<int?> years = default)
         {
             Domain = domain;
-            NameserversOption = nameservers;
+            Nameservers = nameservers;
             YearsOption = years;
             OnCreated();
         }
@@ -56,18 +56,11 @@ namespace PidginHost.Sdk.Model
         public string Domain { get; set; }
 
         /// <summary>
-        /// Used to track the state of Nameservers
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<string?> NameserversOption { get; private set; }
-
-        /// <summary>
         /// List of 2-5 name-servers separated by comma.
         /// </summary>
         /// <value>List of 2-5 name-servers separated by comma.</value>
         [JsonPropertyName("nameservers")]
-        public string? Nameservers { get { return this.NameserversOption.Value; } set { this.NameserversOption = new(value); } }
+        public string Nameservers { get; set; }
 
         /// <summary>
         /// Used to track the state of Years
@@ -201,6 +194,9 @@ namespace PidginHost.Sdk.Model
             if (!domain.IsSet)
                 throw new JsonException("Property is required for class DomainCreate: domain.");
 
+            if (!nameservers.IsSet)
+                throw new JsonException("Property is required for class DomainCreate: nameservers.");
+
             if (domain.IsSet && domain.Value == null)
                 throw new JsonException("Property is not nullable for class DomainCreate: domain.");
 
@@ -210,7 +206,7 @@ namespace PidginHost.Sdk.Model
             if (years.IsSet && years.Value == null)
                 throw new JsonException("Property is not nullable for class DomainCreate: years.");
 
-            return new DomainCreate(domain.Value!, nameservers, years);
+            return new DomainCreate(domain.Value!, nameservers.Value!, years);
         }
 
         /// <summary>
@@ -235,16 +231,12 @@ namespace PidginHost.Sdk.Model
         /// <param name="jsonSerializerOptions"></param>
         public void WriteProperties(Utf8JsonWriter writer, DomainCreate domainCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (domainCreate.NameserversOption.IsSet && domainCreate.Nameservers == null)
-                throw new JsonException("Cannot write null property DomainCreate.Nameservers to non-nullable JSON property 'nameservers'.");
-
             if (domainCreate.YearsOption.IsSet && domainCreate.Years == null)
                 throw new JsonException("Cannot write null property DomainCreate.Years to non-nullable JSON property 'years'.");
 
             writer.WriteString("domain", domainCreate.Domain);
 
-            if (domainCreate.NameserversOption.IsSet)
-                writer.WriteString("nameservers", domainCreate.Nameservers);
+            writer.WriteString("nameservers", domainCreate.Nameservers);
 
             if (domainCreate.YearsOption.IsSet)
                 writer.WriteNumber("years", domainCreate.YearsOption.Value!.Value);

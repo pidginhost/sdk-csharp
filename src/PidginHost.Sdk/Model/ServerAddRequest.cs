@@ -425,9 +425,9 @@ namespace PidginHost.Sdk.Model
             }
 
             // Hostname (string) maxLength
-            if (this.Hostname != null && this.Hostname.Length > 253)
+            if (this.Hostname != null && this.Hostname.Length > 200)
             {
-                yield return new ValidationResult("Invalid value for Hostname, length must be less than 253.", new [] { "Hostname" });
+                yield return new ValidationResult("Invalid value for Hostname, length must be less than 200.", new [] { "Hostname" });
             }
 
             // Hostname (string) minLength

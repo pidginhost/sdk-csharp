@@ -1646,6 +1646,19 @@ namespace PidginHost.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test CloudServersModifyGenerationCreate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task CloudServersModifyGenerationCreateAsyncTest()
+        {
+            int id = default!;
+            ServerGenerationUpgradeRequest serverGenerationUpgradeRequest = default!;
+            var response = await _instance.CloudServersModifyGenerationCreateAsync(id, serverGenerationUpgradeRequest);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.ServerGenerationResponse>(model);
+        }
+
+        /// <summary>
         /// Test CloudServersModifyPackageCreate
         /// </summary>
         [Fact (Skip = "not implemented")]

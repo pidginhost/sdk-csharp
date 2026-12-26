@@ -1746,8 +1746,14 @@ namespace PidginHost.Sdk.Api
     /// <summary>
     /// The <see cref="IEmailServicesSuppressionsCreateApiResponse"/>
     /// </summary>
-    public interface IEmailServicesSuppressionsCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, ICreated<PidginHost.Sdk.Model.SuppressionEntry?>
+    public interface IEmailServicesSuppressionsCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.SuppressionEntry?>, ICreated<PidginHost.Sdk.Model.SuppressionEntry?>
     {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
         /// <summary>
         /// Returns true if the response is 201 Created
         /// </summary>
@@ -1818,8 +1824,14 @@ namespace PidginHost.Sdk.Api
     /// <summary>
     /// The <see cref="IEmailSuppressionsCreateApiResponse"/>
     /// </summary>
-    public interface IEmailSuppressionsCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, ICreated<PidginHost.Sdk.Model.SuppressionEntry?>
+    public interface IEmailSuppressionsCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.SuppressionEntry?>, ICreated<PidginHost.Sdk.Model.SuppressionEntry?>
     {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
         /// <summary>
         /// Returns true if the response is 201 Created
         /// </summary>
@@ -13783,6 +13795,56 @@ namespace PidginHost.Sdk.Api
             partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
 
             /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.SuppressionEntry? Ok()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.SuppressionEntry? result = null;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.SuppressionEntry? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.SuppressionEntry>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.SuppressionEntry? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.SuppressionEntry? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is 201 Created
             /// </summary>
             /// <returns></returns>
@@ -15294,6 +15356,56 @@ namespace PidginHost.Sdk.Api
             }
 
             partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.SuppressionEntry? Ok()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.SuppressionEntry? result = null;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.SuppressionEntry? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.SuppressionEntry>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.SuppressionEntry? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.SuppressionEntry? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
 
             /// <summary>
             /// Returns true if the response is 201 Created
