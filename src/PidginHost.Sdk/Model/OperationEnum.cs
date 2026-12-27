@@ -27,9 +27,9 @@ using PidginHost.Sdk.Client;
 namespace PidginHost.Sdk.Model
 {
     /// <summary>
-    /// * &#x60;added&#x60; - Added funds * &#x60;used&#x60; - Used funds for payment * &#x60;refunded&#x60; - Refunded funds * &#x60;recalculated&#x60; - Funds adjustment * &#x60;used_for_apps&#x60; - Used funds for Apps * &#x60;used_for_cloud&#x60; - Used funds for cloud services * &#x60;used_for_cloud_provision&#x60; - Used funds for cloud provision * &#x60;downgrade_credit&#x60; - Downgrade credit * &#x60;referral_reward&#x60; - Referral reward * &#x60;used_for_wishlist&#x60; - Used funds for domain wishlist
+    /// * &#x60;added&#x60; - Added funds * &#x60;used&#x60; - Used funds for payment * &#x60;refunded&#x60; - Refunded funds * &#x60;refund_hold&#x60; - Reserved for card refund * &#x60;refund_release&#x60; - Card refund reservation released * &#x60;recalculated&#x60; - Funds adjustment * &#x60;used_for_apps&#x60; - Used funds for Apps * &#x60;used_for_cloud&#x60; - Used funds for cloud services * &#x60;used_for_cloud_provision&#x60; - Used funds for cloud provision * &#x60;downgrade_credit&#x60; - Downgrade credit * &#x60;referral_reward&#x60; - Referral reward * &#x60;used_for_wishlist&#x60; - Used funds for domain wishlist
     /// </summary>
-    /// <value>* &#x60;added&#x60; - Added funds * &#x60;used&#x60; - Used funds for payment * &#x60;refunded&#x60; - Refunded funds * &#x60;recalculated&#x60; - Funds adjustment * &#x60;used_for_apps&#x60; - Used funds for Apps * &#x60;used_for_cloud&#x60; - Used funds for cloud services * &#x60;used_for_cloud_provision&#x60; - Used funds for cloud provision * &#x60;downgrade_credit&#x60; - Downgrade credit * &#x60;referral_reward&#x60; - Referral reward * &#x60;used_for_wishlist&#x60; - Used funds for domain wishlist</value>
+    /// <value>* &#x60;added&#x60; - Added funds * &#x60;used&#x60; - Used funds for payment * &#x60;refunded&#x60; - Refunded funds * &#x60;refund_hold&#x60; - Reserved for card refund * &#x60;refund_release&#x60; - Card refund reservation released * &#x60;recalculated&#x60; - Funds adjustment * &#x60;used_for_apps&#x60; - Used funds for Apps * &#x60;used_for_cloud&#x60; - Used funds for cloud services * &#x60;used_for_cloud_provision&#x60; - Used funds for cloud provision * &#x60;downgrade_credit&#x60; - Downgrade credit * &#x60;referral_reward&#x60; - Referral reward * &#x60;used_for_wishlist&#x60; - Used funds for domain wishlist</value>
     public enum OperationEnum
     {
         /// <summary>
@@ -48,39 +48,49 @@ namespace PidginHost.Sdk.Model
         Refunded = 3,
 
         /// <summary>
+        /// Enum RefundHold for value: refund_hold
+        /// </summary>
+        RefundHold = 4,
+
+        /// <summary>
+        /// Enum RefundRelease for value: refund_release
+        /// </summary>
+        RefundRelease = 5,
+
+        /// <summary>
         /// Enum Recalculated for value: recalculated
         /// </summary>
-        Recalculated = 4,
+        Recalculated = 6,
 
         /// <summary>
         /// Enum UsedForApps for value: used_for_apps
         /// </summary>
-        UsedForApps = 5,
+        UsedForApps = 7,
 
         /// <summary>
         /// Enum UsedForCloud for value: used_for_cloud
         /// </summary>
-        UsedForCloud = 6,
+        UsedForCloud = 8,
 
         /// <summary>
         /// Enum UsedForCloudProvision for value: used_for_cloud_provision
         /// </summary>
-        UsedForCloudProvision = 7,
+        UsedForCloudProvision = 9,
 
         /// <summary>
         /// Enum DowngradeCredit for value: downgrade_credit
         /// </summary>
-        DowngradeCredit = 8,
+        DowngradeCredit = 10,
 
         /// <summary>
         /// Enum ReferralReward for value: referral_reward
         /// </summary>
-        ReferralReward = 9,
+        ReferralReward = 11,
 
         /// <summary>
         /// Enum UsedForWishlist for value: used_for_wishlist
         /// </summary>
-        UsedForWishlist = 10
+        UsedForWishlist = 12
     }
 
     /// <summary>
@@ -103,6 +113,12 @@ namespace PidginHost.Sdk.Model
 
             if (value.Equals("refunded"))
                 return OperationEnum.Refunded;
+
+            if (value.Equals("refund_hold"))
+                return OperationEnum.RefundHold;
+
+            if (value.Equals("refund_release"))
+                return OperationEnum.RefundRelease;
 
             if (value.Equals("recalculated"))
                 return OperationEnum.Recalculated;
@@ -144,6 +160,12 @@ namespace PidginHost.Sdk.Model
             if (value.Equals("refunded"))
                 return OperationEnum.Refunded;
 
+            if (value.Equals("refund_hold"))
+                return OperationEnum.RefundHold;
+
+            if (value.Equals("refund_release"))
+                return OperationEnum.RefundRelease;
+
             if (value.Equals("recalculated"))
                 return OperationEnum.Recalculated;
 
@@ -184,6 +206,12 @@ namespace PidginHost.Sdk.Model
 
             if (value == OperationEnum.Refunded)
                 return "refunded";
+
+            if (value == OperationEnum.RefundHold)
+                return "refund_hold";
+
+            if (value == OperationEnum.RefundRelease)
+                return "refund_release";
 
             if (value == OperationEnum.Recalculated)
                 return "recalculated";

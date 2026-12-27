@@ -5,6 +5,22 @@ All notable changes to the PidginHost C#/.NET SDK are documented here.
 This SDK is auto-generated from the [PidginHost API schema](https://www.pidginhost.com/api/schema/).
 Version bumps reflect schema changes, not hand-written code changes.
 
+## v0.22.0
+
+### Added
+
+- `SupportTicketsCreateAsync` and `SupportTicketsReplyCreateAsync` send a file
+  with `attachment`, a `FileParameter`. Give it a file name: the API refuses a
+  file without an extension.
+- `OperationEnum` has `refund_hold` and `refund_release`, the funds log entries
+  of a card refund.
+
+### Changed
+
+- **Breaking.** Both ticket calls take each field on its own, such as
+  `SupportTicketsCreateAsync(subject, department, message)`. They no longer
+  take `TicketCreateRequest` or `TicketReplyRequest`.
+
 ## v0.21.0
 
 ### Added

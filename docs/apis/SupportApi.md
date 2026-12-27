@@ -83,7 +83,7 @@ Close a ticket.
 
 <a id="supportticketscreate"></a>
 # **SupportTicketsCreate**
-> TicketDetail SupportTicketsCreate (TicketCreateRequest ticketCreateRequest)
+> TicketDetail SupportTicketsCreate (string subject, int department, string message, TicketCreatePriorityEnum priority = null, int serviceId = null, System.IO.Stream attachment = null)
 
 
 
@@ -94,7 +94,12 @@ Create a new support ticket.
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **ticketCreateRequest** | [**TicketCreateRequest**](TicketCreateRequest.md) |  |  |
+| **subject** | **string** |  |  |
+| **department** | **int** |  |  |
+| **message** | **string** |  |  |
+| **priority** | **TicketCreatePriorityEnum** |  | [optional]  |
+| **serviceId** | **int** |  | [optional]  |
+| **attachment** | **System.IO.Stream****System.IO.Stream** |  | [optional]  |
 
 ### Return type
 
@@ -106,7 +111,7 @@ Create a new support ticket.
 
 ### HTTP request headers
 
- - **Content-Type**: application/json, multipart/form-data
+ - **Content-Type**: multipart/form-data
  - **Accept**: application/json
 
 
@@ -228,7 +233,7 @@ Reopen a closed ticket.
 
 <a id="supportticketsreplycreate"></a>
 # **SupportTicketsReplyCreate**
-> TicketReplyResponse SupportTicketsReplyCreate (string id, TicketReplyRequest ticketReplyRequest)
+> TicketReplyResponse SupportTicketsReplyCreate (string id, string message, System.IO.Stream attachment = null)
 
 
 
@@ -240,7 +245,8 @@ Reply to a ticket.
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **id** | **string** |  |  |
-| **ticketReplyRequest** | [**TicketReplyRequest**](TicketReplyRequest.md) |  |  |
+| **message** | **string** |  |  |
+| **attachment** | **System.IO.Stream****System.IO.Stream** |  | [optional]  |
 
 ### Return type
 
@@ -252,7 +258,7 @@ Reply to a ticket.
 
 ### HTTP request headers
 
- - **Content-Type**: application/json, multipart/form-data
+ - **Content-Type**: multipart/form-data
  - **Accept**: application/json
 
 

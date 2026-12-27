@@ -80,8 +80,13 @@ namespace PidginHost.Sdk.Test.Api
         [Fact (Skip = "not implemented")]
         public async Task SupportTicketsCreateAsyncTest()
         {
-            TicketCreateRequest ticketCreateRequest = default!;
-            var response = await _instance.SupportTicketsCreateAsync(ticketCreateRequest);
+            string subject = default!;
+            int department = default!;
+            string message = default!;
+            Client.Option<TicketCreatePriorityEnum> priority = default!;
+            Client.Option<int?> serviceId = default!;
+            Client.Option<PidginHost.Sdk.Client.FileParameter> attachment = default!;
+            var response = await _instance.SupportTicketsCreateAsync(subject, department, message, priority, serviceId, attachment);
             var model = response.Created();
             Assert.IsType<PidginHost.Sdk.Model.TicketDetail>(model);
         }
@@ -130,8 +135,9 @@ namespace PidginHost.Sdk.Test.Api
         public async Task SupportTicketsReplyCreateAsyncTest()
         {
             string id = default!;
-            TicketReplyRequest ticketReplyRequest = default!;
-            var response = await _instance.SupportTicketsReplyCreateAsync(id, ticketReplyRequest);
+            string message = default!;
+            Client.Option<PidginHost.Sdk.Client.FileParameter> attachment = default!;
+            var response = await _instance.SupportTicketsReplyCreateAsync(id, message, attachment);
             var model = response.Created();
             Assert.IsType<PidginHost.Sdk.Model.TicketReplyResponse>(model);
         }

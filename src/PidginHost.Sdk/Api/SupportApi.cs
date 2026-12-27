@@ -90,10 +90,15 @@ namespace PidginHost.Sdk.Api
         /// Create a new support ticket.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="ticketCreateRequest"></param>
+        /// <param name="subject"></param>
+        /// <param name="department"></param>
+        /// <param name="message"></param>
+        /// <param name="priority"> (optional)</param>
+        /// <param name="serviceId"> (optional)</param>
+        /// <param name="attachment"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ISupportTicketsCreateApiResponse"/>&gt;</returns>
-        Task<ISupportTicketsCreateApiResponse> SupportTicketsCreateAsync(TicketCreateRequest ticketCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        Task<ISupportTicketsCreateApiResponse> SupportTicketsCreateAsync(string subject, int department, string message, Option<TicketCreatePriorityEnum> priority = default, Option<int?> serviceId = default, Option<PidginHost.Sdk.Client.FileParameter> attachment = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -101,10 +106,15 @@ namespace PidginHost.Sdk.Api
         /// <remarks>
         /// Create a new support ticket.
         /// </remarks>
-        /// <param name="ticketCreateRequest"></param>
+        /// <param name="subject"></param>
+        /// <param name="department"></param>
+        /// <param name="message"></param>
+        /// <param name="priority"> (optional)</param>
+        /// <param name="serviceId"> (optional)</param>
+        /// <param name="attachment"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ISupportTicketsCreateApiResponse"/>?&gt;</returns>
-        Task<ISupportTicketsCreateApiResponse?> SupportTicketsCreateOrDefaultAsync(TicketCreateRequest ticketCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        Task<ISupportTicketsCreateApiResponse?> SupportTicketsCreateOrDefaultAsync(string subject, int department, string message, Option<TicketCreatePriorityEnum> priority = default, Option<int?> serviceId = default, Option<PidginHost.Sdk.Client.FileParameter> attachment = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -185,10 +195,11 @@ namespace PidginHost.Sdk.Api
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="ticketReplyRequest"></param>
+        /// <param name="message"></param>
+        /// <param name="attachment"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ISupportTicketsReplyCreateApiResponse"/>&gt;</returns>
-        Task<ISupportTicketsReplyCreateApiResponse> SupportTicketsReplyCreateAsync(string id, TicketReplyRequest ticketReplyRequest, System.Threading.CancellationToken cancellationToken = default);
+        Task<ISupportTicketsReplyCreateApiResponse> SupportTicketsReplyCreateAsync(string id, string message, Option<PidginHost.Sdk.Client.FileParameter> attachment = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -197,10 +208,11 @@ namespace PidginHost.Sdk.Api
         /// Reply to a ticket.
         /// </remarks>
         /// <param name="id"></param>
-        /// <param name="ticketReplyRequest"></param>
+        /// <param name="message"></param>
+        /// <param name="attachment"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ISupportTicketsReplyCreateApiResponse"/>?&gt;</returns>
-        Task<ISupportTicketsReplyCreateApiResponse?> SupportTicketsReplyCreateOrDefaultAsync(string id, TicketReplyRequest ticketReplyRequest, System.Threading.CancellationToken cancellationToken = default);
+        Task<ISupportTicketsReplyCreateApiResponse?> SupportTicketsReplyCreateOrDefaultAsync(string id, string message, Option<PidginHost.Sdk.Client.FileParameter> attachment = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -1036,28 +1048,41 @@ namespace PidginHost.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatSupportTicketsCreate(TicketCreateRequest ticketCreateRequest);
+        partial void FormatSupportTicketsCreate(ref string subject, ref int department, ref string message, ref Option<TicketCreatePriorityEnum> priority, ref Option<int?> serviceId, ref Option<PidginHost.Sdk.Client.FileParameter> attachment);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
-        /// <param name="ticketCreateRequest"></param>
+        /// <param name="subject"></param>
+        /// <param name="message"></param>
+        /// <param name="attachment"></param>
         /// <returns></returns>
-        private void ValidateSupportTicketsCreate(TicketCreateRequest ticketCreateRequest)
+        private void ValidateSupportTicketsCreate(string subject, string message, Option<PidginHost.Sdk.Client.FileParameter> attachment)
         {
-            if (ticketCreateRequest == null)
-                throw new ArgumentNullException(nameof(ticketCreateRequest));
+            if (subject == null)
+                throw new ArgumentNullException(nameof(subject));
+
+            if (message == null)
+                throw new ArgumentNullException(nameof(message));
+
+            if (attachment.IsSet && attachment.Value == null)
+                throw new ArgumentNullException(nameof(attachment));
         }
 
         /// <summary>
         /// Processes the server response
         /// </summary>
         /// <param name="apiResponseLocalVar"></param>
-        /// <param name="ticketCreateRequest"></param>
-        private void AfterSupportTicketsCreateDefaultImplementation(ISupportTicketsCreateApiResponse apiResponseLocalVar, TicketCreateRequest ticketCreateRequest)
+        /// <param name="subject"></param>
+        /// <param name="department"></param>
+        /// <param name="message"></param>
+        /// <param name="priority"></param>
+        /// <param name="serviceId"></param>
+        /// <param name="attachment"></param>
+        private void AfterSupportTicketsCreateDefaultImplementation(ISupportTicketsCreateApiResponse apiResponseLocalVar, string subject, int department, string message, Option<TicketCreatePriorityEnum> priority, Option<int?> serviceId, Option<PidginHost.Sdk.Client.FileParameter> attachment)
         {
             bool suppressDefaultLog = false;
-            AfterSupportTicketsCreate(ref suppressDefaultLog, apiResponseLocalVar, ticketCreateRequest);
+            AfterSupportTicketsCreate(ref suppressDefaultLog, apiResponseLocalVar, subject, department, message, priority, serviceId, attachment);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -1067,8 +1092,13 @@ namespace PidginHost.Sdk.Api
         /// </summary>
         /// <param name="suppressDefaultLog"></param>
         /// <param name="apiResponseLocalVar"></param>
-        /// <param name="ticketCreateRequest"></param>
-        partial void AfterSupportTicketsCreate(ref bool suppressDefaultLog, ISupportTicketsCreateApiResponse apiResponseLocalVar, TicketCreateRequest ticketCreateRequest);
+        /// <param name="subject"></param>
+        /// <param name="department"></param>
+        /// <param name="message"></param>
+        /// <param name="priority"></param>
+        /// <param name="serviceId"></param>
+        /// <param name="attachment"></param>
+        partial void AfterSupportTicketsCreate(ref bool suppressDefaultLog, ISupportTicketsCreateApiResponse apiResponseLocalVar, string subject, int department, string message, Option<TicketCreatePriorityEnum> priority, Option<int?> serviceId, Option<PidginHost.Sdk.Client.FileParameter> attachment);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -1076,11 +1106,16 @@ namespace PidginHost.Sdk.Api
         /// <param name="exceptionLocalVar"></param>
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
-        /// <param name="ticketCreateRequest"></param>
-        private void OnErrorSupportTicketsCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, TicketCreateRequest ticketCreateRequest)
+        /// <param name="subject"></param>
+        /// <param name="department"></param>
+        /// <param name="message"></param>
+        /// <param name="priority"></param>
+        /// <param name="serviceId"></param>
+        /// <param name="attachment"></param>
+        private void OnErrorSupportTicketsCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string subject, int department, string message, Option<TicketCreatePriorityEnum> priority, Option<int?> serviceId, Option<PidginHost.Sdk.Client.FileParameter> attachment)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorSupportTicketsCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, ticketCreateRequest);
+            OnErrorSupportTicketsCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, subject, department, message, priority, serviceId, attachment);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -1092,20 +1127,30 @@ namespace PidginHost.Sdk.Api
         /// <param name="exceptionLocalVar"></param>
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
-        /// <param name="ticketCreateRequest"></param>
-        partial void OnErrorSupportTicketsCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, TicketCreateRequest ticketCreateRequest);
+        /// <param name="subject"></param>
+        /// <param name="department"></param>
+        /// <param name="message"></param>
+        /// <param name="priority"></param>
+        /// <param name="serviceId"></param>
+        /// <param name="attachment"></param>
+        partial void OnErrorSupportTicketsCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string subject, int department, string message, Option<TicketCreatePriorityEnum> priority, Option<int?> serviceId, Option<PidginHost.Sdk.Client.FileParameter> attachment);
 
         /// <summary>
         ///  Create a new support ticket.
         /// </summary>
-        /// <param name="ticketCreateRequest"></param>
+        /// <param name="subject"></param>
+        /// <param name="department"></param>
+        /// <param name="message"></param>
+        /// <param name="priority"> (optional)</param>
+        /// <param name="serviceId"> (optional)</param>
+        /// <param name="attachment"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ISupportTicketsCreateApiResponse"/>&gt;</returns>
-        public async Task<ISupportTicketsCreateApiResponse?> SupportTicketsCreateOrDefaultAsync(TicketCreateRequest ticketCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<ISupportTicketsCreateApiResponse?> SupportTicketsCreateOrDefaultAsync(string subject, int department, string message, Option<TicketCreatePriorityEnum> priority = default, Option<int?> serviceId = default, Option<PidginHost.Sdk.Client.FileParameter> attachment = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await SupportTicketsCreateAsync(ticketCreateRequest, cancellationToken).ConfigureAwait(false);
+                return await SupportTicketsCreateAsync(subject, department, message, priority, serviceId, attachment, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -1117,18 +1162,23 @@ namespace PidginHost.Sdk.Api
         ///  Create a new support ticket.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="ticketCreateRequest"></param>
+        /// <param name="subject"></param>
+        /// <param name="department"></param>
+        /// <param name="message"></param>
+        /// <param name="priority"> (optional)</param>
+        /// <param name="serviceId"> (optional)</param>
+        /// <param name="attachment"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ISupportTicketsCreateApiResponse"/>&gt;</returns>
-        public async Task<ISupportTicketsCreateApiResponse> SupportTicketsCreateAsync(TicketCreateRequest ticketCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<ISupportTicketsCreateApiResponse> SupportTicketsCreateAsync(string subject, int department, string message, Option<TicketCreatePriorityEnum> priority = default, Option<int?> serviceId = default, Option<PidginHost.Sdk.Client.FileParameter> attachment = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateSupportTicketsCreate(ticketCreateRequest);
+                ValidateSupportTicketsCreate(subject, message, attachment);
 
-                FormatSupportTicketsCreate(ticketCreateRequest);
+                FormatSupportTicketsCreate(ref subject, ref department, ref message, ref priority, ref serviceId, ref attachment);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -1139,9 +1189,33 @@ namespace PidginHost.Sdk.Api
                         ? "/api/support/tickets/"
                         : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/support/tickets/");
 
-                    httpRequestMessageLocalVar.Content = (ticketCreateRequest as object) is PidginHost.Sdk.Client.FileParameter fileParameterLocalVar
-                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(ticketCreateRequest, _jsonSerializerOptions));
+                    MultipartFormDataContent multipartContentLocalVar = new MultipartFormDataContent();
+
+                    httpRequestMessageLocalVar.Content = multipartContentLocalVar;
+
+                    List<KeyValuePair<string, string?>> formParameterLocalVars = new List<KeyValuePair<string, string?>>();
+
+                    formParameterLocalVars.Add(new KeyValuePair<string, string?>("subject", ClientUtils.ParameterToString(subject)));
+
+                    formParameterLocalVars.Add(new KeyValuePair<string, string?>("department", ClientUtils.ParameterToString(department)));
+
+                    formParameterLocalVars.Add(new KeyValuePair<string, string?>("message", ClientUtils.ParameterToString(message)));
+
+                    if (priority.IsSet)
+                        formParameterLocalVars.Add(new KeyValuePair<string, string?>("priority", ClientUtils.ParameterToString(priority.Value)));
+
+                    if (serviceId.IsSet && serviceId.Value.HasValue)
+                        formParameterLocalVars.Add(new KeyValuePair<string, string?>("service_id", ClientUtils.ParameterToString(serviceId.Value)));
+
+                    if (attachment.IsSet)
+                    {
+                        var streamContentLocalVar = await UploadContentAsync(attachment.Value.Content, cancellationToken).ConfigureAwait(false);
+                        streamContentLocalVar.Headers.ContentType = new MediaTypeHeaderValue(attachment.Value.ContentType);
+                        multipartContentLocalVar.Add(streamContentLocalVar, "attachment", attachment.Value.FileName ?? "attachment");
+                    }
+
+                    foreach (var formParamLocalVar in formParameterLocalVars)
+                        multipartContentLocalVar.Add(new StringContent(formParamLocalVar.Value ?? string.Empty), formParamLocalVar.Key);
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
@@ -1151,14 +1225,8 @@ namespace PidginHost.Sdk.Api
                     httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
 
                     string[] contentTypes = new string[] {
-                        "application/json",
                         "multipart/form-data"
                     };
-
-                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
-
-                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
-                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
 
                     string[] acceptLocalVars = new string[] {
                         "application/json"
@@ -1186,7 +1254,7 @@ namespace PidginHost.Sdk.Api
                             }
                         }
 
-                        AfterSupportTicketsCreateDefaultImplementation(apiResponseLocalVar, ticketCreateRequest);
+                        AfterSupportTicketsCreateDefaultImplementation(apiResponseLocalVar, subject, department, message, priority, serviceId, attachment);
 
                         Events.ExecuteOnSupportTicketsCreate(apiResponseLocalVar);
 
@@ -1200,7 +1268,7 @@ namespace PidginHost.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorSupportTicketsCreateDefaultImplementation(e, "/api/support/tickets/", uriBuilderLocalVar.Path, ticketCreateRequest);
+                OnErrorSupportTicketsCreateDefaultImplementation(e, "/api/support/tickets/", uriBuilderLocalVar.Path, subject, department, message, priority, serviceId, attachment);
                 Events.ExecuteOnErrorSupportTicketsCreate(e);
                 throw;
             }
@@ -2109,21 +2177,25 @@ namespace PidginHost.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatSupportTicketsReplyCreate(ref string id, TicketReplyRequest ticketReplyRequest);
+        partial void FormatSupportTicketsReplyCreate(ref string id, ref string message, ref Option<PidginHost.Sdk.Client.FileParameter> attachment);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
         /// <param name="id"></param>
-        /// <param name="ticketReplyRequest"></param>
+        /// <param name="message"></param>
+        /// <param name="attachment"></param>
         /// <returns></returns>
-        private void ValidateSupportTicketsReplyCreate(string id, TicketReplyRequest ticketReplyRequest)
+        private void ValidateSupportTicketsReplyCreate(string id, string message, Option<PidginHost.Sdk.Client.FileParameter> attachment)
         {
             if (id == null)
                 throw new ArgumentNullException(nameof(id));
 
-            if (ticketReplyRequest == null)
-                throw new ArgumentNullException(nameof(ticketReplyRequest));
+            if (message == null)
+                throw new ArgumentNullException(nameof(message));
+
+            if (attachment.IsSet && attachment.Value == null)
+                throw new ArgumentNullException(nameof(attachment));
         }
 
         /// <summary>
@@ -2131,11 +2203,12 @@ namespace PidginHost.Sdk.Api
         /// </summary>
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="id"></param>
-        /// <param name="ticketReplyRequest"></param>
-        private void AfterSupportTicketsReplyCreateDefaultImplementation(ISupportTicketsReplyCreateApiResponse apiResponseLocalVar, string id, TicketReplyRequest ticketReplyRequest)
+        /// <param name="message"></param>
+        /// <param name="attachment"></param>
+        private void AfterSupportTicketsReplyCreateDefaultImplementation(ISupportTicketsReplyCreateApiResponse apiResponseLocalVar, string id, string message, Option<PidginHost.Sdk.Client.FileParameter> attachment)
         {
             bool suppressDefaultLog = false;
-            AfterSupportTicketsReplyCreate(ref suppressDefaultLog, apiResponseLocalVar, id, ticketReplyRequest);
+            AfterSupportTicketsReplyCreate(ref suppressDefaultLog, apiResponseLocalVar, id, message, attachment);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -2146,8 +2219,9 @@ namespace PidginHost.Sdk.Api
         /// <param name="suppressDefaultLog"></param>
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="id"></param>
-        /// <param name="ticketReplyRequest"></param>
-        partial void AfterSupportTicketsReplyCreate(ref bool suppressDefaultLog, ISupportTicketsReplyCreateApiResponse apiResponseLocalVar, string id, TicketReplyRequest ticketReplyRequest);
+        /// <param name="message"></param>
+        /// <param name="attachment"></param>
+        partial void AfterSupportTicketsReplyCreate(ref bool suppressDefaultLog, ISupportTicketsReplyCreateApiResponse apiResponseLocalVar, string id, string message, Option<PidginHost.Sdk.Client.FileParameter> attachment);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -2156,11 +2230,12 @@ namespace PidginHost.Sdk.Api
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
         /// <param name="id"></param>
-        /// <param name="ticketReplyRequest"></param>
-        private void OnErrorSupportTicketsReplyCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, TicketReplyRequest ticketReplyRequest)
+        /// <param name="message"></param>
+        /// <param name="attachment"></param>
+        private void OnErrorSupportTicketsReplyCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, string message, Option<PidginHost.Sdk.Client.FileParameter> attachment)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorSupportTicketsReplyCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, ticketReplyRequest);
+            OnErrorSupportTicketsReplyCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, message, attachment);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -2173,21 +2248,23 @@ namespace PidginHost.Sdk.Api
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
         /// <param name="id"></param>
-        /// <param name="ticketReplyRequest"></param>
-        partial void OnErrorSupportTicketsReplyCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, TicketReplyRequest ticketReplyRequest);
+        /// <param name="message"></param>
+        /// <param name="attachment"></param>
+        partial void OnErrorSupportTicketsReplyCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, string message, Option<PidginHost.Sdk.Client.FileParameter> attachment);
 
         /// <summary>
         ///  Reply to a ticket.
         /// </summary>
         /// <param name="id"></param>
-        /// <param name="ticketReplyRequest"></param>
+        /// <param name="message"></param>
+        /// <param name="attachment"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ISupportTicketsReplyCreateApiResponse"/>&gt;</returns>
-        public async Task<ISupportTicketsReplyCreateApiResponse?> SupportTicketsReplyCreateOrDefaultAsync(string id, TicketReplyRequest ticketReplyRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<ISupportTicketsReplyCreateApiResponse?> SupportTicketsReplyCreateOrDefaultAsync(string id, string message, Option<PidginHost.Sdk.Client.FileParameter> attachment = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await SupportTicketsReplyCreateAsync(id, ticketReplyRequest, cancellationToken).ConfigureAwait(false);
+                return await SupportTicketsReplyCreateAsync(id, message, attachment, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -2200,18 +2277,19 @@ namespace PidginHost.Sdk.Api
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="ticketReplyRequest"></param>
+        /// <param name="message"></param>
+        /// <param name="attachment"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ISupportTicketsReplyCreateApiResponse"/>&gt;</returns>
-        public async Task<ISupportTicketsReplyCreateApiResponse> SupportTicketsReplyCreateAsync(string id, TicketReplyRequest ticketReplyRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<ISupportTicketsReplyCreateApiResponse> SupportTicketsReplyCreateAsync(string id, string message, Option<PidginHost.Sdk.Client.FileParameter> attachment = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateSupportTicketsReplyCreate(id, ticketReplyRequest);
+                ValidateSupportTicketsReplyCreate(id, message, attachment);
 
-                FormatSupportTicketsReplyCreate(ref id, ticketReplyRequest);
+                FormatSupportTicketsReplyCreate(ref id, ref message, ref attachment);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -2223,9 +2301,23 @@ namespace PidginHost.Sdk.Api
                         : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/support/tickets/{id}/reply/");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
 
-                    httpRequestMessageLocalVar.Content = (ticketReplyRequest as object) is PidginHost.Sdk.Client.FileParameter fileParameterLocalVar
-                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(ticketReplyRequest, _jsonSerializerOptions));
+                    MultipartFormDataContent multipartContentLocalVar = new MultipartFormDataContent();
+
+                    httpRequestMessageLocalVar.Content = multipartContentLocalVar;
+
+                    List<KeyValuePair<string, string?>> formParameterLocalVars = new List<KeyValuePair<string, string?>>();
+
+                    formParameterLocalVars.Add(new KeyValuePair<string, string?>("message", ClientUtils.ParameterToString(message)));
+
+                    if (attachment.IsSet)
+                    {
+                        var streamContentLocalVar = await UploadContentAsync(attachment.Value.Content, cancellationToken).ConfigureAwait(false);
+                        streamContentLocalVar.Headers.ContentType = new MediaTypeHeaderValue(attachment.Value.ContentType);
+                        multipartContentLocalVar.Add(streamContentLocalVar, "attachment", attachment.Value.FileName ?? "attachment");
+                    }
+
+                    foreach (var formParamLocalVar in formParameterLocalVars)
+                        multipartContentLocalVar.Add(new StringContent(formParamLocalVar.Value ?? string.Empty), formParamLocalVar.Key);
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
@@ -2235,14 +2327,8 @@ namespace PidginHost.Sdk.Api
                     httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
 
                     string[] contentTypes = new string[] {
-                        "application/json",
                         "multipart/form-data"
                     };
-
-                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
-
-                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
-                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
 
                     string[] acceptLocalVars = new string[] {
                         "application/json"
@@ -2270,7 +2356,7 @@ namespace PidginHost.Sdk.Api
                             }
                         }
 
-                        AfterSupportTicketsReplyCreateDefaultImplementation(apiResponseLocalVar, id, ticketReplyRequest);
+                        AfterSupportTicketsReplyCreateDefaultImplementation(apiResponseLocalVar, id, message, attachment);
 
                         Events.ExecuteOnSupportTicketsReplyCreate(apiResponseLocalVar);
 
@@ -2284,7 +2370,7 @@ namespace PidginHost.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorSupportTicketsReplyCreateDefaultImplementation(e, "/api/support/tickets/{id}/reply/", uriBuilderLocalVar.Path, id, ticketReplyRequest);
+                OnErrorSupportTicketsReplyCreateDefaultImplementation(e, "/api/support/tickets/{id}/reply/", uriBuilderLocalVar.Path, id, message, attachment);
                 Events.ExecuteOnErrorSupportTicketsReplyCreate(e);
                 throw;
             }

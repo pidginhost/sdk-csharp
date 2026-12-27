@@ -12822,9 +12822,6 @@ paths:
       operationId: support_tickets_create
       requestBody:
         content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/TicketCreateRequest"
           multipart/form-data:
             schema:
               $ref: "#/components/schemas/TicketCreateUploadRequest"
@@ -12960,9 +12957,6 @@ paths:
         style: simple
       requestBody:
         content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/TicketReplyRequest"
           multipart/form-data:
             schema:
               $ref: "#/components/schemas/TicketReplyUploadRequest"
@@ -20827,6 +20821,8 @@ components:
         * `added` - Added funds
         * `used` - Used funds for payment
         * `refunded` - Refunded funds
+        * `refund_hold` - Reserved for card refund
+        * `refund_release` - Card refund reservation released
         * `recalculated` - Funds adjustment
         * `used_for_apps` - Used funds for Apps
         * `used_for_cloud` - Used funds for cloud services
@@ -20838,6 +20834,8 @@ components:
       - added
       - used
       - refunded
+      - refund_hold
+      - refund_release
       - recalculated
       - used_for_apps
       - used_for_cloud
@@ -27661,12 +27659,6 @@ components:
       - high
       type: string
     TicketCreateRequest:
-      example:
-        subject: subject
-        department: 0
-        priority: ""
-        service_id: 6
-        message: message
       properties:
         subject:
           maxLength: 1000
@@ -27878,8 +27870,6 @@ components:
       - status
       type: object
     TicketReplyRequest:
-      example:
-        message: message
       properties:
         message:
           minLength: 1
