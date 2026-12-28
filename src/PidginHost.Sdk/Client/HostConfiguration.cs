@@ -50,6 +50,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new AccountSessionResponseJsonConverter());
             _jsonOptions.Converters.Add(new ActivateFreeDNSRequestJsonConverter());
             _jsonOptions.Converters.Add(new ActivateFreeDNSResponseJsonConverter());
+            _jsonOptions.Converters.Add(new ActivateStaticReleaseRequestJsonConverter());
             _jsonOptions.Converters.Add(new ActivityLogEntryJsonConverter());
             _jsonOptions.Converters.Add(new ActivityLogResponseJsonConverter());
             _jsonOptions.Converters.Add(new AddServerResponseJsonConverter());
@@ -90,6 +91,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new ChangeCompanyRequestJsonConverter());
             _jsonOptions.Converters.Add(new ChangeCompanyResponseJsonConverter());
             _jsonOptions.Converters.Add(new ChangePasswordRequestJsonConverter());
+            _jsonOptions.Converters.Add(new ChangeStaticRevisionsRequestJsonConverter());
             _jsonOptions.Converters.Add(new CheckAvailabilityRequestJsonConverter());
             _jsonOptions.Converters.Add(new ClusterAddRequestJsonConverter());
             _jsonOptions.Converters.Add(new ClusterAddResponseJsonConverter());
@@ -548,6 +550,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new SpaEnumJsonConverter());
             _jsonOptions.Converters.Add(new SpaEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new StaticAPIErrorJsonConverter());
+            _jsonOptions.Converters.Add(new StaticBadRequestJsonConverter());
             _jsonOptions.Converters.Add(new StaticDeployJsonConverter());
             _jsonOptions.Converters.Add(new StaticDeployErrorJsonConverter());
             _jsonOptions.Converters.Add(new StaticHostingStatusJsonConverter());
@@ -556,6 +559,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new StaticNameListJsonConverter());
             _jsonOptions.Converters.Add(new StaticReleaseJsonConverter());
             _jsonOptions.Converters.Add(new StaticReleaseListJsonConverter());
+            _jsonOptions.Converters.Add(new StaticRevisionsJsonConverter());
             _jsonOptions.Converters.Add(new StaticSiteJsonConverter());
             _jsonOptions.Converters.Add(new StaticSiteListJsonConverter());
             _jsonOptions.Converters.Add(new StaticTicketJsonConverter());

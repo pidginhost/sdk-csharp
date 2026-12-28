@@ -120,6 +120,54 @@ namespace PidginHost.Sdk.Api
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingRevisionsRetrieveApiResponse"/>&gt;</returns>
+        Task<IHostingHostingRevisionsRetrieveApiResponse> HostingHostingRevisionsRetrieveAsync(int id, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// </remarks>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingRevisionsRetrieveApiResponse"/>?&gt;</returns>
+        Task<IHostingHostingRevisionsRetrieveApiResponse?> HostingHostingRevisionsRetrieveOrDefaultAsync(int id, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="changeStaticRevisionsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingRevisionsUpdateApiResponse"/>&gt;</returns>
+        Task<IHostingHostingRevisionsUpdateApiResponse> HostingHostingRevisionsUpdateAsync(int id, ChangeStaticRevisionsRequest changeStaticRevisionsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// </remarks>
+        /// <param name="id"></param>
+        /// <param name="changeStaticRevisionsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingRevisionsUpdateApiResponse"/>?&gt;</returns>
+        Task<IHostingHostingRevisionsUpdateApiResponse?> HostingHostingRevisionsUpdateOrDefaultAsync(int id, ChangeStaticRevisionsRequest changeStaticRevisionsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
         /// <param name="addStaticSiteRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingSitesCreateApiResponse"/>&gt;</returns>
@@ -407,9 +455,10 @@ namespace PidginHost.Sdk.Api
         /// <param name="domain"></param>
         /// <param name="id"></param>
         /// <param name="releaseId"></param>
+        /// <param name="activateStaticReleaseRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingSitesReleasesActivateCreateApiResponse"/>&gt;</returns>
-        Task<IHostingHostingSitesReleasesActivateCreateApiResponse> HostingHostingSitesReleasesActivateCreateAsync(string domain, int id, string releaseId, System.Threading.CancellationToken cancellationToken = default);
+        Task<IHostingHostingSitesReleasesActivateCreateApiResponse> HostingHostingSitesReleasesActivateCreateAsync(string domain, int id, string releaseId, Option<ActivateStaticReleaseRequest> activateStaticReleaseRequest = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -420,9 +469,10 @@ namespace PidginHost.Sdk.Api
         /// <param name="domain"></param>
         /// <param name="id"></param>
         /// <param name="releaseId"></param>
+        /// <param name="activateStaticReleaseRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingSitesReleasesActivateCreateApiResponse"/>?&gt;</returns>
-        Task<IHostingHostingSitesReleasesActivateCreateApiResponse?> HostingHostingSitesReleasesActivateCreateOrDefaultAsync(string domain, int id, string releaseId, System.Threading.CancellationToken cancellationToken = default);
+        Task<IHostingHostingSitesReleasesActivateCreateApiResponse?> HostingHostingSitesReleasesActivateCreateOrDefaultAsync(string domain, int id, string releaseId, Option<ActivateStaticReleaseRequest> activateStaticReleaseRequest = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -673,6 +723,60 @@ namespace PidginHost.Sdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsOk { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IHostingHostingRevisionsRetrieveApiResponse"/>
+    /// </summary>
+    public interface IHostingHostingRevisionsRetrieveApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.StaticRevisions?>, IConflict<PidginHost.Sdk.Model.StaticAPIError?>, IServiceUnavailable<PidginHost.Sdk.Model.StaticAPIError?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IHostingHostingRevisionsUpdateApiResponse"/>
+    /// </summary>
+    public interface IHostingHostingRevisionsUpdateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.StaticRevisions?>, IConflict<PidginHost.Sdk.Model.StaticAPIError?>, IServiceUnavailable<PidginHost.Sdk.Model.StaticAPIError?>, IBadRequest<PidginHost.Sdk.Model.StaticBadRequest?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
     }
 
     /// <summary>
@@ -942,7 +1046,7 @@ namespace PidginHost.Sdk.Api
     /// <summary>
     /// The <see cref="IHostingHostingSitesReleasesActivateCreateApiResponse"/>
     /// </summary>
-    public interface IHostingHostingSitesReleasesActivateCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IConflict<PidginHost.Sdk.Model.StaticAPIError?>, IServiceUnavailable<PidginHost.Sdk.Model.StaticAPIError?>
+    public interface IHostingHostingSitesReleasesActivateCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IConflict<PidginHost.Sdk.Model.StaticAPIError?>, IServiceUnavailable<PidginHost.Sdk.Model.StaticAPIError?>, IBadRequest<PidginHost.Sdk.Model.StaticBadRequest?>
     {
         /// <summary>
         /// Returns true if the response is 204 NoContent
@@ -961,6 +1065,12 @@ namespace PidginHost.Sdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsServiceUnavailable { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
     }
 
     /// <summary>
@@ -1200,6 +1310,46 @@ namespace PidginHost.Sdk.Api
         internal void ExecuteOnErrorHostingHostingRetrieve(Exception exception)
         {
             OnErrorHostingHostingRetrieve?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnHostingHostingRevisionsRetrieve;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorHostingHostingRevisionsRetrieve;
+
+        internal void ExecuteOnHostingHostingRevisionsRetrieve(HostingApi.HostingHostingRevisionsRetrieveApiResponse apiResponse)
+        {
+            OnHostingHostingRevisionsRetrieve?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorHostingHostingRevisionsRetrieve(Exception exception)
+        {
+            OnErrorHostingHostingRevisionsRetrieve?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnHostingHostingRevisionsUpdate;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorHostingHostingRevisionsUpdate;
+
+        internal void ExecuteOnHostingHostingRevisionsUpdate(HostingApi.HostingHostingRevisionsUpdateApiResponse apiResponse)
+        {
+            OnHostingHostingRevisionsUpdate?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorHostingHostingRevisionsUpdate(Exception exception)
+        {
+            OnErrorHostingHostingRevisionsUpdate?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -2542,6 +2692,786 @@ namespace PidginHost.Sdk.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatHostingHostingRevisionsRetrieve(ref int id);
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="id"></param>
+        private void AfterHostingHostingRevisionsRetrieveDefaultImplementation(IHostingHostingRevisionsRetrieveApiResponse apiResponseLocalVar, int id)
+        {
+            bool suppressDefaultLog = false;
+            AfterHostingHostingRevisionsRetrieve(ref suppressDefaultLog, apiResponseLocalVar, id);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="id"></param>
+        partial void AfterHostingHostingRevisionsRetrieve(ref bool suppressDefaultLog, IHostingHostingRevisionsRetrieveApiResponse apiResponseLocalVar, int id);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="id"></param>
+        private void OnErrorHostingHostingRevisionsRetrieveDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorHostingHostingRevisionsRetrieve(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="id"></param>
+        partial void OnErrorHostingHostingRevisionsRetrieve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id);
+
+        /// <summary>
+        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingRevisionsRetrieveApiResponse"/>&gt;</returns>
+        public async Task<IHostingHostingRevisionsRetrieveApiResponse?> HostingHostingRevisionsRetrieveOrDefaultAsync(int id, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await HostingHostingRevisionsRetrieveAsync(id, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingRevisionsRetrieveApiResponse"/>&gt;</returns>
+        public async Task<IHostingHostingRevisionsRetrieveApiResponse> HostingHostingRevisionsRetrieveAsync(int id, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                FormatHostingHostingRevisionsRetrieve(ref id);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/api/hosting/hosting/{id}/revisions/"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/hosting/hosting/{id}/revisions/");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        HostingHostingRevisionsRetrieveApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/hosting/hosting/{id}/revisions/", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterHostingHostingRevisionsRetrieveDefaultImplementation(apiResponseLocalVar, id);
+
+                        Events.ExecuteOnHostingHostingRevisionsRetrieve(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorHostingHostingRevisionsRetrieveDefaultImplementation(e, "/api/hosting/hosting/{id}/revisions/", uriBuilderLocalVar.Path, id);
+                Events.ExecuteOnErrorHostingHostingRevisionsRetrieve(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="HostingHostingRevisionsRetrieveApiResponse"/>
+        /// </summary>
+        public partial class HostingHostingRevisionsRetrieveApiResponse : PidginHost.Sdk.Client.ApiResponse, IHostingHostingRevisionsRetrieveApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<HostingApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="HostingHostingRevisionsRetrieveApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public HostingHostingRevisionsRetrieveApiResponse(ILogger<HostingApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="HostingHostingRevisionsRetrieveApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public HostingHostingRevisionsRetrieveApiResponse(ILogger<HostingApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.StaticRevisions? Ok()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.StaticRevisions? result = null;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.StaticRevisions? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.StaticRevisions>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.StaticRevisions? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.StaticRevisions? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.StaticAPIError? Conflict()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.StaticAPIError? result = null;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.StaticAPIError? DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.StaticAPIError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref PidginHost.Sdk.Model.StaticAPIError? result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict([NotNullWhen(true)]out PidginHost.Sdk.Model.StaticAPIError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.StaticAPIError? ServiceUnavailable()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.StaticAPIError? result = null;
+                OnServiceUnavailable(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultServiceUnavailable();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.StaticAPIError? DefaultServiceUnavailable()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.StaticAPIError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnServiceUnavailable(ref bool suppressDefault, ref PidginHost.Sdk.Model.StaticAPIError? result);
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out PidginHost.Sdk.Model.StaticAPIError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatHostingHostingRevisionsUpdate(ref int id, ChangeStaticRevisionsRequest changeStaticRevisionsRequest);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="changeStaticRevisionsRequest"></param>
+        /// <returns></returns>
+        private void ValidateHostingHostingRevisionsUpdate(ChangeStaticRevisionsRequest changeStaticRevisionsRequest)
+        {
+            if (changeStaticRevisionsRequest == null)
+                throw new ArgumentNullException(nameof(changeStaticRevisionsRequest));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="changeStaticRevisionsRequest"></param>
+        private void AfterHostingHostingRevisionsUpdateDefaultImplementation(IHostingHostingRevisionsUpdateApiResponse apiResponseLocalVar, int id, ChangeStaticRevisionsRequest changeStaticRevisionsRequest)
+        {
+            bool suppressDefaultLog = false;
+            AfterHostingHostingRevisionsUpdate(ref suppressDefaultLog, apiResponseLocalVar, id, changeStaticRevisionsRequest);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="changeStaticRevisionsRequest"></param>
+        partial void AfterHostingHostingRevisionsUpdate(ref bool suppressDefaultLog, IHostingHostingRevisionsUpdateApiResponse apiResponseLocalVar, int id, ChangeStaticRevisionsRequest changeStaticRevisionsRequest);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="changeStaticRevisionsRequest"></param>
+        private void OnErrorHostingHostingRevisionsUpdateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id, ChangeStaticRevisionsRequest changeStaticRevisionsRequest)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorHostingHostingRevisionsUpdate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, changeStaticRevisionsRequest);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="changeStaticRevisionsRequest"></param>
+        partial void OnErrorHostingHostingRevisionsUpdate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id, ChangeStaticRevisionsRequest changeStaticRevisionsRequest);
+
+        /// <summary>
+        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="changeStaticRevisionsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingRevisionsUpdateApiResponse"/>&gt;</returns>
+        public async Task<IHostingHostingRevisionsUpdateApiResponse?> HostingHostingRevisionsUpdateOrDefaultAsync(int id, ChangeStaticRevisionsRequest changeStaticRevisionsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await HostingHostingRevisionsUpdateAsync(id, changeStaticRevisionsRequest, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="changeStaticRevisionsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingRevisionsUpdateApiResponse"/>&gt;</returns>
+        public async Task<IHostingHostingRevisionsUpdateApiResponse> HostingHostingRevisionsUpdateAsync(int id, ChangeStaticRevisionsRequest changeStaticRevisionsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateHostingHostingRevisionsUpdate(changeStaticRevisionsRequest);
+
+                FormatHostingHostingRevisionsUpdate(ref id, changeStaticRevisionsRequest);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/api/hosting/hosting/{id}/revisions/"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/hosting/hosting/{id}/revisions/");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
+
+                    httpRequestMessageLocalVar.Content = (changeStaticRevisionsRequest as object) is PidginHost.Sdk.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(changeStaticRevisionsRequest, _jsonSerializerOptions));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Put;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        HostingHostingRevisionsUpdateApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/hosting/hosting/{id}/revisions/", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterHostingHostingRevisionsUpdateDefaultImplementation(apiResponseLocalVar, id, changeStaticRevisionsRequest);
+
+                        Events.ExecuteOnHostingHostingRevisionsUpdate(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorHostingHostingRevisionsUpdateDefaultImplementation(e, "/api/hosting/hosting/{id}/revisions/", uriBuilderLocalVar.Path, id, changeStaticRevisionsRequest);
+                Events.ExecuteOnErrorHostingHostingRevisionsUpdate(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="HostingHostingRevisionsUpdateApiResponse"/>
+        /// </summary>
+        public partial class HostingHostingRevisionsUpdateApiResponse : PidginHost.Sdk.Client.ApiResponse, IHostingHostingRevisionsUpdateApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<HostingApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="HostingHostingRevisionsUpdateApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public HostingHostingRevisionsUpdateApiResponse(ILogger<HostingApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="HostingHostingRevisionsUpdateApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public HostingHostingRevisionsUpdateApiResponse(ILogger<HostingApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.StaticRevisions? Ok()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.StaticRevisions? result = null;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.StaticRevisions? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.StaticRevisions>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.StaticRevisions? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.StaticRevisions? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.StaticAPIError? Conflict()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.StaticAPIError? result = null;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.StaticAPIError? DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.StaticAPIError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref PidginHost.Sdk.Model.StaticAPIError? result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict([NotNullWhen(true)]out PidginHost.Sdk.Model.StaticAPIError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.StaticAPIError? ServiceUnavailable()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.StaticAPIError? result = null;
+                OnServiceUnavailable(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultServiceUnavailable();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.StaticAPIError? DefaultServiceUnavailable()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.StaticAPIError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnServiceUnavailable(ref bool suppressDefault, ref PidginHost.Sdk.Model.StaticAPIError? result);
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out PidginHost.Sdk.Model.StaticAPIError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.StaticBadRequest? BadRequest()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.StaticBadRequest? result = null;
+                OnBadRequest(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultBadRequest();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.StaticBadRequest? DefaultBadRequest()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsBadRequest
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.StaticBadRequest>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnBadRequest(ref bool suppressDefault, ref PidginHost.Sdk.Model.StaticBadRequest? result);
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadRequest([NotNullWhen(true)]out PidginHost.Sdk.Model.StaticBadRequest? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadRequest();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
                 }
 
                 return result != null;
@@ -6626,21 +7556,25 @@ namespace PidginHost.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatHostingHostingSitesReleasesActivateCreate(ref string domain, ref int id, ref string releaseId);
+        partial void FormatHostingHostingSitesReleasesActivateCreate(ref string domain, ref int id, ref string releaseId, Option<ActivateStaticReleaseRequest> activateStaticReleaseRequest);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
         /// <param name="domain"></param>
         /// <param name="releaseId"></param>
+        /// <param name="activateStaticReleaseRequest"></param>
         /// <returns></returns>
-        private void ValidateHostingHostingSitesReleasesActivateCreate(string domain, string releaseId)
+        private void ValidateHostingHostingSitesReleasesActivateCreate(string domain, string releaseId, Option<ActivateStaticReleaseRequest> activateStaticReleaseRequest)
         {
             if (domain == null)
                 throw new ArgumentNullException(nameof(domain));
 
             if (releaseId == null)
                 throw new ArgumentNullException(nameof(releaseId));
+
+            if (activateStaticReleaseRequest.IsSet && activateStaticReleaseRequest.Value == null)
+                throw new ArgumentNullException(nameof(activateStaticReleaseRequest));
         }
 
         /// <summary>
@@ -6650,10 +7584,11 @@ namespace PidginHost.Sdk.Api
         /// <param name="domain"></param>
         /// <param name="id"></param>
         /// <param name="releaseId"></param>
-        private void AfterHostingHostingSitesReleasesActivateCreateDefaultImplementation(IHostingHostingSitesReleasesActivateCreateApiResponse apiResponseLocalVar, string domain, int id, string releaseId)
+        /// <param name="activateStaticReleaseRequest"></param>
+        private void AfterHostingHostingSitesReleasesActivateCreateDefaultImplementation(IHostingHostingSitesReleasesActivateCreateApiResponse apiResponseLocalVar, string domain, int id, string releaseId, Option<ActivateStaticReleaseRequest> activateStaticReleaseRequest)
         {
             bool suppressDefaultLog = false;
-            AfterHostingHostingSitesReleasesActivateCreate(ref suppressDefaultLog, apiResponseLocalVar, domain, id, releaseId);
+            AfterHostingHostingSitesReleasesActivateCreate(ref suppressDefaultLog, apiResponseLocalVar, domain, id, releaseId, activateStaticReleaseRequest);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -6666,7 +7601,8 @@ namespace PidginHost.Sdk.Api
         /// <param name="domain"></param>
         /// <param name="id"></param>
         /// <param name="releaseId"></param>
-        partial void AfterHostingHostingSitesReleasesActivateCreate(ref bool suppressDefaultLog, IHostingHostingSitesReleasesActivateCreateApiResponse apiResponseLocalVar, string domain, int id, string releaseId);
+        /// <param name="activateStaticReleaseRequest"></param>
+        partial void AfterHostingHostingSitesReleasesActivateCreate(ref bool suppressDefaultLog, IHostingHostingSitesReleasesActivateCreateApiResponse apiResponseLocalVar, string domain, int id, string releaseId, Option<ActivateStaticReleaseRequest> activateStaticReleaseRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -6677,10 +7613,11 @@ namespace PidginHost.Sdk.Api
         /// <param name="domain"></param>
         /// <param name="id"></param>
         /// <param name="releaseId"></param>
-        private void OnErrorHostingHostingSitesReleasesActivateCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, int id, string releaseId)
+        /// <param name="activateStaticReleaseRequest"></param>
+        private void OnErrorHostingHostingSitesReleasesActivateCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, int id, string releaseId, Option<ActivateStaticReleaseRequest> activateStaticReleaseRequest)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorHostingHostingSitesReleasesActivateCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, domain, id, releaseId);
+            OnErrorHostingHostingSitesReleasesActivateCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, domain, id, releaseId, activateStaticReleaseRequest);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -6695,7 +7632,8 @@ namespace PidginHost.Sdk.Api
         /// <param name="domain"></param>
         /// <param name="id"></param>
         /// <param name="releaseId"></param>
-        partial void OnErrorHostingHostingSitesReleasesActivateCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, int id, string releaseId);
+        /// <param name="activateStaticReleaseRequest"></param>
+        partial void OnErrorHostingHostingSitesReleasesActivateCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, int id, string releaseId, Option<ActivateStaticReleaseRequest> activateStaticReleaseRequest);
 
         /// <summary>
         ///  Adds :class:&#x60;~account.iam_enforcement.IAMActionPermission&#x60; as an intersection with the route&#39;s existing permission classes (spec §6).  Detail routes (&#x60;&#x60;self.detail&#x60;&#x60;) defer the role/scope check to &#x60;&#x60;has_object_permission&#x60;&#x60; so the account-scoped &#x60;&#x60;get_object&#x60;&#x60; answers 404 for foreign IDs before any role denial; every other route enforces in &#x60;&#x60;has_permission&#x60;&#x60;. A detail action that never calls &#x60;&#x60;get_object&#x60;&#x60; would skip enforcement — the route probes pin the denial for each route.
@@ -6703,13 +7641,14 @@ namespace PidginHost.Sdk.Api
         /// <param name="domain"></param>
         /// <param name="id"></param>
         /// <param name="releaseId"></param>
+        /// <param name="activateStaticReleaseRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingSitesReleasesActivateCreateApiResponse"/>&gt;</returns>
-        public async Task<IHostingHostingSitesReleasesActivateCreateApiResponse?> HostingHostingSitesReleasesActivateCreateOrDefaultAsync(string domain, int id, string releaseId, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IHostingHostingSitesReleasesActivateCreateApiResponse?> HostingHostingSitesReleasesActivateCreateOrDefaultAsync(string domain, int id, string releaseId, Option<ActivateStaticReleaseRequest> activateStaticReleaseRequest = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await HostingHostingSitesReleasesActivateCreateAsync(domain, id, releaseId, cancellationToken).ConfigureAwait(false);
+                return await HostingHostingSitesReleasesActivateCreateAsync(domain, id, releaseId, activateStaticReleaseRequest, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -6724,17 +7663,18 @@ namespace PidginHost.Sdk.Api
         /// <param name="domain"></param>
         /// <param name="id"></param>
         /// <param name="releaseId"></param>
+        /// <param name="activateStaticReleaseRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IHostingHostingSitesReleasesActivateCreateApiResponse"/>&gt;</returns>
-        public async Task<IHostingHostingSitesReleasesActivateCreateApiResponse> HostingHostingSitesReleasesActivateCreateAsync(string domain, int id, string releaseId, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IHostingHostingSitesReleasesActivateCreateApiResponse> HostingHostingSitesReleasesActivateCreateAsync(string domain, int id, string releaseId, Option<ActivateStaticReleaseRequest> activateStaticReleaseRequest = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateHostingHostingSitesReleasesActivateCreate(domain, releaseId);
+                ValidateHostingHostingSitesReleasesActivateCreate(domain, releaseId, activateStaticReleaseRequest);
 
-                FormatHostingHostingSitesReleasesActivateCreate(ref domain, ref id, ref releaseId);
+                FormatHostingHostingSitesReleasesActivateCreate(ref domain, ref id, ref releaseId, activateStaticReleaseRequest);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -6748,12 +7688,28 @@ namespace PidginHost.Sdk.Api
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Brelease_id%7D", Uri.EscapeDataString(releaseId.ToString()));
 
+                    if (activateStaticReleaseRequest.IsSet)
+                    {
+                      httpRequestMessageLocalVar.Content = (activateStaticReleaseRequest.Value as object) is PidginHost.Sdk.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(activateStaticReleaseRequest.Value, _jsonSerializerOptions));
+                    }
+
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
                     tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
                     apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
 
                     httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
 
                     string[] acceptLocalVars = new string[] {
                         "application/json"
@@ -6781,7 +7737,7 @@ namespace PidginHost.Sdk.Api
                             }
                         }
 
-                        AfterHostingHostingSitesReleasesActivateCreateDefaultImplementation(apiResponseLocalVar, domain, id, releaseId);
+                        AfterHostingHostingSitesReleasesActivateCreateDefaultImplementation(apiResponseLocalVar, domain, id, releaseId, activateStaticReleaseRequest);
 
                         Events.ExecuteOnHostingHostingSitesReleasesActivateCreate(apiResponseLocalVar);
 
@@ -6795,7 +7751,7 @@ namespace PidginHost.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorHostingHostingSitesReleasesActivateCreateDefaultImplementation(e, "/api/hosting/hosting/{id}/sites/{domain}/releases/{release_id}/activate/", uriBuilderLocalVar.Path, domain, id, releaseId);
+                OnErrorHostingHostingSitesReleasesActivateCreateDefaultImplementation(e, "/api/hosting/hosting/{id}/sites/{domain}/releases/{release_id}/activate/", uriBuilderLocalVar.Path, domain, id, releaseId, activateStaticReleaseRequest);
                 Events.ExecuteOnErrorHostingHostingSitesReleasesActivateCreate(e);
                 throw;
             }
@@ -6946,6 +7902,56 @@ namespace PidginHost.Sdk.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.StaticBadRequest? BadRequest()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.StaticBadRequest? result = null;
+                OnBadRequest(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultBadRequest();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.StaticBadRequest? DefaultBadRequest()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsBadRequest
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.StaticBadRequest>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnBadRequest(ref bool suppressDefault, ref PidginHost.Sdk.Model.StaticBadRequest? result);
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadRequest([NotNullWhen(true)]out PidginHost.Sdk.Model.StaticBadRequest? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadRequest();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
                 }
 
                 return result != null;

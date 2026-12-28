@@ -9123,6 +9123,105 @@ paths:
       - cookieAuth: []
       tags:
       - hosting
+  /api/hosting/hosting/{id}/revisions/:
+    get:
+      description: |-
+        Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
+        intersection with the route's existing permission classes (spec §6).
+
+        Detail routes (``self.detail``) defer the role/scope check to
+        ``has_object_permission`` so the account-scoped ``get_object`` answers 404
+        for foreign IDs before any role denial; every other route enforces in
+        ``has_permission``. A detail action that never calls ``get_object`` would
+        skip enforcement — the route probes pin the denial for each route.
+      operationId: hosting_hosting_revisions_retrieve
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StaticRevisions"
+          description: ""
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StaticAPIError"
+          description: ""
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StaticAPIError"
+          description: ""
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      tags:
+      - hosting
+    put:
+      description: |-
+        Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
+        intersection with the route's existing permission classes (spec §6).
+
+        Detail routes (``self.detail``) defer the role/scope check to
+        ``has_object_permission`` so the account-scoped ``get_object`` answers 404
+        for foreign IDs before any role denial; every other route enforces in
+        ``has_permission``. A detail action that never calls ``get_object`` would
+        skip enforcement — the route probes pin the denial for each route.
+      operationId: hosting_hosting_revisions_update
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeStaticRevisionsRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StaticRevisions"
+          description: ""
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StaticAPIError"
+          description: ""
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StaticAPIError"
+          description: ""
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StaticBadRequest"
+          description: ""
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      tags:
+      - hosting
   /api/hosting/hosting/{id}/sites/:
     get:
       description: |-
@@ -9910,6 +10009,11 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActivateStaticReleaseRequest"
       responses:
         "204":
           description: No response body
@@ -9924,6 +10028,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/StaticAPIError"
+          description: ""
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StaticBadRequest"
           description: ""
       security:
       - tokenAuth: []
@@ -13181,6 +13291,14 @@ components:
       - message
       - source
       type: object
+    ActivateStaticReleaseRequest:
+      example:
+        accept_incomplete: false
+      properties:
+        accept_incomplete:
+          default: false
+          type: boolean
+      type: object
     ActivityLogEntry:
       example:
         message: message
@@ -13886,6 +14004,20 @@ components:
           type: string
       required:
       - password
+      type: object
+    ChangeStaticRevisionsRequest:
+      example:
+        enabled: true
+        delete_versions: false
+      properties:
+        enabled:
+          type: boolean
+        delete_versions:
+          default: false
+          description: "Required to turn off: all earlier versions are deleted."
+          type: boolean
+      required:
+      - enabled
       type: object
     CheckAvailabilityRequest:
       example:
@@ -26795,6 +26927,27 @@ components:
       - extra
       - message
       type: object
+    StaticBadRequest:
+      example:
+        code: code
+        message: message
+        extra:
+          key: ""
+        line: 0
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        extra:
+          additionalProperties: {}
+          type: object
+        line:
+          type: integer
+      required:
+      - extra
+      - message
+      type: object
     StaticDeploy:
       example:
         id: id
@@ -26935,6 +27088,8 @@ components:
         size: 0
         note: note
         live: true
+        stored_bytes: 6
+        incomplete: true
       properties:
         id:
           type: string
@@ -26947,12 +27102,22 @@ components:
           type: string
         live:
           type: boolean
+        stored_bytes:
+          description: Space an earlier version takes by itself. Null when the panel
+            does not report it.
+          format: int64
+          nullable: true
+          type: integer
+        incomplete:
+          type: boolean
       required:
       - created_at
       - id
+      - incomplete
       - live
       - note
       - size
+      - stored_bytes
       type: object
     StaticReleaseList:
       example:
@@ -26962,11 +27127,15 @@ components:
           size: 0
           note: note
           live: true
+          stored_bytes: 6
+          incomplete: true
         - id: id
           created_at: created_at
           size: 0
           note: note
           live: true
+          stored_bytes: 6
+          incomplete: true
       properties:
         results:
           items:
@@ -26974,6 +27143,39 @@ components:
           type: array
       required:
       - results
+      type: object
+    StaticRevisions:
+      example:
+        available: true
+        enabled: true
+        keep: 0
+        pending: true
+        versions: 6
+        bytes: 1
+      properties:
+        available:
+          type: boolean
+        enabled:
+          type: boolean
+        keep:
+          type: integer
+        pending:
+          type: boolean
+        versions:
+          format: int64
+          nullable: true
+          type: integer
+        bytes:
+          format: int64
+          nullable: true
+          type: integer
+      required:
+      - available
+      - bytes
+      - enabled
+      - keep
+      - pending
+      - versions
       type: object
     StaticSite:
       example:

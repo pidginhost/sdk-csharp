@@ -90,6 +90,31 @@ namespace PidginHost.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test HostingHostingRevisionsRetrieve
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingRevisionsRetrieveAsyncTest()
+        {
+            int id = default!;
+            var response = await _instance.HostingHostingRevisionsRetrieveAsync(id);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.StaticRevisions>(model);
+        }
+
+        /// <summary>
+        /// Test HostingHostingRevisionsUpdate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HostingHostingRevisionsUpdateAsyncTest()
+        {
+            int id = default!;
+            ChangeStaticRevisionsRequest changeStaticRevisionsRequest = default!;
+            var response = await _instance.HostingHostingRevisionsUpdateAsync(id, changeStaticRevisionsRequest);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.StaticRevisions>(model);
+        }
+
+        /// <summary>
         /// Test HostingHostingSitesCreate
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -242,7 +267,8 @@ namespace PidginHost.Sdk.Test.Api
             string domain = default!;
             int id = default!;
             string releaseId = default!;
-            await _instance.HostingHostingSitesReleasesActivateCreateAsync(domain, id, releaseId);
+            Client.Option<ActivateStaticReleaseRequest> activateStaticReleaseRequest = default!;
+            await _instance.HostingHostingSitesReleasesActivateCreateAsync(domain, id, releaseId, activateStaticReleaseRequest);
         }
 
         /// <summary>

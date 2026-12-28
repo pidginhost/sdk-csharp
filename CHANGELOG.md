@@ -5,6 +5,24 @@ All notable changes to the PidginHost C#/.NET SDK are documented here.
 This SDK is auto-generated from the [PidginHost API schema](https://www.pidginhost.com/api/schema/).
 Version bumps reflect schema changes, not hand-written code changes.
 
+## v0.23.0
+
+### Added
+
+- `HostingHostingRevisionsRetrieveAsync` shows whether a static hosting service
+  keeps earlier versions of its sites. `HostingHostingRevisionsUpdateAsync`
+  turns this on or off. Turning it off deletes them and needs `DeleteVersions`.
+- `StaticRelease` has `StoredBytes`, the space of an earlier version, and
+  `Incomplete`, true when files are missing.
+- `HostingHostingSitesReleasesActivateCreateAsync` can activate an
+  incomplete release: set `AcceptIncomplete` in `ActivateStaticReleaseRequest`.
+
+### Changed
+
+- **Breaking.** `HostingHostingSitesReleasesActivateCreateAsync` takes
+  `activateStaticReleaseRequest` before `cancellationToken`.
+- **Breaking.** The `StaticRelease` constructor also takes `incomplete`.
+
 ## v0.22.0
 
 ### Added

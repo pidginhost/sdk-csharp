@@ -98,5 +98,23 @@ namespace PidginHost.Sdk.Test.Model
         {
             // TODO unit test for the property 'Live'
         }
+
+        /// <summary>
+        /// Test the property 'Incomplete'
+        /// </summary>
+        [Fact]
+        public void IncompleteTest()
+        {
+            // TODO unit test for the property 'Incomplete'
+        }
+
+        /// <summary>
+        /// Test the property 'StoredBytes'
+        /// </summary>
+        [Fact]
+        public void StoredBytesTest()
+        {
+            // TODO unit test for the property 'StoredBytes'
+        }
     }
 }

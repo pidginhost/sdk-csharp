@@ -39,14 +39,18 @@ namespace PidginHost.Sdk.Model
         /// <param name="size">size</param>
         /// <param name="note">note</param>
         /// <param name="live">live</param>
+        /// <param name="incomplete">incomplete</param>
+        /// <param name="storedBytes">Space an earlier version takes by itself. Null when the panel does not report it.</param>
         [JsonConstructor]
-        public StaticRelease(string id, string createdAt, long size, string note, bool live)
+        public StaticRelease(string id, string createdAt, long size, string note, bool live, bool incomplete, long? storedBytes = default)
         {
             Id = id;
             CreatedAt = createdAt;
             Size = size;
             Note = note;
             Live = live;
+            Incomplete = incomplete;
+            StoredBytes = storedBytes;
             OnCreated();
         }
 
@@ -83,6 +87,19 @@ namespace PidginHost.Sdk.Model
         public bool Live { get; set; }
 
         /// <summary>
+        /// Gets or Sets Incomplete
+        /// </summary>
+        [JsonPropertyName("incomplete")]
+        public bool Incomplete { get; set; }
+
+        /// <summary>
+        /// Space an earlier version takes by itself. Null when the panel does not report it.
+        /// </summary>
+        /// <value>Space an earlier version takes by itself. Null when the panel does not report it.</value>
+        [JsonPropertyName("stored_bytes")]
+        public long? StoredBytes { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -95,6 +112,8 @@ namespace PidginHost.Sdk.Model
             sb.Append("  Size: ").Append(Size).Append("\n");
             sb.Append("  Note: ").Append(Note).Append("\n");
             sb.Append("  Live: ").Append(Live).Append("\n");
+            sb.Append("  Incomplete: ").Append(Incomplete).Append("\n");
+            sb.Append("  StoredBytes: ").Append(StoredBytes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -147,6 +166,8 @@ namespace PidginHost.Sdk.Model
             Option<long?> size = default;
             Option<string?> note = default;
             Option<bool?> live = default;
+            Option<bool?> incomplete = default;
+            Option<long?> storedBytes = default;
 
             while (utf8JsonReader.Read())
             {
@@ -178,6 +199,12 @@ namespace PidginHost.Sdk.Model
                         case "live":
                             live = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
+                        case "incomplete":
+                            incomplete = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "stored_bytes":
+                            storedBytes = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
+                            break;
                         default:
                             break;
                     }
@@ -199,6 +226,12 @@ namespace PidginHost.Sdk.Model
             if (!live.IsSet)
                 throw new JsonException("Property is required for class StaticRelease: live.");
 
+            if (!incomplete.IsSet)
+                throw new JsonException("Property is required for class StaticRelease: incomplete.");
+
+            if (!storedBytes.IsSet)
+                throw new JsonException("Property is required for class StaticRelease: stored_bytes.");
+
             if (id.IsSet && id.Value == null)
                 throw new JsonException("Property is not nullable for class StaticRelease: id.");
 
@@ -214,7 +247,10 @@ namespace PidginHost.Sdk.Model
             if (live.IsSet && live.Value == null)
                 throw new JsonException("Property is not nullable for class StaticRelease: live.");
 
-            return new StaticRelease(id.Value!, createdAt.Value!, size.Value!.Value!, note.Value!, live.Value!.Value!);
+            if (incomplete.IsSet && incomplete.Value == null)
+                throw new JsonException("Property is not nullable for class StaticRelease: incomplete.");
+
+            return new StaticRelease(id.Value!, createdAt.Value!, size.Value!.Value!, note.Value!, live.Value!.Value!, incomplete.Value!.Value!, storedBytes.Value!);
         }
 
         /// <summary>
@@ -248,6 +284,13 @@ namespace PidginHost.Sdk.Model
             writer.WriteString("note", staticRelease.Note);
 
             writer.WriteBoolean("live", staticRelease.Live);
+
+            writer.WriteBoolean("incomplete", staticRelease.Incomplete);
+
+            if (staticRelease.StoredBytes != null)
+                writer.WriteNumber("stored_bytes", staticRelease.StoredBytes.Value);
+            else
+                writer.WriteNull("stored_bytes");
         }
     }
 }

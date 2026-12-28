@@ -7,6 +7,8 @@ All URIs are relative to *https://www.pidginhost.com*
 | [**HostingHostingChangePasswordCreate**](HostingApi.md#hostinghostingchangepasswordcreate) | **POST** /api/hosting/hosting/{id}/change-password/ |  |
 | [**HostingHostingList**](HostingApi.md#hostinghostinglist) | **GET** /api/hosting/hosting/ |  |
 | [**HostingHostingRetrieve**](HostingApi.md#hostinghostingretrieve) | **GET** /api/hosting/hosting/{id}/ |  |
+| [**HostingHostingRevisionsRetrieve**](HostingApi.md#hostinghostingrevisionsretrieve) | **GET** /api/hosting/hosting/{id}/revisions/ |  |
+| [**HostingHostingRevisionsUpdate**](HostingApi.md#hostinghostingrevisionsupdate) | **PUT** /api/hosting/hosting/{id}/revisions/ |  |
 | [**HostingHostingSitesCreate**](HostingApi.md#hostinghostingsitescreate) | **POST** /api/hosting/hosting/{id}/sites/ |  |
 | [**HostingHostingSitesDeploysCreate**](HostingApi.md#hostinghostingsitesdeployscreate) | **POST** /api/hosting/hosting/{id}/sites/{domain}/deploys/ |  |
 | [**HostingHostingSitesDeploysRetrieve**](HostingApi.md#hostinghostingsitesdeploysretrieve) | **GET** /api/hosting/hosting/{id}/sites/{domain}/deploys/{deploy_id}/ |  |
@@ -137,6 +139,84 @@ List web hosting by default. Request static hosting explicitly while older clien
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="hostinghostingrevisionsretrieve"></a>
+# **HostingHostingRevisionsRetrieve**
+> StaticRevisions HostingHostingRevisionsRetrieve (int id)
+
+
+
+Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **id** | **int** |  |  |
+
+### Return type
+
+[**StaticRevisions**](StaticRevisions.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **409** |  |  -  |
+| **503** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="hostinghostingrevisionsupdate"></a>
+# **HostingHostingRevisionsUpdate**
+> StaticRevisions HostingHostingRevisionsUpdate (int id, ChangeStaticRevisionsRequest changeStaticRevisionsRequest)
+
+
+
+Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **id** | **int** |  |  |
+| **changeStaticRevisionsRequest** | [**ChangeStaticRevisionsRequest**](ChangeStaticRevisionsRequest.md) |  |  |
+
+### Return type
+
+[**StaticRevisions**](StaticRevisions.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **409** |  |  -  |
+| **503** |  |  -  |
+| **400** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -576,7 +656,7 @@ Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection wi
 
 <a id="hostinghostingsitesreleasesactivatecreate"></a>
 # **HostingHostingSitesReleasesActivateCreate**
-> void HostingHostingSitesReleasesActivateCreate (string domain, int id, string releaseId)
+> void HostingHostingSitesReleasesActivateCreate (string domain, int id, string releaseId, ActivateStaticReleaseRequest activateStaticReleaseRequest = null)
 
 
 
@@ -590,6 +670,7 @@ Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection wi
 | **domain** | **string** |  |  |
 | **id** | **int** |  |  |
 | **releaseId** | **string** |  |  |
+| **activateStaticReleaseRequest** | [**ActivateStaticReleaseRequest**](ActivateStaticReleaseRequest.md) |  | [optional]  |
 
 ### Return type
 
@@ -601,7 +682,7 @@ void (empty response body)
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -611,6 +692,7 @@ void (empty response body)
 | **204** | No response body |  -  |
 | **409** |  |  -  |
 | **503** |  |  -  |
+| **400** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
