@@ -161,11 +161,10 @@ namespace PidginHost.Sdk.Api
         /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="domainPk"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
+        /// <param name="id">A unique integer value identifying this sending domain.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsInboundRoutesCreateApiResponse"/>&gt;</returns>
-        Task<IEmailDomainsInboundRoutesCreateApiResponse> EmailDomainsInboundRoutesCreateAsync(int domainPk, InboundRouteCreateRequest inboundRouteCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsDestroyApiResponse"/>&gt;</returns>
+        Task<IEmailDomainsDestroyApiResponse> EmailDomainsDestroyAsync(int id, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -173,17 +172,16 @@ namespace PidginHost.Sdk.Api
         /// <remarks>
         /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
         /// </remarks>
-        /// <param name="domainPk"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
+        /// <param name="id">A unique integer value identifying this sending domain.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsInboundRoutesCreateApiResponse"/>?&gt;</returns>
-        Task<IEmailDomainsInboundRoutesCreateApiResponse?> EmailDomainsInboundRoutesCreateOrDefaultAsync(int domainPk, InboundRouteCreateRequest inboundRouteCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsDestroyApiResponse"/>?&gt;</returns>
+        Task<IEmailDomainsDestroyApiResponse?> EmailDomainsDestroyOrDefaultAsync(int id, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        /// Inbound mail is not offered. Routes saved earlier stay readable.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainPk"></param>
@@ -196,7 +194,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        /// Inbound mail is not offered. Routes saved earlier stay readable.
         /// </remarks>
         /// <param name="domainPk"></param>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
@@ -254,7 +252,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        /// Create a new DKIM key. The old one signs mail until the new DNS record is verified.  With manual DNS, publish the returned &#x60;dkim_record&#x60; under the new &#x60;dkim_selector&#x60;, then call verify. Keep the record of &#x60;dkim_previous_selector&#x60; until &#x60;dkim_previous_retire_at&#x60;.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique integer value identifying this sending domain.</param>
@@ -266,37 +264,12 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        /// Create a new DKIM key. The old one signs mail until the new DNS record is verified.  With manual DNS, publish the returned &#x60;dkim_record&#x60; under the new &#x60;dkim_selector&#x60;, then call verify. Keep the record of &#x60;dkim_previous_selector&#x60; until &#x60;dkim_previous_retire_at&#x60;.
         /// </remarks>
         /// <param name="id">A unique integer value identifying this sending domain.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsRotateDkimCreateApiResponse"/>?&gt;</returns>
         Task<IEmailDomainsRotateDkimCreateApiResponse?> EmailDomainsRotateDkimCreateOrDefaultAsync(int id, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">A unique integer value identifying this sending domain.</param>
-        /// <param name="toggleInboundRequest"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsToggleInboundCreateApiResponse"/>&gt;</returns>
-        Task<IEmailDomainsToggleInboundCreateApiResponse> EmailDomainsToggleInboundCreateAsync(int id, Option<ToggleInboundRequest> toggleInboundRequest = default, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <param name="id">A unique integer value identifying this sending domain.</param>
-        /// <param name="toggleInboundRequest"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsToggleInboundCreateApiResponse"/>?&gt;</returns>
-        Task<IEmailDomainsToggleInboundCreateApiResponse?> EmailDomainsToggleInboundCreateOrDefaultAsync(int id, Option<ToggleInboundRequest> toggleInboundRequest = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -325,53 +298,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="inboundRouteCreateRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesCreateApiResponse"/>&gt;</returns>
-        Task<IEmailInboundRoutesCreateApiResponse> EmailInboundRoutesCreateAsync(InboundRouteCreateRequest inboundRouteCreateRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <param name="inboundRouteCreateRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesCreateApiResponse"/>?&gt;</returns>
-        Task<IEmailInboundRoutesCreateApiResponse?> EmailInboundRoutesCreateOrDefaultAsync(InboundRouteCreateRequest inboundRouteCreateRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">A unique integer value identifying this inbound route.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesDestroyApiResponse"/>&gt;</returns>
-        Task<IEmailInboundRoutesDestroyApiResponse> EmailInboundRoutesDestroyAsync(int id, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <param name="id">A unique integer value identifying this inbound route.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesDestroyApiResponse"/>?&gt;</returns>
-        Task<IEmailInboundRoutesDestroyApiResponse?> EmailInboundRoutesDestroyOrDefaultAsync(int id, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        /// Inbound mail is not offered. Routes saved earlier stay readable.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
@@ -383,7 +310,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        /// Inbound mail is not offered. Routes saved earlier stay readable.
         /// </remarks>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -394,32 +321,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">A unique integer value identifying this inbound route.</param>
-        /// <param name="patchedInboundRouteCreateRequest"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesPartialUpdateApiResponse"/>&gt;</returns>
-        Task<IEmailInboundRoutesPartialUpdateApiResponse> EmailInboundRoutesPartialUpdateAsync(int id, Option<PatchedInboundRouteCreateRequest> patchedInboundRouteCreateRequest = default, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <param name="id">A unique integer value identifying this inbound route.</param>
-        /// <param name="patchedInboundRouteCreateRequest"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesPartialUpdateApiResponse"/>?&gt;</returns>
-        Task<IEmailInboundRoutesPartialUpdateApiResponse?> EmailInboundRoutesPartialUpdateOrDefaultAsync(int id, Option<PatchedInboundRouteCreateRequest> patchedInboundRouteCreateRequest = default, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        /// Inbound mail is not offered. Routes saved earlier stay readable.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique integer value identifying this inbound route.</param>
@@ -431,7 +333,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        /// Inbound mail is not offered. Routes saved earlier stay readable.
         /// </remarks>
         /// <param name="id">A unique integer value identifying this inbound route.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -442,7 +344,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Look up a single message via Postal v3 legacy API using the server&#39;s own token.
+        /// Show what happened to one message.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="messageId"></param>
@@ -454,7 +356,7 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Look up a single message via Postal v3 legacy API using the server&#39;s own token.
+        /// Show what happened to one message.
         /// </remarks>
         /// <param name="messageId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -704,52 +606,6 @@ namespace PidginHost.Sdk.Api
         /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">A unique integer value identifying this email service.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesDedicatedIpCreateApiResponse"/>&gt;</returns>
-        Task<IEmailServicesDedicatedIpCreateApiResponse> EmailServicesDedicatedIpCreateAsync(int id, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <param name="id">A unique integer value identifying this email service.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesDedicatedIpCreateApiResponse"/>?&gt;</returns>
-        Task<IEmailServicesDedicatedIpCreateApiResponse?> EmailServicesDedicatedIpCreateOrDefaultAsync(int id, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">A unique integer value identifying this email service.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesDedicatedIpDestroyApiResponse"/>&gt;</returns>
-        Task<IEmailServicesDedicatedIpDestroyApiResponse> EmailServicesDedicatedIpDestroyAsync(int id, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <param name="id">A unique integer value identifying this email service.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesDedicatedIpDestroyApiResponse"/>?&gt;</returns>
-        Task<IEmailServicesDedicatedIpDestroyApiResponse?> EmailServicesDedicatedIpDestroyOrDefaultAsync(int id, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </remarks>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="servicePk"></param>
         /// <param name="domainAddRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -820,28 +676,30 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// List recently observed messages for a customer&#39;s email service.  Postal v3 legacy API exposes per-message lookups only; phclient builds the list locally from webhook events. Each message_id is deduped, keeping the most recent event_type as the message status.
+        /// List the messages an email service sent in the last 90 days, one row per recipient.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="servicePk"></param>
         /// <param name="page">Page number, starting at 1. (optional)</param>
         /// <param name="perPage">Page size, capped at 200; defaults to 50. (optional)</param>
+        /// <param name="recipient">Show only recipients whose address contains this text. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesMessagesRetrieveApiResponse"/>&gt;</returns>
-        Task<IEmailServicesMessagesRetrieveApiResponse> EmailServicesMessagesRetrieveAsync(int servicePk, Option<int> page = default, Option<int> perPage = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IEmailServicesMessagesRetrieveApiResponse> EmailServicesMessagesRetrieveAsync(int servicePk, Option<int> page = default, Option<int> perPage = default, Option<string> recipient = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>
-        /// List recently observed messages for a customer&#39;s email service.  Postal v3 legacy API exposes per-message lookups only; phclient builds the list locally from webhook events. Each message_id is deduped, keeping the most recent event_type as the message status.
+        /// List the messages an email service sent in the last 90 days, one row per recipient.
         /// </remarks>
         /// <param name="servicePk"></param>
         /// <param name="page">Page number, starting at 1. (optional)</param>
         /// <param name="perPage">Page size, capped at 200; defaults to 50. (optional)</param>
+        /// <param name="recipient">Show only recipients whose address contains this text. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesMessagesRetrieveApiResponse"/>?&gt;</returns>
-        Task<IEmailServicesMessagesRetrieveApiResponse?> EmailServicesMessagesRetrieveOrDefaultAsync(int servicePk, Option<int> page = default, Option<int> perPage = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IEmailServicesMessagesRetrieveApiResponse?> EmailServicesMessagesRetrieveOrDefaultAsync(int servicePk, Option<int> page = default, Option<int> perPage = default, Option<string> recipient = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -1312,15 +1170,15 @@ namespace PidginHost.Sdk.Api
     }
 
     /// <summary>
-    /// The <see cref="IEmailDomainsInboundRoutesCreateApiResponse"/>
+    /// The <see cref="IEmailDomainsDestroyApiResponse"/>
     /// </summary>
-    public interface IEmailDomainsInboundRoutesCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, ICreated<PidginHost.Sdk.Model.InboundRouteWriteResponse?>
+    public interface IEmailDomainsDestroyApiResponse : PidginHost.Sdk.Client.IApiResponse
     {
         /// <summary>
-        /// Returns true if the response is 201 Created
+        /// Returns true if the response is 204 NoContent
         /// </summary>
         /// <returns></returns>
-        bool IsCreated { get; }
+        bool IsNoContent { get; }
     }
 
     /// <summary>
@@ -1372,18 +1230,6 @@ namespace PidginHost.Sdk.Api
     }
 
     /// <summary>
-    /// The <see cref="IEmailDomainsToggleInboundCreateApiResponse"/>
-    /// </summary>
-    public interface IEmailDomainsToggleInboundCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.SendingDomain?>
-    {
-        /// <summary>
-        /// Returns true if the response is 200 Ok
-        /// </summary>
-        /// <returns></returns>
-        bool IsOk { get; }
-    }
-
-    /// <summary>
     /// The <see cref="IEmailDomainsVerifyCreateApiResponse"/>
     /// </summary>
     public interface IEmailDomainsVerifyCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.SendingDomain?>
@@ -1396,45 +1242,9 @@ namespace PidginHost.Sdk.Api
     }
 
     /// <summary>
-    /// The <see cref="IEmailInboundRoutesCreateApiResponse"/>
-    /// </summary>
-    public interface IEmailInboundRoutesCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, ICreated<PidginHost.Sdk.Model.InboundRouteWriteResponse?>
-    {
-        /// <summary>
-        /// Returns true if the response is 201 Created
-        /// </summary>
-        /// <returns></returns>
-        bool IsCreated { get; }
-    }
-
-    /// <summary>
-    /// The <see cref="IEmailInboundRoutesDestroyApiResponse"/>
-    /// </summary>
-    public interface IEmailInboundRoutesDestroyApiResponse : PidginHost.Sdk.Client.IApiResponse
-    {
-        /// <summary>
-        /// Returns true if the response is 204 NoContent
-        /// </summary>
-        /// <returns></returns>
-        bool IsNoContent { get; }
-    }
-
-    /// <summary>
     /// The <see cref="IEmailInboundRoutesListApiResponse"/>
     /// </summary>
     public interface IEmailInboundRoutesListApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.PaginatedInboundRouteList?>
-    {
-        /// <summary>
-        /// Returns true if the response is 200 Ok
-        /// </summary>
-        /// <returns></returns>
-        bool IsOk { get; }
-    }
-
-    /// <summary>
-    /// The <see cref="IEmailInboundRoutesPartialUpdateApiResponse"/>
-    /// </summary>
-    public interface IEmailInboundRoutesPartialUpdateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.InboundRouteWriteResponse?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -1458,7 +1268,7 @@ namespace PidginHost.Sdk.Api
     /// <summary>
     /// The <see cref="IEmailMessagesRetrieveApiResponse"/>
     /// </summary>
-    public interface IEmailMessagesRetrieveApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<Dictionary<string, Object>?>
+    public interface IEmailMessagesRetrieveApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.EmailMessageDetail?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -1518,13 +1328,19 @@ namespace PidginHost.Sdk.Api
     /// <summary>
     /// The <see cref="IEmailSendCreateApiResponse"/>
     /// </summary>
-    public interface IEmailSendCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.EmailSendResponse?>
+    public interface IEmailSendCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.EmailSendResponse?>, IServiceUnavailable<PidginHost.Sdk.Model.EmailSendFailure?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
         /// </summary>
         /// <returns></returns>
         bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
     }
 
     /// <summary>
@@ -1585,30 +1401,6 @@ namespace PidginHost.Sdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsCreated { get; }
-    }
-
-    /// <summary>
-    /// The <see cref="IEmailServicesDedicatedIpCreateApiResponse"/>
-    /// </summary>
-    public interface IEmailServicesDedicatedIpCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.EmailService?>
-    {
-        /// <summary>
-        /// Returns true if the response is 200 Ok
-        /// </summary>
-        /// <returns></returns>
-        bool IsOk { get; }
-    }
-
-    /// <summary>
-    /// The <see cref="IEmailServicesDedicatedIpDestroyApiResponse"/>
-    /// </summary>
-    public interface IEmailServicesDedicatedIpDestroyApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.EmailService?>
-    {
-        /// <summary>
-        /// Returns true if the response is 200 Ok
-        /// </summary>
-        /// <returns></returns>
-        bool IsOk { get; }
     }
 
     /// <summary>
@@ -1983,21 +1775,21 @@ namespace PidginHost.Sdk.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
-        public event EventHandler<ApiResponseEventArgs>? OnEmailDomainsInboundRoutesCreate;
+        public event EventHandler<ApiResponseEventArgs>? OnEmailDomainsDestroy;
 
         /// <summary>
         /// The event raised after an error querying the server
         /// </summary>
-        public event EventHandler<ExceptionEventArgs>? OnErrorEmailDomainsInboundRoutesCreate;
+        public event EventHandler<ExceptionEventArgs>? OnErrorEmailDomainsDestroy;
 
-        internal void ExecuteOnEmailDomainsInboundRoutesCreate(EmailApi.EmailDomainsInboundRoutesCreateApiResponse apiResponse)
+        internal void ExecuteOnEmailDomainsDestroy(EmailApi.EmailDomainsDestroyApiResponse apiResponse)
         {
-            OnEmailDomainsInboundRoutesCreate?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+            OnEmailDomainsDestroy?.Invoke(this, new ApiResponseEventArgs(apiResponse));
         }
 
-        internal void ExecuteOnErrorEmailDomainsInboundRoutesCreate(Exception exception)
+        internal void ExecuteOnErrorEmailDomainsDestroy(Exception exception)
         {
-            OnErrorEmailDomainsInboundRoutesCreate?.Invoke(this, new ExceptionEventArgs(exception));
+            OnErrorEmailDomainsDestroy?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -2083,26 +1875,6 @@ namespace PidginHost.Sdk.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
-        public event EventHandler<ApiResponseEventArgs>? OnEmailDomainsToggleInboundCreate;
-
-        /// <summary>
-        /// The event raised after an error querying the server
-        /// </summary>
-        public event EventHandler<ExceptionEventArgs>? OnErrorEmailDomainsToggleInboundCreate;
-
-        internal void ExecuteOnEmailDomainsToggleInboundCreate(EmailApi.EmailDomainsToggleInboundCreateApiResponse apiResponse)
-        {
-            OnEmailDomainsToggleInboundCreate?.Invoke(this, new ApiResponseEventArgs(apiResponse));
-        }
-
-        internal void ExecuteOnErrorEmailDomainsToggleInboundCreate(Exception exception)
-        {
-            OnErrorEmailDomainsToggleInboundCreate?.Invoke(this, new ExceptionEventArgs(exception));
-        }
-
-        /// <summary>
-        /// The event raised after the server response
-        /// </summary>
         public event EventHandler<ApiResponseEventArgs>? OnEmailDomainsVerifyCreate;
 
         /// <summary>
@@ -2123,46 +1895,6 @@ namespace PidginHost.Sdk.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
-        public event EventHandler<ApiResponseEventArgs>? OnEmailInboundRoutesCreate;
-
-        /// <summary>
-        /// The event raised after an error querying the server
-        /// </summary>
-        public event EventHandler<ExceptionEventArgs>? OnErrorEmailInboundRoutesCreate;
-
-        internal void ExecuteOnEmailInboundRoutesCreate(EmailApi.EmailInboundRoutesCreateApiResponse apiResponse)
-        {
-            OnEmailInboundRoutesCreate?.Invoke(this, new ApiResponseEventArgs(apiResponse));
-        }
-
-        internal void ExecuteOnErrorEmailInboundRoutesCreate(Exception exception)
-        {
-            OnErrorEmailInboundRoutesCreate?.Invoke(this, new ExceptionEventArgs(exception));
-        }
-
-        /// <summary>
-        /// The event raised after the server response
-        /// </summary>
-        public event EventHandler<ApiResponseEventArgs>? OnEmailInboundRoutesDestroy;
-
-        /// <summary>
-        /// The event raised after an error querying the server
-        /// </summary>
-        public event EventHandler<ExceptionEventArgs>? OnErrorEmailInboundRoutesDestroy;
-
-        internal void ExecuteOnEmailInboundRoutesDestroy(EmailApi.EmailInboundRoutesDestroyApiResponse apiResponse)
-        {
-            OnEmailInboundRoutesDestroy?.Invoke(this, new ApiResponseEventArgs(apiResponse));
-        }
-
-        internal void ExecuteOnErrorEmailInboundRoutesDestroy(Exception exception)
-        {
-            OnErrorEmailInboundRoutesDestroy?.Invoke(this, new ExceptionEventArgs(exception));
-        }
-
-        /// <summary>
-        /// The event raised after the server response
-        /// </summary>
         public event EventHandler<ApiResponseEventArgs>? OnEmailInboundRoutesList;
 
         /// <summary>
@@ -2178,26 +1910,6 @@ namespace PidginHost.Sdk.Api
         internal void ExecuteOnErrorEmailInboundRoutesList(Exception exception)
         {
             OnErrorEmailInboundRoutesList?.Invoke(this, new ExceptionEventArgs(exception));
-        }
-
-        /// <summary>
-        /// The event raised after the server response
-        /// </summary>
-        public event EventHandler<ApiResponseEventArgs>? OnEmailInboundRoutesPartialUpdate;
-
-        /// <summary>
-        /// The event raised after an error querying the server
-        /// </summary>
-        public event EventHandler<ExceptionEventArgs>? OnErrorEmailInboundRoutesPartialUpdate;
-
-        internal void ExecuteOnEmailInboundRoutesPartialUpdate(EmailApi.EmailInboundRoutesPartialUpdateApiResponse apiResponse)
-        {
-            OnEmailInboundRoutesPartialUpdate?.Invoke(this, new ApiResponseEventArgs(apiResponse));
-        }
-
-        internal void ExecuteOnErrorEmailInboundRoutesPartialUpdate(Exception exception)
-        {
-            OnErrorEmailInboundRoutesPartialUpdate?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -2438,46 +2150,6 @@ namespace PidginHost.Sdk.Api
         internal void ExecuteOnErrorEmailServicesCreate(Exception exception)
         {
             OnErrorEmailServicesCreate?.Invoke(this, new ExceptionEventArgs(exception));
-        }
-
-        /// <summary>
-        /// The event raised after the server response
-        /// </summary>
-        public event EventHandler<ApiResponseEventArgs>? OnEmailServicesDedicatedIpCreate;
-
-        /// <summary>
-        /// The event raised after an error querying the server
-        /// </summary>
-        public event EventHandler<ExceptionEventArgs>? OnErrorEmailServicesDedicatedIpCreate;
-
-        internal void ExecuteOnEmailServicesDedicatedIpCreate(EmailApi.EmailServicesDedicatedIpCreateApiResponse apiResponse)
-        {
-            OnEmailServicesDedicatedIpCreate?.Invoke(this, new ApiResponseEventArgs(apiResponse));
-        }
-
-        internal void ExecuteOnErrorEmailServicesDedicatedIpCreate(Exception exception)
-        {
-            OnErrorEmailServicesDedicatedIpCreate?.Invoke(this, new ExceptionEventArgs(exception));
-        }
-
-        /// <summary>
-        /// The event raised after the server response
-        /// </summary>
-        public event EventHandler<ApiResponseEventArgs>? OnEmailServicesDedicatedIpDestroy;
-
-        /// <summary>
-        /// The event raised after an error querying the server
-        /// </summary>
-        public event EventHandler<ExceptionEventArgs>? OnErrorEmailServicesDedicatedIpDestroy;
-
-        internal void ExecuteOnEmailServicesDedicatedIpDestroy(EmailApi.EmailServicesDedicatedIpDestroyApiResponse apiResponse)
-        {
-            OnEmailServicesDedicatedIpDestroy?.Invoke(this, new ApiResponseEventArgs(apiResponse));
-        }
-
-        internal void ExecuteOnErrorEmailServicesDedicatedIpDestroy(Exception exception)
-        {
-            OnErrorEmailServicesDedicatedIpDestroy?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -4200,29 +3872,17 @@ namespace PidginHost.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatEmailDomainsInboundRoutesCreate(ref int domainPk, InboundRouteCreateRequest inboundRouteCreateRequest);
-
-        /// <summary>
-        /// Validates the request parameters
-        /// </summary>
-        /// <param name="inboundRouteCreateRequest"></param>
-        /// <returns></returns>
-        private void ValidateEmailDomainsInboundRoutesCreate(InboundRouteCreateRequest inboundRouteCreateRequest)
-        {
-            if (inboundRouteCreateRequest == null)
-                throw new ArgumentNullException(nameof(inboundRouteCreateRequest));
-        }
+        partial void FormatEmailDomainsDestroy(ref int id);
 
         /// <summary>
         /// Processes the server response
         /// </summary>
         /// <param name="apiResponseLocalVar"></param>
-        /// <param name="domainPk"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
-        private void AfterEmailDomainsInboundRoutesCreateDefaultImplementation(IEmailDomainsInboundRoutesCreateApiResponse apiResponseLocalVar, int domainPk, InboundRouteCreateRequest inboundRouteCreateRequest)
+        /// <param name="id"></param>
+        private void AfterEmailDomainsDestroyDefaultImplementation(IEmailDomainsDestroyApiResponse apiResponseLocalVar, int id)
         {
             bool suppressDefaultLog = false;
-            AfterEmailDomainsInboundRoutesCreate(ref suppressDefaultLog, apiResponseLocalVar, domainPk, inboundRouteCreateRequest);
+            AfterEmailDomainsDestroy(ref suppressDefaultLog, apiResponseLocalVar, id);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -4232,9 +3892,8 @@ namespace PidginHost.Sdk.Api
         /// </summary>
         /// <param name="suppressDefaultLog"></param>
         /// <param name="apiResponseLocalVar"></param>
-        /// <param name="domainPk"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
-        partial void AfterEmailDomainsInboundRoutesCreate(ref bool suppressDefaultLog, IEmailDomainsInboundRoutesCreateApiResponse apiResponseLocalVar, int domainPk, InboundRouteCreateRequest inboundRouteCreateRequest);
+        /// <param name="id"></param>
+        partial void AfterEmailDomainsDestroy(ref bool suppressDefaultLog, IEmailDomainsDestroyApiResponse apiResponseLocalVar, int id);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -4242,12 +3901,11 @@ namespace PidginHost.Sdk.Api
         /// <param name="exceptionLocalVar"></param>
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
-        /// <param name="domainPk"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
-        private void OnErrorEmailDomainsInboundRoutesCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int domainPk, InboundRouteCreateRequest inboundRouteCreateRequest)
+        /// <param name="id"></param>
+        private void OnErrorEmailDomainsDestroyDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorEmailDomainsInboundRoutesCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, domainPk, inboundRouteCreateRequest);
+            OnErrorEmailDomainsDestroy(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -4259,22 +3917,20 @@ namespace PidginHost.Sdk.Api
         /// <param name="exceptionLocalVar"></param>
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
-        /// <param name="domainPk"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
-        partial void OnErrorEmailDomainsInboundRoutesCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int domainPk, InboundRouteCreateRequest inboundRouteCreateRequest);
+        /// <param name="id"></param>
+        partial void OnErrorEmailDomainsDestroy(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id);
 
         /// <summary>
         ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
         /// </summary>
-        /// <param name="domainPk"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
+        /// <param name="id">A unique integer value identifying this sending domain.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsInboundRoutesCreateApiResponse"/>&gt;</returns>
-        public async Task<IEmailDomainsInboundRoutesCreateApiResponse?> EmailDomainsInboundRoutesCreateOrDefaultAsync(int domainPk, InboundRouteCreateRequest inboundRouteCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsDestroyApiResponse"/>&gt;</returns>
+        public async Task<IEmailDomainsDestroyApiResponse?> EmailDomainsDestroyOrDefaultAsync(int id, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await EmailDomainsInboundRoutesCreateAsync(domainPk, inboundRouteCreateRequest, cancellationToken).ConfigureAwait(false);
+                return await EmailDomainsDestroyAsync(id, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -4286,19 +3942,16 @@ namespace PidginHost.Sdk.Api
         ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="domainPk"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
+        /// <param name="id">A unique integer value identifying this sending domain.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsInboundRoutesCreateApiResponse"/>&gt;</returns>
-        public async Task<IEmailDomainsInboundRoutesCreateApiResponse> EmailDomainsInboundRoutesCreateAsync(int domainPk, InboundRouteCreateRequest inboundRouteCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsDestroyApiResponse"/>&gt;</returns>
+        public async Task<IEmailDomainsDestroyApiResponse> EmailDomainsDestroyAsync(int id, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateEmailDomainsInboundRoutesCreate(inboundRouteCreateRequest);
-
-                FormatEmailDomainsInboundRoutesCreate(ref domainPk, inboundRouteCreateRequest);
+                FormatEmailDomainsDestroy(ref id);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -4306,13 +3959,9 @@ namespace PidginHost.Sdk.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/api/email/domains/{domain_pk}/inbound_routes/"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/email/domains/{domain_pk}/inbound_routes/");
-                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bdomain_pk%7D", Uri.EscapeDataString(domainPk.ToString()));
-
-                    httpRequestMessageLocalVar.Content = (inboundRouteCreateRequest as object) is PidginHost.Sdk.Client.FileParameter fileParameterLocalVar
-                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(inboundRouteCreateRequest, _jsonSerializerOptions));
+                        ? "/api/email/domains/{id}/"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/email/domains/{id}/");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
@@ -4321,44 +3970,26 @@ namespace PidginHost.Sdk.Api
 
                     httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
 
-                    string[] contentTypes = new string[] {
-                        "application/json"
-                    };
-
-                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
-
-                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
-                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
-
-                    string[] acceptLocalVars = new string[] {
-                        "application/json"
-                    };
-
-                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
-
-                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
-                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
-
-                    httpRequestMessageLocalVar.Method = HttpMethod.Post;
+                    httpRequestMessageLocalVar.Method = HttpMethod.Delete;
 
                     DateTime requestedAtLocalVar = DateTime.UtcNow;
 
                     using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
                     {
-                        EmailDomainsInboundRoutesCreateApiResponse apiResponseLocalVar;
+                        EmailDomainsDestroyApiResponse apiResponseLocalVar;
 
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/email/domains/{domain_pk}/inbound_routes/", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/email/domains/{id}/", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
                         }
 
-                        AfterEmailDomainsInboundRoutesCreateDefaultImplementation(apiResponseLocalVar, domainPk, inboundRouteCreateRequest);
+                        AfterEmailDomainsDestroyDefaultImplementation(apiResponseLocalVar, id);
 
-                        Events.ExecuteOnEmailDomainsInboundRoutesCreate(apiResponseLocalVar);
+                        Events.ExecuteOnEmailDomainsDestroy(apiResponseLocalVar);
 
                         if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
                             foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
@@ -4370,16 +4001,16 @@ namespace PidginHost.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorEmailDomainsInboundRoutesCreateDefaultImplementation(e, "/api/email/domains/{domain_pk}/inbound_routes/", uriBuilderLocalVar.Path, domainPk, inboundRouteCreateRequest);
-                Events.ExecuteOnErrorEmailDomainsInboundRoutesCreate(e);
+                OnErrorEmailDomainsDestroyDefaultImplementation(e, "/api/email/domains/{id}/", uriBuilderLocalVar.Path, id);
+                Events.ExecuteOnErrorEmailDomainsDestroy(e);
                 throw;
             }
         }
 
         /// <summary>
-        /// The <see cref="EmailDomainsInboundRoutesCreateApiResponse"/>
+        /// The <see cref="EmailDomainsDestroyApiResponse"/>
         /// </summary>
-        public partial class EmailDomainsInboundRoutesCreateApiResponse : PidginHost.Sdk.Client.ApiResponse, IEmailDomainsInboundRoutesCreateApiResponse
+        public partial class EmailDomainsDestroyApiResponse : PidginHost.Sdk.Client.ApiResponse, IEmailDomainsDestroyApiResponse
         {
             /// <summary>
             /// The logger
@@ -4387,7 +4018,7 @@ namespace PidginHost.Sdk.Api
             public ILogger<EmailApi> Logger { get; }
 
             /// <summary>
-            /// The <see cref="EmailDomainsInboundRoutesCreateApiResponse"/>
+            /// The <see cref="EmailDomainsDestroyApiResponse"/>
             /// </summary>
             /// <param name="logger"></param>
             /// <param name="httpRequestMessage"></param>
@@ -4396,14 +4027,14 @@ namespace PidginHost.Sdk.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public EmailDomainsInboundRoutesCreateApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            public EmailDomainsDestroyApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
             }
 
             /// <summary>
-            /// The <see cref="EmailDomainsInboundRoutesCreateApiResponse"/>
+            /// The <see cref="EmailDomainsDestroyApiResponse"/>
             /// </summary>
             /// <param name="logger"></param>
             /// <param name="httpRequestMessage"></param>
@@ -4412,7 +4043,7 @@ namespace PidginHost.Sdk.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public EmailDomainsInboundRoutesCreateApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            public EmailDomainsDestroyApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
@@ -4421,54 +4052,10 @@ namespace PidginHost.Sdk.Api
             partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
 
             /// <summary>
-            /// Returns true if the response is 201 Created
+            /// Returns true if the response is 204 NoContent
             /// </summary>
             /// <returns></returns>
-            public bool IsCreated => 201 == (int)StatusCode;
-
-            /// <summary>
-            /// Deserializes the response if the response is 201 Created
-            /// </summary>
-            /// <returns></returns>
-            public PidginHost.Sdk.Model.InboundRouteWriteResponse? Created()
-            {
-                bool suppressDefault = false;
-                PidginHost.Sdk.Model.InboundRouteWriteResponse? result = null;
-                OnCreated(ref suppressDefault, ref result);
-                if (!suppressDefault)
-                    result = DefaultCreated();
-                return result;
-            }
-
-            private PidginHost.Sdk.Model.InboundRouteWriteResponse? DefaultCreated()
-            {
-                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
-                return IsCreated
-                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.InboundRouteWriteResponse>(RawContent, _jsonSerializerOptions)
-                    : null;
-            }
-
-            partial void OnCreated(ref bool suppressDefault, ref PidginHost.Sdk.Model.InboundRouteWriteResponse? result);
-
-            /// <summary>
-            /// Returns true if the response is 201 Created and the deserialized response is not null
-            /// </summary>
-            /// <param name="result"></param>
-            /// <returns></returns>
-            public bool TryCreated([NotNullWhen(true)]out PidginHost.Sdk.Model.InboundRouteWriteResponse? result)
-            {
-                result = null;
-
-                try
-                {
-                    result = Created();
-                } catch (Exception e)
-                {
-                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
-                }
-
-                return result != null;
-            }
+            public bool IsNoContent => 204 == (int)StatusCode;
 
             private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
             {
@@ -4534,7 +4121,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorEmailDomainsInboundRoutesList(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int domainPk, Option<int> page);
 
         /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        ///  Inbound mail is not offered. Routes saved earlier stay readable.
         /// </summary>
         /// <param name="domainPk"></param>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
@@ -4553,7 +4140,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        ///  Inbound mail is not offered. Routes saved earlier stay readable.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domainPk"></param>
@@ -5296,7 +4883,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorEmailDomainsRotateDkimCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id);
 
         /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        ///  Create a new DKIM key. The old one signs mail until the new DNS record is verified.  With manual DNS, publish the returned &#x60;dkim_record&#x60; under the new &#x60;dkim_selector&#x60;, then call verify. Keep the record of &#x60;dkim_previous_selector&#x60; until &#x60;dkim_previous_retire_at&#x60;.
         /// </summary>
         /// <param name="id">A unique integer value identifying this sending domain.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -5314,7 +4901,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        ///  Create a new DKIM key. The old one signs mail until the new DNS record is verified.  With manual DNS, publish the returned &#x60;dkim_record&#x60; under the new &#x60;dkim_selector&#x60;, then call verify. Keep the record of &#x60;dkim_previous_selector&#x60; until &#x60;dkim_previous_retire_at&#x60;.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique integer value identifying this sending domain.</param>
@@ -5428,290 +5015,6 @@ namespace PidginHost.Sdk.Api
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
             public EmailDomainsRotateDkimCreateApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
-
-            /// <summary>
-            /// Returns true if the response is 200 Ok
-            /// </summary>
-            /// <returns></returns>
-            public bool IsOk => 200 == (int)StatusCode;
-
-            /// <summary>
-            /// Deserializes the response if the response is 200 Ok
-            /// </summary>
-            /// <returns></returns>
-            public PidginHost.Sdk.Model.SendingDomain? Ok()
-            {
-                bool suppressDefault = false;
-                PidginHost.Sdk.Model.SendingDomain? result = null;
-                OnOk(ref suppressDefault, ref result);
-                if (!suppressDefault)
-                    result = DefaultOk();
-                return result;
-            }
-
-            private PidginHost.Sdk.Model.SendingDomain? DefaultOk()
-            {
-                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
-                return IsOk
-                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.SendingDomain>(RawContent, _jsonSerializerOptions)
-                    : null;
-            }
-
-            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.SendingDomain? result);
-
-            /// <summary>
-            /// Returns true if the response is 200 Ok and the deserialized response is not null
-            /// </summary>
-            /// <param name="result"></param>
-            /// <returns></returns>
-            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.SendingDomain? result)
-            {
-                result = null;
-
-                try
-                {
-                    result = Ok();
-                } catch (Exception e)
-                {
-                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
-                }
-
-                return result != null;
-            }
-
-            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
-            {
-                bool suppressDefaultLog = false;
-                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
-                if (!suppressDefaultLog)
-                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
-            }
-
-            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
-        }
-
-        partial void FormatEmailDomainsToggleInboundCreate(ref int id, Option<ToggleInboundRequest> toggleInboundRequest);
-
-        /// <summary>
-        /// Validates the request parameters
-        /// </summary>
-        /// <param name="toggleInboundRequest"></param>
-        /// <returns></returns>
-        private void ValidateEmailDomainsToggleInboundCreate(Option<ToggleInboundRequest> toggleInboundRequest)
-        {
-            if (toggleInboundRequest.IsSet && toggleInboundRequest.Value == null)
-                throw new ArgumentNullException(nameof(toggleInboundRequest));
-        }
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
-        /// <param name="toggleInboundRequest"></param>
-        private void AfterEmailDomainsToggleInboundCreateDefaultImplementation(IEmailDomainsToggleInboundCreateApiResponse apiResponseLocalVar, int id, Option<ToggleInboundRequest> toggleInboundRequest)
-        {
-            bool suppressDefaultLog = false;
-            AfterEmailDomainsToggleInboundCreate(ref suppressDefaultLog, apiResponseLocalVar, id, toggleInboundRequest);
-            if (!suppressDefaultLog)
-                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
-        }
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="suppressDefaultLog"></param>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
-        /// <param name="toggleInboundRequest"></param>
-        partial void AfterEmailDomainsToggleInboundCreate(ref bool suppressDefaultLog, IEmailDomainsToggleInboundCreateApiResponse apiResponseLocalVar, int id, Option<ToggleInboundRequest> toggleInboundRequest);
-
-        /// <summary>
-        /// Logs exceptions that occur while retrieving the server response
-        /// </summary>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
-        /// <param name="toggleInboundRequest"></param>
-        private void OnErrorEmailDomainsToggleInboundCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id, Option<ToggleInboundRequest> toggleInboundRequest)
-        {
-            bool suppressDefaultLogLocalVar = false;
-            OnErrorEmailDomainsToggleInboundCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, toggleInboundRequest);
-            if (!suppressDefaultLogLocalVar)
-                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
-        }
-
-        /// <summary>
-        /// A partial method that gives developers a way to provide customized exception handling
-        /// </summary>
-        /// <param name="suppressDefaultLogLocalVar"></param>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
-        /// <param name="toggleInboundRequest"></param>
-        partial void OnErrorEmailDomainsToggleInboundCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id, Option<ToggleInboundRequest> toggleInboundRequest);
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <param name="id">A unique integer value identifying this sending domain.</param>
-        /// <param name="toggleInboundRequest"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsToggleInboundCreateApiResponse"/>&gt;</returns>
-        public async Task<IEmailDomainsToggleInboundCreateApiResponse?> EmailDomainsToggleInboundCreateOrDefaultAsync(int id, Option<ToggleInboundRequest> toggleInboundRequest = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            try
-            {
-                return await EmailDomainsToggleInboundCreateAsync(id, toggleInboundRequest, cancellationToken).ConfigureAwait(false);
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">A unique integer value identifying this sending domain.</param>
-        /// <param name="toggleInboundRequest"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailDomainsToggleInboundCreateApiResponse"/>&gt;</returns>
-        public async Task<IEmailDomainsToggleInboundCreateApiResponse> EmailDomainsToggleInboundCreateAsync(int id, Option<ToggleInboundRequest> toggleInboundRequest = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            UriBuilder uriBuilderLocalVar = new UriBuilder();
-
-            try
-            {
-                ValidateEmailDomainsToggleInboundCreate(toggleInboundRequest);
-
-                FormatEmailDomainsToggleInboundCreate(ref id, toggleInboundRequest);
-
-                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
-                {
-                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
-                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
-                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
-                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/api/email/domains/{id}/toggle_inbound/"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/email/domains/{id}/toggle_inbound/");
-                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
-
-                    if (toggleInboundRequest.IsSet)
-                    {
-                      httpRequestMessageLocalVar.Content = (toggleInboundRequest.Value as object) is PidginHost.Sdk.Client.FileParameter fileParameterLocalVar
-                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(toggleInboundRequest.Value, _jsonSerializerOptions));
-                    }
-
-                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
-                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
-                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
-                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
-
-                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
-
-                    string[] contentTypes = new string[] {
-                        "application/json"
-                    };
-
-                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
-
-                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
-                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
-
-                    string[] acceptLocalVars = new string[] {
-                        "application/json"
-                    };
-
-                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
-
-                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
-                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
-
-                    httpRequestMessageLocalVar.Method = HttpMethod.Post;
-
-                    DateTime requestedAtLocalVar = DateTime.UtcNow;
-
-                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
-                    {
-                        EmailDomainsToggleInboundCreateApiResponse apiResponseLocalVar;
-
-                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
-                            default: {
-                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/email/domains/{id}/toggle_inbound/", requestedAtLocalVar, _jsonSerializerOptions);
-
-                                break;
-                            }
-                        }
-
-                        AfterEmailDomainsToggleInboundCreateDefaultImplementation(apiResponseLocalVar, id, toggleInboundRequest);
-
-                        Events.ExecuteOnEmailDomainsToggleInboundCreate(apiResponseLocalVar);
-
-                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
-                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
-                                tokenBaseLocalVar.BeginRateLimit();
-
-                        return apiResponseLocalVar;
-                    }
-                }
-            }
-            catch(Exception e)
-            {
-                OnErrorEmailDomainsToggleInboundCreateDefaultImplementation(e, "/api/email/domains/{id}/toggle_inbound/", uriBuilderLocalVar.Path, id, toggleInboundRequest);
-                Events.ExecuteOnErrorEmailDomainsToggleInboundCreate(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// The <see cref="EmailDomainsToggleInboundCreateApiResponse"/>
-        /// </summary>
-        public partial class EmailDomainsToggleInboundCreateApiResponse : PidginHost.Sdk.Client.ApiResponse, IEmailDomainsToggleInboundCreateApiResponse
-        {
-            /// <summary>
-            /// The logger
-            /// </summary>
-            public ILogger<EmailApi> Logger { get; }
-
-            /// <summary>
-            /// The <see cref="EmailDomainsToggleInboundCreateApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="rawContent"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailDomainsToggleInboundCreateApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            /// <summary>
-            /// The <see cref="EmailDomainsToggleInboundCreateApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="contentStream"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailDomainsToggleInboundCreateApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
@@ -6029,476 +5332,6 @@ namespace PidginHost.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatEmailInboundRoutesCreate(InboundRouteCreateRequest inboundRouteCreateRequest);
-
-        /// <summary>
-        /// Validates the request parameters
-        /// </summary>
-        /// <param name="inboundRouteCreateRequest"></param>
-        /// <returns></returns>
-        private void ValidateEmailInboundRoutesCreate(InboundRouteCreateRequest inboundRouteCreateRequest)
-        {
-            if (inboundRouteCreateRequest == null)
-                throw new ArgumentNullException(nameof(inboundRouteCreateRequest));
-        }
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
-        private void AfterEmailInboundRoutesCreateDefaultImplementation(IEmailInboundRoutesCreateApiResponse apiResponseLocalVar, InboundRouteCreateRequest inboundRouteCreateRequest)
-        {
-            bool suppressDefaultLog = false;
-            AfterEmailInboundRoutesCreate(ref suppressDefaultLog, apiResponseLocalVar, inboundRouteCreateRequest);
-            if (!suppressDefaultLog)
-                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
-        }
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="suppressDefaultLog"></param>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
-        partial void AfterEmailInboundRoutesCreate(ref bool suppressDefaultLog, IEmailInboundRoutesCreateApiResponse apiResponseLocalVar, InboundRouteCreateRequest inboundRouteCreateRequest);
-
-        /// <summary>
-        /// Logs exceptions that occur while retrieving the server response
-        /// </summary>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
-        private void OnErrorEmailInboundRoutesCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, InboundRouteCreateRequest inboundRouteCreateRequest)
-        {
-            bool suppressDefaultLogLocalVar = false;
-            OnErrorEmailInboundRoutesCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, inboundRouteCreateRequest);
-            if (!suppressDefaultLogLocalVar)
-                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
-        }
-
-        /// <summary>
-        /// A partial method that gives developers a way to provide customized exception handling
-        /// </summary>
-        /// <param name="suppressDefaultLogLocalVar"></param>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="inboundRouteCreateRequest"></param>
-        partial void OnErrorEmailInboundRoutesCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, InboundRouteCreateRequest inboundRouteCreateRequest);
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <param name="inboundRouteCreateRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesCreateApiResponse"/>&gt;</returns>
-        public async Task<IEmailInboundRoutesCreateApiResponse?> EmailInboundRoutesCreateOrDefaultAsync(InboundRouteCreateRequest inboundRouteCreateRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            try
-            {
-                return await EmailInboundRoutesCreateAsync(inboundRouteCreateRequest, cancellationToken).ConfigureAwait(false);
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="inboundRouteCreateRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesCreateApiResponse"/>&gt;</returns>
-        public async Task<IEmailInboundRoutesCreateApiResponse> EmailInboundRoutesCreateAsync(InboundRouteCreateRequest inboundRouteCreateRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            UriBuilder uriBuilderLocalVar = new UriBuilder();
-
-            try
-            {
-                ValidateEmailInboundRoutesCreate(inboundRouteCreateRequest);
-
-                FormatEmailInboundRoutesCreate(inboundRouteCreateRequest);
-
-                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
-                {
-                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
-                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
-                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
-                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/api/email/inbound_routes/"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/email/inbound_routes/");
-
-                    httpRequestMessageLocalVar.Content = (inboundRouteCreateRequest as object) is PidginHost.Sdk.Client.FileParameter fileParameterLocalVar
-                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(inboundRouteCreateRequest, _jsonSerializerOptions));
-
-                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
-                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
-                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
-                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
-
-                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
-
-                    string[] contentTypes = new string[] {
-                        "application/json"
-                    };
-
-                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
-
-                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
-                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
-
-                    string[] acceptLocalVars = new string[] {
-                        "application/json"
-                    };
-
-                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
-
-                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
-                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
-
-                    httpRequestMessageLocalVar.Method = HttpMethod.Post;
-
-                    DateTime requestedAtLocalVar = DateTime.UtcNow;
-
-                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
-                    {
-                        EmailInboundRoutesCreateApiResponse apiResponseLocalVar;
-
-                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
-                            default: {
-                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/email/inbound_routes/", requestedAtLocalVar, _jsonSerializerOptions);
-
-                                break;
-                            }
-                        }
-
-                        AfterEmailInboundRoutesCreateDefaultImplementation(apiResponseLocalVar, inboundRouteCreateRequest);
-
-                        Events.ExecuteOnEmailInboundRoutesCreate(apiResponseLocalVar);
-
-                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
-                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
-                                tokenBaseLocalVar.BeginRateLimit();
-
-                        return apiResponseLocalVar;
-                    }
-                }
-            }
-            catch(Exception e)
-            {
-                OnErrorEmailInboundRoutesCreateDefaultImplementation(e, "/api/email/inbound_routes/", uriBuilderLocalVar.Path, inboundRouteCreateRequest);
-                Events.ExecuteOnErrorEmailInboundRoutesCreate(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// The <see cref="EmailInboundRoutesCreateApiResponse"/>
-        /// </summary>
-        public partial class EmailInboundRoutesCreateApiResponse : PidginHost.Sdk.Client.ApiResponse, IEmailInboundRoutesCreateApiResponse
-        {
-            /// <summary>
-            /// The logger
-            /// </summary>
-            public ILogger<EmailApi> Logger { get; }
-
-            /// <summary>
-            /// The <see cref="EmailInboundRoutesCreateApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="rawContent"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailInboundRoutesCreateApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            /// <summary>
-            /// The <see cref="EmailInboundRoutesCreateApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="contentStream"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailInboundRoutesCreateApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
-
-            /// <summary>
-            /// Returns true if the response is 201 Created
-            /// </summary>
-            /// <returns></returns>
-            public bool IsCreated => 201 == (int)StatusCode;
-
-            /// <summary>
-            /// Deserializes the response if the response is 201 Created
-            /// </summary>
-            /// <returns></returns>
-            public PidginHost.Sdk.Model.InboundRouteWriteResponse? Created()
-            {
-                bool suppressDefault = false;
-                PidginHost.Sdk.Model.InboundRouteWriteResponse? result = null;
-                OnCreated(ref suppressDefault, ref result);
-                if (!suppressDefault)
-                    result = DefaultCreated();
-                return result;
-            }
-
-            private PidginHost.Sdk.Model.InboundRouteWriteResponse? DefaultCreated()
-            {
-                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
-                return IsCreated
-                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.InboundRouteWriteResponse>(RawContent, _jsonSerializerOptions)
-                    : null;
-            }
-
-            partial void OnCreated(ref bool suppressDefault, ref PidginHost.Sdk.Model.InboundRouteWriteResponse? result);
-
-            /// <summary>
-            /// Returns true if the response is 201 Created and the deserialized response is not null
-            /// </summary>
-            /// <param name="result"></param>
-            /// <returns></returns>
-            public bool TryCreated([NotNullWhen(true)]out PidginHost.Sdk.Model.InboundRouteWriteResponse? result)
-            {
-                result = null;
-
-                try
-                {
-                    result = Created();
-                } catch (Exception e)
-                {
-                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
-                }
-
-                return result != null;
-            }
-
-            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
-            {
-                bool suppressDefaultLog = false;
-                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
-                if (!suppressDefaultLog)
-                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
-            }
-
-            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
-        }
-
-        partial void FormatEmailInboundRoutesDestroy(ref int id);
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
-        private void AfterEmailInboundRoutesDestroyDefaultImplementation(IEmailInboundRoutesDestroyApiResponse apiResponseLocalVar, int id)
-        {
-            bool suppressDefaultLog = false;
-            AfterEmailInboundRoutesDestroy(ref suppressDefaultLog, apiResponseLocalVar, id);
-            if (!suppressDefaultLog)
-                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
-        }
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="suppressDefaultLog"></param>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
-        partial void AfterEmailInboundRoutesDestroy(ref bool suppressDefaultLog, IEmailInboundRoutesDestroyApiResponse apiResponseLocalVar, int id);
-
-        /// <summary>
-        /// Logs exceptions that occur while retrieving the server response
-        /// </summary>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
-        private void OnErrorEmailInboundRoutesDestroyDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id)
-        {
-            bool suppressDefaultLogLocalVar = false;
-            OnErrorEmailInboundRoutesDestroy(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id);
-            if (!suppressDefaultLogLocalVar)
-                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
-        }
-
-        /// <summary>
-        /// A partial method that gives developers a way to provide customized exception handling
-        /// </summary>
-        /// <param name="suppressDefaultLogLocalVar"></param>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
-        partial void OnErrorEmailInboundRoutesDestroy(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id);
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <param name="id">A unique integer value identifying this inbound route.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesDestroyApiResponse"/>&gt;</returns>
-        public async Task<IEmailInboundRoutesDestroyApiResponse?> EmailInboundRoutesDestroyOrDefaultAsync(int id, System.Threading.CancellationToken cancellationToken = default)
-        {
-            try
-            {
-                return await EmailInboundRoutesDestroyAsync(id, cancellationToken).ConfigureAwait(false);
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">A unique integer value identifying this inbound route.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesDestroyApiResponse"/>&gt;</returns>
-        public async Task<IEmailInboundRoutesDestroyApiResponse> EmailInboundRoutesDestroyAsync(int id, System.Threading.CancellationToken cancellationToken = default)
-        {
-            UriBuilder uriBuilderLocalVar = new UriBuilder();
-
-            try
-            {
-                FormatEmailInboundRoutesDestroy(ref id);
-
-                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
-                {
-                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
-                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
-                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
-                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/api/email/inbound_routes/{id}/"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/email/inbound_routes/{id}/");
-                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
-
-                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
-                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
-                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
-                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
-
-                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
-
-                    httpRequestMessageLocalVar.Method = HttpMethod.Delete;
-
-                    DateTime requestedAtLocalVar = DateTime.UtcNow;
-
-                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
-                    {
-                        EmailInboundRoutesDestroyApiResponse apiResponseLocalVar;
-
-                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
-                            default: {
-                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/email/inbound_routes/{id}/", requestedAtLocalVar, _jsonSerializerOptions);
-
-                                break;
-                            }
-                        }
-
-                        AfterEmailInboundRoutesDestroyDefaultImplementation(apiResponseLocalVar, id);
-
-                        Events.ExecuteOnEmailInboundRoutesDestroy(apiResponseLocalVar);
-
-                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
-                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
-                                tokenBaseLocalVar.BeginRateLimit();
-
-                        return apiResponseLocalVar;
-                    }
-                }
-            }
-            catch(Exception e)
-            {
-                OnErrorEmailInboundRoutesDestroyDefaultImplementation(e, "/api/email/inbound_routes/{id}/", uriBuilderLocalVar.Path, id);
-                Events.ExecuteOnErrorEmailInboundRoutesDestroy(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// The <see cref="EmailInboundRoutesDestroyApiResponse"/>
-        /// </summary>
-        public partial class EmailInboundRoutesDestroyApiResponse : PidginHost.Sdk.Client.ApiResponse, IEmailInboundRoutesDestroyApiResponse
-        {
-            /// <summary>
-            /// The logger
-            /// </summary>
-            public ILogger<EmailApi> Logger { get; }
-
-            /// <summary>
-            /// The <see cref="EmailInboundRoutesDestroyApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="rawContent"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailInboundRoutesDestroyApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            /// <summary>
-            /// The <see cref="EmailInboundRoutesDestroyApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="contentStream"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailInboundRoutesDestroyApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
-
-            /// <summary>
-            /// Returns true if the response is 204 NoContent
-            /// </summary>
-            /// <returns></returns>
-            public bool IsNoContent => 204 == (int)StatusCode;
-
-            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
-            {
-                bool suppressDefaultLog = false;
-                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
-                if (!suppressDefaultLog)
-                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
-            }
-
-            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
-        }
-
         partial void FormatEmailInboundRoutesList(ref Option<int> page);
 
         /// <summary>
@@ -6548,7 +5381,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorEmailInboundRoutesList(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<int> page);
 
         /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        ///  Inbound mail is not offered. Routes saved earlier stay readable.
         /// </summary>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -6566,7 +5399,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        ///  Inbound mail is not offered. Routes saved earlier stay readable.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="page">A page number within the paginated result set. (optional)</param>
@@ -6754,290 +5587,6 @@ namespace PidginHost.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatEmailInboundRoutesPartialUpdate(ref int id, Option<PatchedInboundRouteCreateRequest> patchedInboundRouteCreateRequest);
-
-        /// <summary>
-        /// Validates the request parameters
-        /// </summary>
-        /// <param name="patchedInboundRouteCreateRequest"></param>
-        /// <returns></returns>
-        private void ValidateEmailInboundRoutesPartialUpdate(Option<PatchedInboundRouteCreateRequest> patchedInboundRouteCreateRequest)
-        {
-            if (patchedInboundRouteCreateRequest.IsSet && patchedInboundRouteCreateRequest.Value == null)
-                throw new ArgumentNullException(nameof(patchedInboundRouteCreateRequest));
-        }
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
-        /// <param name="patchedInboundRouteCreateRequest"></param>
-        private void AfterEmailInboundRoutesPartialUpdateDefaultImplementation(IEmailInboundRoutesPartialUpdateApiResponse apiResponseLocalVar, int id, Option<PatchedInboundRouteCreateRequest> patchedInboundRouteCreateRequest)
-        {
-            bool suppressDefaultLog = false;
-            AfterEmailInboundRoutesPartialUpdate(ref suppressDefaultLog, apiResponseLocalVar, id, patchedInboundRouteCreateRequest);
-            if (!suppressDefaultLog)
-                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
-        }
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="suppressDefaultLog"></param>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
-        /// <param name="patchedInboundRouteCreateRequest"></param>
-        partial void AfterEmailInboundRoutesPartialUpdate(ref bool suppressDefaultLog, IEmailInboundRoutesPartialUpdateApiResponse apiResponseLocalVar, int id, Option<PatchedInboundRouteCreateRequest> patchedInboundRouteCreateRequest);
-
-        /// <summary>
-        /// Logs exceptions that occur while retrieving the server response
-        /// </summary>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
-        /// <param name="patchedInboundRouteCreateRequest"></param>
-        private void OnErrorEmailInboundRoutesPartialUpdateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id, Option<PatchedInboundRouteCreateRequest> patchedInboundRouteCreateRequest)
-        {
-            bool suppressDefaultLogLocalVar = false;
-            OnErrorEmailInboundRoutesPartialUpdate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, patchedInboundRouteCreateRequest);
-            if (!suppressDefaultLogLocalVar)
-                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
-        }
-
-        /// <summary>
-        /// A partial method that gives developers a way to provide customized exception handling
-        /// </summary>
-        /// <param name="suppressDefaultLogLocalVar"></param>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
-        /// <param name="patchedInboundRouteCreateRequest"></param>
-        partial void OnErrorEmailInboundRoutesPartialUpdate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id, Option<PatchedInboundRouteCreateRequest> patchedInboundRouteCreateRequest);
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <param name="id">A unique integer value identifying this inbound route.</param>
-        /// <param name="patchedInboundRouteCreateRequest"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesPartialUpdateApiResponse"/>&gt;</returns>
-        public async Task<IEmailInboundRoutesPartialUpdateApiResponse?> EmailInboundRoutesPartialUpdateOrDefaultAsync(int id, Option<PatchedInboundRouteCreateRequest> patchedInboundRouteCreateRequest = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            try
-            {
-                return await EmailInboundRoutesPartialUpdateAsync(id, patchedInboundRouteCreateRequest, cancellationToken).ConfigureAwait(false);
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">A unique integer value identifying this inbound route.</param>
-        /// <param name="patchedInboundRouteCreateRequest"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailInboundRoutesPartialUpdateApiResponse"/>&gt;</returns>
-        public async Task<IEmailInboundRoutesPartialUpdateApiResponse> EmailInboundRoutesPartialUpdateAsync(int id, Option<PatchedInboundRouteCreateRequest> patchedInboundRouteCreateRequest = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            UriBuilder uriBuilderLocalVar = new UriBuilder();
-
-            try
-            {
-                ValidateEmailInboundRoutesPartialUpdate(patchedInboundRouteCreateRequest);
-
-                FormatEmailInboundRoutesPartialUpdate(ref id, patchedInboundRouteCreateRequest);
-
-                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
-                {
-                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
-                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
-                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
-                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/api/email/inbound_routes/{id}/"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/email/inbound_routes/{id}/");
-                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
-
-                    if (patchedInboundRouteCreateRequest.IsSet)
-                    {
-                      httpRequestMessageLocalVar.Content = (patchedInboundRouteCreateRequest.Value as object) is PidginHost.Sdk.Client.FileParameter fileParameterLocalVar
-                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(patchedInboundRouteCreateRequest.Value, _jsonSerializerOptions));
-                    }
-
-                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
-                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
-                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
-                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
-
-                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
-
-                    string[] contentTypes = new string[] {
-                        "application/json"
-                    };
-
-                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
-
-                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
-                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
-
-                    string[] acceptLocalVars = new string[] {
-                        "application/json"
-                    };
-
-                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
-
-                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
-                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
-
-                    httpRequestMessageLocalVar.Method = HttpMethod.Patch;
-
-                    DateTime requestedAtLocalVar = DateTime.UtcNow;
-
-                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
-                    {
-                        EmailInboundRoutesPartialUpdateApiResponse apiResponseLocalVar;
-
-                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
-                            default: {
-                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/email/inbound_routes/{id}/", requestedAtLocalVar, _jsonSerializerOptions);
-
-                                break;
-                            }
-                        }
-
-                        AfterEmailInboundRoutesPartialUpdateDefaultImplementation(apiResponseLocalVar, id, patchedInboundRouteCreateRequest);
-
-                        Events.ExecuteOnEmailInboundRoutesPartialUpdate(apiResponseLocalVar);
-
-                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
-                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
-                                tokenBaseLocalVar.BeginRateLimit();
-
-                        return apiResponseLocalVar;
-                    }
-                }
-            }
-            catch(Exception e)
-            {
-                OnErrorEmailInboundRoutesPartialUpdateDefaultImplementation(e, "/api/email/inbound_routes/{id}/", uriBuilderLocalVar.Path, id, patchedInboundRouteCreateRequest);
-                Events.ExecuteOnErrorEmailInboundRoutesPartialUpdate(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// The <see cref="EmailInboundRoutesPartialUpdateApiResponse"/>
-        /// </summary>
-        public partial class EmailInboundRoutesPartialUpdateApiResponse : PidginHost.Sdk.Client.ApiResponse, IEmailInboundRoutesPartialUpdateApiResponse
-        {
-            /// <summary>
-            /// The logger
-            /// </summary>
-            public ILogger<EmailApi> Logger { get; }
-
-            /// <summary>
-            /// The <see cref="EmailInboundRoutesPartialUpdateApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="rawContent"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailInboundRoutesPartialUpdateApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            /// <summary>
-            /// The <see cref="EmailInboundRoutesPartialUpdateApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="contentStream"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailInboundRoutesPartialUpdateApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
-
-            /// <summary>
-            /// Returns true if the response is 200 Ok
-            /// </summary>
-            /// <returns></returns>
-            public bool IsOk => 200 == (int)StatusCode;
-
-            /// <summary>
-            /// Deserializes the response if the response is 200 Ok
-            /// </summary>
-            /// <returns></returns>
-            public PidginHost.Sdk.Model.InboundRouteWriteResponse? Ok()
-            {
-                bool suppressDefault = false;
-                PidginHost.Sdk.Model.InboundRouteWriteResponse? result = null;
-                OnOk(ref suppressDefault, ref result);
-                if (!suppressDefault)
-                    result = DefaultOk();
-                return result;
-            }
-
-            private PidginHost.Sdk.Model.InboundRouteWriteResponse? DefaultOk()
-            {
-                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
-                return IsOk
-                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.InboundRouteWriteResponse>(RawContent, _jsonSerializerOptions)
-                    : null;
-            }
-
-            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.InboundRouteWriteResponse? result);
-
-            /// <summary>
-            /// Returns true if the response is 200 Ok and the deserialized response is not null
-            /// </summary>
-            /// <param name="result"></param>
-            /// <returns></returns>
-            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.InboundRouteWriteResponse? result)
-            {
-                result = null;
-
-                try
-                {
-                    result = Ok();
-                } catch (Exception e)
-                {
-                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
-                }
-
-                return result != null;
-            }
-
-            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
-            {
-                bool suppressDefaultLog = false;
-                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
-                if (!suppressDefaultLog)
-                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
-            }
-
-            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
-        }
-
         partial void FormatEmailInboundRoutesRetrieve(ref int id);
 
         /// <summary>
@@ -7087,7 +5636,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorEmailInboundRoutesRetrieve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id);
 
         /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        ///  Inbound mail is not offered. Routes saved earlier stay readable.
         /// </summary>
         /// <param name="id">A unique integer value identifying this inbound route.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -7105,7 +5654,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+        ///  Inbound mail is not offered. Routes saved earlier stay readable.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">A unique integer value identifying this inbound route.</param>
@@ -7347,7 +5896,7 @@ namespace PidginHost.Sdk.Api
         partial void OnErrorEmailMessagesRetrieve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string messageId);
 
         /// <summary>
-        ///  Look up a single message via Postal v3 legacy API using the server&#39;s own token.
+        ///  Show what happened to one message.
         /// </summary>
         /// <param name="messageId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -7365,7 +5914,7 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  Look up a single message via Postal v3 legacy API using the server&#39;s own token.
+        ///  Show what happened to one message.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="messageId"></param>
@@ -7498,32 +6047,32 @@ namespace PidginHost.Sdk.Api
             /// Deserializes the response if the response is 200 Ok
             /// </summary>
             /// <returns></returns>
-            public Dictionary<string, Object>? Ok()
+            public PidginHost.Sdk.Model.EmailMessageDetail? Ok()
             {
                 bool suppressDefault = false;
-                Dictionary<string, Object>? result = null;
+                PidginHost.Sdk.Model.EmailMessageDetail? result = null;
                 OnOk(ref suppressDefault, ref result);
                 if (!suppressDefault)
                     result = DefaultOk();
                 return result;
             }
 
-            private Dictionary<string, Object>? DefaultOk()
+            private PidginHost.Sdk.Model.EmailMessageDetail? DefaultOk()
             {
                 // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
                 return IsOk
-                    ? System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, Object>>(RawContent, _jsonSerializerOptions)
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.EmailMessageDetail>(RawContent, _jsonSerializerOptions)
                     : null;
             }
 
-            partial void OnOk(ref bool suppressDefault, ref Dictionary<string, Object>? result);
+            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.EmailMessageDetail? result);
 
             /// <summary>
             /// Returns true if the response is 200 Ok and the deserialized response is not null
             /// </summary>
             /// <param name="result"></param>
             /// <returns></returns>
-            public bool TryOk([NotNullWhen(true)]out Dictionary<string, Object>? result)
+            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.EmailMessageDetail? result)
             {
                 result = null;
 
@@ -8783,6 +7332,56 @@ namespace PidginHost.Sdk.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.EmailSendFailure? ServiceUnavailable()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.EmailSendFailure? result = null;
+                OnServiceUnavailable(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultServiceUnavailable();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.EmailSendFailure? DefaultServiceUnavailable()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.EmailSendFailure>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnServiceUnavailable(ref bool suppressDefault, ref PidginHost.Sdk.Model.EmailSendFailure? result);
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out PidginHost.Sdk.Model.EmailSendFailure? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
                 }
 
                 return result != null;
@@ -10149,504 +8748,6 @@ namespace PidginHost.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatEmailServicesDedicatedIpCreate(ref int id);
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
-        private void AfterEmailServicesDedicatedIpCreateDefaultImplementation(IEmailServicesDedicatedIpCreateApiResponse apiResponseLocalVar, int id)
-        {
-            bool suppressDefaultLog = false;
-            AfterEmailServicesDedicatedIpCreate(ref suppressDefaultLog, apiResponseLocalVar, id);
-            if (!suppressDefaultLog)
-                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
-        }
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="suppressDefaultLog"></param>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
-        partial void AfterEmailServicesDedicatedIpCreate(ref bool suppressDefaultLog, IEmailServicesDedicatedIpCreateApiResponse apiResponseLocalVar, int id);
-
-        /// <summary>
-        /// Logs exceptions that occur while retrieving the server response
-        /// </summary>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
-        private void OnErrorEmailServicesDedicatedIpCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id)
-        {
-            bool suppressDefaultLogLocalVar = false;
-            OnErrorEmailServicesDedicatedIpCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id);
-            if (!suppressDefaultLogLocalVar)
-                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
-        }
-
-        /// <summary>
-        /// A partial method that gives developers a way to provide customized exception handling
-        /// </summary>
-        /// <param name="suppressDefaultLogLocalVar"></param>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
-        partial void OnErrorEmailServicesDedicatedIpCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id);
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <param name="id">A unique integer value identifying this email service.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesDedicatedIpCreateApiResponse"/>&gt;</returns>
-        public async Task<IEmailServicesDedicatedIpCreateApiResponse?> EmailServicesDedicatedIpCreateOrDefaultAsync(int id, System.Threading.CancellationToken cancellationToken = default)
-        {
-            try
-            {
-                return await EmailServicesDedicatedIpCreateAsync(id, cancellationToken).ConfigureAwait(false);
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">A unique integer value identifying this email service.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesDedicatedIpCreateApiResponse"/>&gt;</returns>
-        public async Task<IEmailServicesDedicatedIpCreateApiResponse> EmailServicesDedicatedIpCreateAsync(int id, System.Threading.CancellationToken cancellationToken = default)
-        {
-            UriBuilder uriBuilderLocalVar = new UriBuilder();
-
-            try
-            {
-                FormatEmailServicesDedicatedIpCreate(ref id);
-
-                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
-                {
-                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
-                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
-                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
-                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/api/email/services/{id}/dedicated_ip/"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/email/services/{id}/dedicated_ip/");
-                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
-
-                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
-                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
-                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
-                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
-
-                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
-
-                    string[] acceptLocalVars = new string[] {
-                        "application/json"
-                    };
-
-                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
-
-                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
-                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
-
-                    httpRequestMessageLocalVar.Method = HttpMethod.Post;
-
-                    DateTime requestedAtLocalVar = DateTime.UtcNow;
-
-                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
-                    {
-                        EmailServicesDedicatedIpCreateApiResponse apiResponseLocalVar;
-
-                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
-                            default: {
-                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/email/services/{id}/dedicated_ip/", requestedAtLocalVar, _jsonSerializerOptions);
-
-                                break;
-                            }
-                        }
-
-                        AfterEmailServicesDedicatedIpCreateDefaultImplementation(apiResponseLocalVar, id);
-
-                        Events.ExecuteOnEmailServicesDedicatedIpCreate(apiResponseLocalVar);
-
-                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
-                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
-                                tokenBaseLocalVar.BeginRateLimit();
-
-                        return apiResponseLocalVar;
-                    }
-                }
-            }
-            catch(Exception e)
-            {
-                OnErrorEmailServicesDedicatedIpCreateDefaultImplementation(e, "/api/email/services/{id}/dedicated_ip/", uriBuilderLocalVar.Path, id);
-                Events.ExecuteOnErrorEmailServicesDedicatedIpCreate(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// The <see cref="EmailServicesDedicatedIpCreateApiResponse"/>
-        /// </summary>
-        public partial class EmailServicesDedicatedIpCreateApiResponse : PidginHost.Sdk.Client.ApiResponse, IEmailServicesDedicatedIpCreateApiResponse
-        {
-            /// <summary>
-            /// The logger
-            /// </summary>
-            public ILogger<EmailApi> Logger { get; }
-
-            /// <summary>
-            /// The <see cref="EmailServicesDedicatedIpCreateApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="rawContent"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailServicesDedicatedIpCreateApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            /// <summary>
-            /// The <see cref="EmailServicesDedicatedIpCreateApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="contentStream"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailServicesDedicatedIpCreateApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
-
-            /// <summary>
-            /// Returns true if the response is 200 Ok
-            /// </summary>
-            /// <returns></returns>
-            public bool IsOk => 200 == (int)StatusCode;
-
-            /// <summary>
-            /// Deserializes the response if the response is 200 Ok
-            /// </summary>
-            /// <returns></returns>
-            public PidginHost.Sdk.Model.EmailService? Ok()
-            {
-                bool suppressDefault = false;
-                PidginHost.Sdk.Model.EmailService? result = null;
-                OnOk(ref suppressDefault, ref result);
-                if (!suppressDefault)
-                    result = DefaultOk();
-                return result;
-            }
-
-            private PidginHost.Sdk.Model.EmailService? DefaultOk()
-            {
-                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
-                return IsOk
-                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.EmailService>(RawContent, _jsonSerializerOptions)
-                    : null;
-            }
-
-            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.EmailService? result);
-
-            /// <summary>
-            /// Returns true if the response is 200 Ok and the deserialized response is not null
-            /// </summary>
-            /// <param name="result"></param>
-            /// <returns></returns>
-            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.EmailService? result)
-            {
-                result = null;
-
-                try
-                {
-                    result = Ok();
-                } catch (Exception e)
-                {
-                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
-                }
-
-                return result != null;
-            }
-
-            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
-            {
-                bool suppressDefaultLog = false;
-                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
-                if (!suppressDefaultLog)
-                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
-            }
-
-            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
-        }
-
-        partial void FormatEmailServicesDedicatedIpDestroy(ref int id);
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
-        private void AfterEmailServicesDedicatedIpDestroyDefaultImplementation(IEmailServicesDedicatedIpDestroyApiResponse apiResponseLocalVar, int id)
-        {
-            bool suppressDefaultLog = false;
-            AfterEmailServicesDedicatedIpDestroy(ref suppressDefaultLog, apiResponseLocalVar, id);
-            if (!suppressDefaultLog)
-                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
-        }
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="suppressDefaultLog"></param>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
-        partial void AfterEmailServicesDedicatedIpDestroy(ref bool suppressDefaultLog, IEmailServicesDedicatedIpDestroyApiResponse apiResponseLocalVar, int id);
-
-        /// <summary>
-        /// Logs exceptions that occur while retrieving the server response
-        /// </summary>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
-        private void OnErrorEmailServicesDedicatedIpDestroyDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id)
-        {
-            bool suppressDefaultLogLocalVar = false;
-            OnErrorEmailServicesDedicatedIpDestroy(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id);
-            if (!suppressDefaultLogLocalVar)
-                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
-        }
-
-        /// <summary>
-        /// A partial method that gives developers a way to provide customized exception handling
-        /// </summary>
-        /// <param name="suppressDefaultLogLocalVar"></param>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
-        partial void OnErrorEmailServicesDedicatedIpDestroy(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int id);
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <param name="id">A unique integer value identifying this email service.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesDedicatedIpDestroyApiResponse"/>&gt;</returns>
-        public async Task<IEmailServicesDedicatedIpDestroyApiResponse?> EmailServicesDedicatedIpDestroyOrDefaultAsync(int id, System.Threading.CancellationToken cancellationToken = default)
-        {
-            try
-            {
-                return await EmailServicesDedicatedIpDestroyAsync(id, cancellationToken).ConfigureAwait(false);
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
-        /// <summary>
-        ///  Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-        /// </summary>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">A unique integer value identifying this email service.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesDedicatedIpDestroyApiResponse"/>&gt;</returns>
-        public async Task<IEmailServicesDedicatedIpDestroyApiResponse> EmailServicesDedicatedIpDestroyAsync(int id, System.Threading.CancellationToken cancellationToken = default)
-        {
-            UriBuilder uriBuilderLocalVar = new UriBuilder();
-
-            try
-            {
-                FormatEmailServicesDedicatedIpDestroy(ref id);
-
-                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
-                {
-                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
-                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
-                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
-                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/api/email/services/{id}/dedicated_ip/"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/email/services/{id}/dedicated_ip/");
-                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
-
-                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
-                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
-                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
-                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
-
-                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
-
-                    string[] acceptLocalVars = new string[] {
-                        "application/json"
-                    };
-
-                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
-
-                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
-                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
-
-                    httpRequestMessageLocalVar.Method = HttpMethod.Delete;
-
-                    DateTime requestedAtLocalVar = DateTime.UtcNow;
-
-                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
-                    {
-                        EmailServicesDedicatedIpDestroyApiResponse apiResponseLocalVar;
-
-                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
-                            default: {
-                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/email/services/{id}/dedicated_ip/", requestedAtLocalVar, _jsonSerializerOptions);
-
-                                break;
-                            }
-                        }
-
-                        AfterEmailServicesDedicatedIpDestroyDefaultImplementation(apiResponseLocalVar, id);
-
-                        Events.ExecuteOnEmailServicesDedicatedIpDestroy(apiResponseLocalVar);
-
-                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
-                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
-                                tokenBaseLocalVar.BeginRateLimit();
-
-                        return apiResponseLocalVar;
-                    }
-                }
-            }
-            catch(Exception e)
-            {
-                OnErrorEmailServicesDedicatedIpDestroyDefaultImplementation(e, "/api/email/services/{id}/dedicated_ip/", uriBuilderLocalVar.Path, id);
-                Events.ExecuteOnErrorEmailServicesDedicatedIpDestroy(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// The <see cref="EmailServicesDedicatedIpDestroyApiResponse"/>
-        /// </summary>
-        public partial class EmailServicesDedicatedIpDestroyApiResponse : PidginHost.Sdk.Client.ApiResponse, IEmailServicesDedicatedIpDestroyApiResponse
-        {
-            /// <summary>
-            /// The logger
-            /// </summary>
-            public ILogger<EmailApi> Logger { get; }
-
-            /// <summary>
-            /// The <see cref="EmailServicesDedicatedIpDestroyApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="rawContent"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailServicesDedicatedIpDestroyApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            /// <summary>
-            /// The <see cref="EmailServicesDedicatedIpDestroyApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="contentStream"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public EmailServicesDedicatedIpDestroyApiResponse(ILogger<EmailApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
-
-            /// <summary>
-            /// Returns true if the response is 200 Ok
-            /// </summary>
-            /// <returns></returns>
-            public bool IsOk => 200 == (int)StatusCode;
-
-            /// <summary>
-            /// Deserializes the response if the response is 200 Ok
-            /// </summary>
-            /// <returns></returns>
-            public PidginHost.Sdk.Model.EmailService? Ok()
-            {
-                bool suppressDefault = false;
-                PidginHost.Sdk.Model.EmailService? result = null;
-                OnOk(ref suppressDefault, ref result);
-                if (!suppressDefault)
-                    result = DefaultOk();
-                return result;
-            }
-
-            private PidginHost.Sdk.Model.EmailService? DefaultOk()
-            {
-                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
-                return IsOk
-                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.EmailService>(RawContent, _jsonSerializerOptions)
-                    : null;
-            }
-
-            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.EmailService? result);
-
-            /// <summary>
-            /// Returns true if the response is 200 Ok and the deserialized response is not null
-            /// </summary>
-            /// <param name="result"></param>
-            /// <returns></returns>
-            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.EmailService? result)
-            {
-                result = null;
-
-                try
-                {
-                    result = Ok();
-                } catch (Exception e)
-                {
-                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
-                }
-
-                return result != null;
-            }
-
-            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
-            {
-                bool suppressDefaultLog = false;
-                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
-                if (!suppressDefaultLog)
-                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
-            }
-
-            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
-        }
-
         partial void FormatEmailServicesDomainsCreate(ref int servicePk, DomainAddRequest domainAddRequest);
 
         /// <summary>
@@ -11445,7 +9546,18 @@ namespace PidginHost.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatEmailServicesMessagesRetrieve(ref int servicePk, ref Option<int> page, ref Option<int> perPage);
+        partial void FormatEmailServicesMessagesRetrieve(ref int servicePk, ref Option<int> page, ref Option<int> perPage, ref Option<string> recipient);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="recipient"></param>
+        /// <returns></returns>
+        private void ValidateEmailServicesMessagesRetrieve(Option<string> recipient)
+        {
+            if (recipient.IsSet && recipient.Value == null)
+                throw new ArgumentNullException(nameof(recipient));
+        }
 
         /// <summary>
         /// Processes the server response
@@ -11454,10 +9566,11 @@ namespace PidginHost.Sdk.Api
         /// <param name="servicePk"></param>
         /// <param name="page"></param>
         /// <param name="perPage"></param>
-        private void AfterEmailServicesMessagesRetrieveDefaultImplementation(IEmailServicesMessagesRetrieveApiResponse apiResponseLocalVar, int servicePk, Option<int> page, Option<int> perPage)
+        /// <param name="recipient"></param>
+        private void AfterEmailServicesMessagesRetrieveDefaultImplementation(IEmailServicesMessagesRetrieveApiResponse apiResponseLocalVar, int servicePk, Option<int> page, Option<int> perPage, Option<string> recipient)
         {
             bool suppressDefaultLog = false;
-            AfterEmailServicesMessagesRetrieve(ref suppressDefaultLog, apiResponseLocalVar, servicePk, page, perPage);
+            AfterEmailServicesMessagesRetrieve(ref suppressDefaultLog, apiResponseLocalVar, servicePk, page, perPage, recipient);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -11470,7 +9583,8 @@ namespace PidginHost.Sdk.Api
         /// <param name="servicePk"></param>
         /// <param name="page"></param>
         /// <param name="perPage"></param>
-        partial void AfterEmailServicesMessagesRetrieve(ref bool suppressDefaultLog, IEmailServicesMessagesRetrieveApiResponse apiResponseLocalVar, int servicePk, Option<int> page, Option<int> perPage);
+        /// <param name="recipient"></param>
+        partial void AfterEmailServicesMessagesRetrieve(ref bool suppressDefaultLog, IEmailServicesMessagesRetrieveApiResponse apiResponseLocalVar, int servicePk, Option<int> page, Option<int> perPage, Option<string> recipient);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -11481,10 +9595,11 @@ namespace PidginHost.Sdk.Api
         /// <param name="servicePk"></param>
         /// <param name="page"></param>
         /// <param name="perPage"></param>
-        private void OnErrorEmailServicesMessagesRetrieveDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int servicePk, Option<int> page, Option<int> perPage)
+        /// <param name="recipient"></param>
+        private void OnErrorEmailServicesMessagesRetrieveDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int servicePk, Option<int> page, Option<int> perPage, Option<string> recipient)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorEmailServicesMessagesRetrieve(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, servicePk, page, perPage);
+            OnErrorEmailServicesMessagesRetrieve(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, servicePk, page, perPage, recipient);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -11499,21 +9614,23 @@ namespace PidginHost.Sdk.Api
         /// <param name="servicePk"></param>
         /// <param name="page"></param>
         /// <param name="perPage"></param>
-        partial void OnErrorEmailServicesMessagesRetrieve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int servicePk, Option<int> page, Option<int> perPage);
+        /// <param name="recipient"></param>
+        partial void OnErrorEmailServicesMessagesRetrieve(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, int servicePk, Option<int> page, Option<int> perPage, Option<string> recipient);
 
         /// <summary>
-        ///  List recently observed messages for a customer&#39;s email service.  Postal v3 legacy API exposes per-message lookups only; phclient builds the list locally from webhook events. Each message_id is deduped, keeping the most recent event_type as the message status.
+        ///  List the messages an email service sent in the last 90 days, one row per recipient.
         /// </summary>
         /// <param name="servicePk"></param>
         /// <param name="page">Page number, starting at 1. (optional)</param>
         /// <param name="perPage">Page size, capped at 200; defaults to 50. (optional)</param>
+        /// <param name="recipient">Show only recipients whose address contains this text. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesMessagesRetrieveApiResponse"/>&gt;</returns>
-        public async Task<IEmailServicesMessagesRetrieveApiResponse?> EmailServicesMessagesRetrieveOrDefaultAsync(int servicePk, Option<int> page = default, Option<int> perPage = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IEmailServicesMessagesRetrieveApiResponse?> EmailServicesMessagesRetrieveOrDefaultAsync(int servicePk, Option<int> page = default, Option<int> perPage = default, Option<string> recipient = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await EmailServicesMessagesRetrieveAsync(servicePk, page, perPage, cancellationToken).ConfigureAwait(false);
+                return await EmailServicesMessagesRetrieveAsync(servicePk, page, perPage, recipient, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -11522,21 +9639,24 @@ namespace PidginHost.Sdk.Api
         }
 
         /// <summary>
-        ///  List recently observed messages for a customer&#39;s email service.  Postal v3 legacy API exposes per-message lookups only; phclient builds the list locally from webhook events. Each message_id is deduped, keeping the most recent event_type as the message status.
+        ///  List the messages an email service sent in the last 90 days, one row per recipient.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="servicePk"></param>
         /// <param name="page">Page number, starting at 1. (optional)</param>
         /// <param name="perPage">Page size, capped at 200; defaults to 50. (optional)</param>
+        /// <param name="recipient">Show only recipients whose address contains this text. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IEmailServicesMessagesRetrieveApiResponse"/>&gt;</returns>
-        public async Task<IEmailServicesMessagesRetrieveApiResponse> EmailServicesMessagesRetrieveAsync(int servicePk, Option<int> page = default, Option<int> perPage = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IEmailServicesMessagesRetrieveApiResponse> EmailServicesMessagesRetrieveAsync(int servicePk, Option<int> page = default, Option<int> perPage = default, Option<string> recipient = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                FormatEmailServicesMessagesRetrieve(ref servicePk, ref page, ref perPage);
+                ValidateEmailServicesMessagesRetrieve(recipient);
+
+                FormatEmailServicesMessagesRetrieve(ref servicePk, ref page, ref perPage, ref recipient);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -11555,6 +9675,9 @@ namespace PidginHost.Sdk.Api
 
                     if (perPage.IsSet)
                         parseQueryStringLocalVar["per_page"] = ClientUtils.ParameterToString(perPage.Value);
+
+                    if (recipient.IsSet)
+                        parseQueryStringLocalVar["recipient"] = ClientUtils.ParameterToString(recipient.Value);
 
                     uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
 
@@ -11591,7 +9714,7 @@ namespace PidginHost.Sdk.Api
                             }
                         }
 
-                        AfterEmailServicesMessagesRetrieveDefaultImplementation(apiResponseLocalVar, servicePk, page, perPage);
+                        AfterEmailServicesMessagesRetrieveDefaultImplementation(apiResponseLocalVar, servicePk, page, perPage, recipient);
 
                         Events.ExecuteOnEmailServicesMessagesRetrieve(apiResponseLocalVar);
 
@@ -11605,7 +9728,7 @@ namespace PidginHost.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorEmailServicesMessagesRetrieveDefaultImplementation(e, "/api/email/services/{service_pk}/messages/", uriBuilderLocalVar.Path, servicePk, page, perPage);
+                OnErrorEmailServicesMessagesRetrieveDefaultImplementation(e, "/api/email/services/{service_pk}/messages/", uriBuilderLocalVar.Path, servicePk, page, perPage, recipient);
                 Events.ExecuteOnErrorEmailServicesMessagesRetrieve(e);
                 throw;
             }

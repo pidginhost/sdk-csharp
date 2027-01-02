@@ -5,11 +5,14 @@ All URIs are relative to *https://www.pidginhost.com*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**FreednsDnsActivateCreate**](FreednsApi.md#freednsdnsactivatecreate) | **POST** /api/freedns/dns/activate/ |  |
+| [**FreednsDnsAddDomainCreate**](FreednsApi.md#freednsdnsadddomaincreate) | **POST** /api/freedns/dns/add-domain/ |  |
 | [**FreednsDnsAddRecordCreate**](FreednsApi.md#freednsdnsaddrecordcreate) | **POST** /api/freedns/dns/add-record/ |  |
 | [**FreednsDnsDeactivateCreate**](FreednsApi.md#freednsdnsdeactivatecreate) | **POST** /api/freedns/dns/deactivate/ |  |
 | [**FreednsDnsDeleteRecordCreate**](FreednsApi.md#freednsdnsdeleterecordcreate) | **POST** /api/freedns/dns/delete-record/ |  |
+| [**FreednsDnsExternalDomainsList**](FreednsApi.md#freednsdnsexternaldomainslist) | **GET** /api/freedns/dns/external-domains/ |  |
 | [**FreednsDnsList**](FreednsApi.md#freednsdnslist) | **GET** /api/freedns/dns/ |  |
 | [**FreednsDnsRecordsList**](FreednsApi.md#freednsdnsrecordslist) | **GET** /api/freedns/dns/records/ |  |
+| [**FreednsDnsRemoveDomainCreate**](FreednsApi.md#freednsdnsremovedomaincreate) | **POST** /api/freedns/dns/remove-domain/ |  |
 
 <a id="freednsdnsactivatecreate"></a>
 # **FreednsDnsActivateCreate**
@@ -29,6 +32,42 @@ Activate FreeDNS for a domain. For internal domains the nameservers are changed 
 ### Return type
 
 [**ActivateFreeDNSResponse**](ActivateFreeDNSResponse.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="freednsdnsadddomaincreate"></a>
+# **FreednsDnsAddDomainCreate**
+> ExternalDomain FreednsDnsAddDomainCreate (AddExternalDomainRequest addExternalDomainRequest)
+
+
+
+Add a domain registered elsewhere. Set the returned nameservers at its registrar, or publish the TXT record first if the domain already has working DNS. We check every ten minutes and then create the zone. Repeat the call to read the same request again.
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **addExternalDomainRequest** | [**AddExternalDomainRequest**](AddExternalDomainRequest.md) |  |  |
+
+### Return type
+
+[**ExternalDomain**](ExternalDomain.md)
 
 ### Authorization
 
@@ -160,6 +199,38 @@ Delete a DNS record by its line number.
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
+<a id="freednsdnsexternaldomainslist"></a>
+# **FreednsDnsExternalDomainsList**
+> List&lt;ExternalDomain&gt; FreednsDnsExternalDomainsList ()
+
+
+
+List the domains registered elsewhere that you added, with the nameservers each one needs.
+
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**List&lt;ExternalDomain&gt;**](ExternalDomain.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
 <a id="freednsdnslist"></a>
 # **FreednsDnsList**
 > List&lt;FreeDNSDomain&gt; FreednsDnsList ()
@@ -219,6 +290,42 @@ List all DNS records for a domain with active FreeDNS.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="freednsdnsremovedomaincreate"></a>
+# **FreednsDnsRemoveDomainCreate**
+> RemoveExternalDomainResponse FreednsDnsRemoveDomainCreate (RemoveExternalDomainRequest removeExternalDomainRequest)
+
+
+
+Remove a domain you added, with its DNS zone, or cancel its request.
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **removeExternalDomainRequest** | [**RemoveExternalDomainRequest**](RemoveExternalDomainRequest.md) |  |  |
+
+### Return type
+
+[**RemoveExternalDomainResponse**](RemoveExternalDomainResponse.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

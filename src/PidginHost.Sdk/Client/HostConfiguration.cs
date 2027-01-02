@@ -53,6 +53,7 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new ActivateStaticReleaseRequestJsonConverter());
             _jsonOptions.Converters.Add(new ActivityLogEntryJsonConverter());
             _jsonOptions.Converters.Add(new ActivityLogResponseJsonConverter());
+            _jsonOptions.Converters.Add(new AddExternalDomainRequestJsonConverter());
             _jsonOptions.Converters.Add(new AddServerResponseJsonConverter());
             _jsonOptions.Converters.Add(new AddStaticNameRequestJsonConverter());
             _jsonOptions.Converters.Add(new AddStaticSiteRequestJsonConverter());
@@ -71,6 +72,8 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new BlankEnumJsonConverter());
             _jsonOptions.Converters.Add(new BlankEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new BootISOJsonConverter());
+            _jsonOptions.Converters.Add(new BounceTypeEnumJsonConverter());
+            _jsonOptions.Converters.Add(new BounceTypeEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new BucketJsonConverter());
             _jsonOptions.Converters.Add(new BucketBusyJsonConverter());
             _jsonOptions.Converters.Add(new BucketCancelResponseJsonConverter());
@@ -175,9 +178,14 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new EligibleVMJsonConverter());
             _jsonOptions.Converters.Add(new EligibleVMsResponseJsonConverter());
             _jsonOptions.Converters.Add(new EmailHistoryJsonConverter());
+            _jsonOptions.Converters.Add(new EmailMessageDetailJsonConverter());
+            _jsonOptions.Converters.Add(new EmailMessageEventJsonConverter());
             _jsonOptions.Converters.Add(new EmailMessageListJsonConverter());
+            _jsonOptions.Converters.Add(new EmailMessageStatusEnumJsonConverter());
+            _jsonOptions.Converters.Add(new EmailMessageStatusEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new EmailMessageSummaryJsonConverter());
             _jsonOptions.Converters.Add(new EmailReputationJsonConverter());
+            _jsonOptions.Converters.Add(new EmailSendFailureJsonConverter());
             _jsonOptions.Converters.Add(new EmailSendResponseJsonConverter());
             _jsonOptions.Converters.Add(new EmailSendResponseStatusEnumJsonConverter());
             _jsonOptions.Converters.Add(new EmailSendResponseStatusEnumNullableJsonConverter());
@@ -188,6 +196,9 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new EncryptionReasonCodeEnumJsonConverter());
             _jsonOptions.Converters.Add(new EncryptionReasonCodeEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new ExpiringDomainJsonConverter());
+            _jsonOptions.Converters.Add(new ExternalDomainJsonConverter());
+            _jsonOptions.Converters.Add(new ExternalDomainStatusEnumJsonConverter());
+            _jsonOptions.Converters.Add(new ExternalDomainStatusEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new FeatureUpgradeRequestJsonConverter());
             _jsonOptions.Converters.Add(new FeatureUpgradeResponseJsonConverter());
             _jsonOptions.Converters.Add(new FeaturesEnumJsonConverter());
@@ -298,8 +309,6 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new HostingUsageJsonConverter());
             _jsonOptions.Converters.Add(new HostingUsageMetricJsonConverter());
             _jsonOptions.Converters.Add(new InboundRouteJsonConverter());
-            _jsonOptions.Converters.Add(new InboundRouteCreateRequestJsonConverter());
-            _jsonOptions.Converters.Add(new InboundRouteWriteResponseJsonConverter());
             _jsonOptions.Converters.Add(new InvoiceDetailJsonConverter());
             _jsonOptions.Converters.Add(new InvoiceListJsonConverter());
             _jsonOptions.Converters.Add(new InvoiceLocalAmountsJsonConverter());
@@ -430,7 +439,6 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new PatchedGatewayRouteWriteRequestJsonConverter());
             _jsonOptions.Converters.Add(new PatchedGatewayUpdateRequestJsonConverter());
             _jsonOptions.Converters.Add(new PatchedHTTPRouteRequestJsonConverter());
-            _jsonOptions.Converters.Add(new PatchedInboundRouteCreateRequestJsonConverter());
             _jsonOptions.Converters.Add(new PatchedK8sPortForwardRequestJsonConverter());
             _jsonOptions.Converters.Add(new PatchedLBFirewallRuleRequestJsonConverter());
             _jsonOptions.Converters.Add(new PatchedPrivateNetworkUpdateRequestJsonConverter());
@@ -478,6 +486,8 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new RefusalEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new ReinstallRequestJsonConverter());
             _jsonOptions.Converters.Add(new ReinstallResponseJsonConverter());
+            _jsonOptions.Converters.Add(new RemoveExternalDomainRequestJsonConverter());
+            _jsonOptions.Converters.Add(new RemoveExternalDomainResponseJsonConverter());
             _jsonOptions.Converters.Add(new RemoveServerResponseJsonConverter());
             _jsonOptions.Converters.Add(new RenewDomainRequestJsonConverter());
             _jsonOptions.Converters.Add(new RenewDomainResponseJsonConverter());
@@ -512,6 +522,9 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new SendingDomainJsonConverter());
             _jsonOptions.Converters.Add(new SendingDomainStatusEnumJsonConverter());
             _jsonOptions.Converters.Add(new SendingDomainStatusEnumNullableJsonConverter());
+            _jsonOptions.Converters.Add(new SentMessageJsonConverter());
+            _jsonOptions.Converters.Add(new SentMessageStatusEnumJsonConverter());
+            _jsonOptions.Converters.Add(new SentMessageStatusEnumNullableJsonConverter());
             _jsonOptions.Converters.Add(new ServerJsonConverter());
             _jsonOptions.Converters.Add(new ServerAddRequestJsonConverter());
             _jsonOptions.Converters.Add(new ServerAddResponseJsonConverter());
@@ -600,7 +613,6 @@ namespace PidginHost.Sdk.Client
             _jsonOptions.Converters.Add(new ToggleAutoPaymentResponseJsonConverter());
             _jsonOptions.Converters.Add(new ToggleCloudVMAccessRequestJsonConverter());
             _jsonOptions.Converters.Add(new ToggleCloudVMAccessResponseJsonConverter());
-            _jsonOptions.Converters.Add(new ToggleInboundRequestJsonConverter());
             _jsonOptions.Converters.Add(new TransferRoDomainRequestJsonConverter());
             _jsonOptions.Converters.Add(new TransferRoDomainResponseJsonConverter());
             _jsonOptions.Converters.Add(new UDPRouteJsonConverter());

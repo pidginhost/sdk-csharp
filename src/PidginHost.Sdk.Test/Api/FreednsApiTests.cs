@@ -64,6 +64,18 @@ namespace PidginHost.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test FreednsDnsAddDomainCreate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task FreednsDnsAddDomainCreateAsyncTest()
+        {
+            AddExternalDomainRequest addExternalDomainRequest = default!;
+            var response = await _instance.FreednsDnsAddDomainCreateAsync(addExternalDomainRequest);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.ExternalDomain>(model);
+        }
+
+        /// <summary>
         /// Test FreednsDnsAddRecordCreate
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -104,6 +116,17 @@ namespace PidginHost.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test FreednsDnsExternalDomainsList
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task FreednsDnsExternalDomainsListAsyncTest()
+        {
+            var response = await _instance.FreednsDnsExternalDomainsListAsync();
+            var model = response.Ok();
+            Assert.IsType<List<ExternalDomain>>(model);
+        }
+
+        /// <summary>
         /// Test FreednsDnsList
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -125,6 +148,18 @@ namespace PidginHost.Sdk.Test.Api
             var response = await _instance.FreednsDnsRecordsListAsync(domain, source);
             var model = response.Ok();
             Assert.IsType<List<DNSRecord>>(model);
+        }
+
+        /// <summary>
+        /// Test FreednsDnsRemoveDomainCreate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task FreednsDnsRemoveDomainCreateAsyncTest()
+        {
+            RemoveExternalDomainRequest removeExternalDomainRequest = default!;
+            var response = await _instance.FreednsDnsRemoveDomainCreateAsync(removeExternalDomainRequest);
+            var model = response.Ok();
+            Assert.IsType<PidginHost.Sdk.Model.RemoveExternalDomainResponse>(model);
         }
     }
 }

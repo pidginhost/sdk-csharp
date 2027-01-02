@@ -91,15 +91,6 @@ namespace PidginHost.Sdk.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'CreatedAt'
-        /// </summary>
-        [Fact]
-        public void CreatedAtTest()
-        {
-            // TODO unit test for the property 'CreatedAt'
-        }
-
-        /// <summary>
         /// Test the property 'WebhookUrl'
         /// </summary>
         [Fact]
@@ -124,6 +115,15 @@ namespace PidginHost.Sdk.Test.Model
         public void ActiveTest()
         {
             // TODO unit test for the property 'Active'
+        }
+
+        /// <summary>
+        /// Test the property 'CreatedAt'
+        /// </summary>
+        [Fact]
+        public void CreatedAtTest()
+        {
+            // TODO unit test for the property 'CreatedAt'
         }
     }
 }

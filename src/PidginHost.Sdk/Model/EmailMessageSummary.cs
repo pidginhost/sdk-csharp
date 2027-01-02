@@ -35,18 +35,28 @@ namespace PidginHost.Sdk.Model
         /// Initializes a new instance of the <see cref="EmailMessageSummary" /> class.
         /// </summary>
         /// <param name="messageId">messageId</param>
+        /// <param name="recipient">recipient</param>
         /// <param name="status">status</param>
+        /// <param name="reason">Why the message is delayed or was not delivered. Empty otherwise.</param>
         /// <param name="lastEventAt">lastEventAt</param>
         [JsonConstructor]
-        public EmailMessageSummary(string messageId, string status, string lastEventAt)
+        public EmailMessageSummary(string messageId, string recipient, EmailMessageStatusEnum status, string reason, string lastEventAt)
         {
             MessageId = messageId;
+            Recipient = recipient;
             Status = status;
+            Reason = reason;
             LastEventAt = lastEventAt;
             OnCreated();
         }
 
         partial void OnCreated();
+
+        /// <summary>
+        /// Gets or Sets Status
+        /// </summary>
+        [JsonPropertyName("status")]
+        public EmailMessageStatusEnum Status { get; set; }
 
         /// <summary>
         /// Gets or Sets MessageId
@@ -55,10 +65,17 @@ namespace PidginHost.Sdk.Model
         public string MessageId { get; set; }
 
         /// <summary>
-        /// Gets or Sets Status
+        /// Gets or Sets Recipient
         /// </summary>
-        [JsonPropertyName("status")]
-        public string Status { get; set; }
+        [JsonPropertyName("recipient")]
+        public string Recipient { get; set; }
+
+        /// <summary>
+        /// Why the message is delayed or was not delivered. Empty otherwise.
+        /// </summary>
+        /// <value>Why the message is delayed or was not delivered. Empty otherwise.</value>
+        [JsonPropertyName("reason")]
+        public string Reason { get; set; }
 
         /// <summary>
         /// Gets or Sets LastEventAt
@@ -75,7 +92,9 @@ namespace PidginHost.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class EmailMessageSummary {\n");
             sb.Append("  MessageId: ").Append(MessageId).Append("\n");
+            sb.Append("  Recipient: ").Append(Recipient).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  Reason: ").Append(Reason).Append("\n");
             sb.Append("  LastEventAt: ").Append(LastEventAt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -125,7 +144,9 @@ namespace PidginHost.Sdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string?> messageId = default;
-            Option<string?> status = default;
+            Option<string?> recipient = default;
+            Option<EmailMessageStatusEnum?> status = default;
+            Option<string?> reason = default;
             Option<string?> lastEventAt = default;
 
             while (utf8JsonReader.Read())
@@ -146,8 +167,14 @@ namespace PidginHost.Sdk.Model
                         case "message_id":
                             messageId = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "recipient":
+                            recipient = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "status":
-                            status = new Option<string?>(utf8JsonReader.GetString()!);
+                            status = new Option<EmailMessageStatusEnum?>(JsonSerializer.Deserialize<EmailMessageStatusEnum?>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "reason":
+                            reason = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "last_event_at":
                             lastEventAt = new Option<string?>(utf8JsonReader.GetString()!);
@@ -161,8 +188,14 @@ namespace PidginHost.Sdk.Model
             if (!messageId.IsSet)
                 throw new JsonException("Property is required for class EmailMessageSummary: message_id.");
 
+            if (!recipient.IsSet)
+                throw new JsonException("Property is required for class EmailMessageSummary: recipient.");
+
             if (!status.IsSet)
                 throw new JsonException("Property is required for class EmailMessageSummary: status.");
+
+            if (!reason.IsSet)
+                throw new JsonException("Property is required for class EmailMessageSummary: reason.");
 
             if (!lastEventAt.IsSet)
                 throw new JsonException("Property is required for class EmailMessageSummary: last_event_at.");
@@ -170,13 +203,19 @@ namespace PidginHost.Sdk.Model
             if (messageId.IsSet && messageId.Value == null)
                 throw new JsonException("Property is not nullable for class EmailMessageSummary: message_id.");
 
+            if (recipient.IsSet && recipient.Value == null)
+                throw new JsonException("Property is not nullable for class EmailMessageSummary: recipient.");
+
             if (status.IsSet && status.Value == null)
                 throw new JsonException("Property is not nullable for class EmailMessageSummary: status.");
+
+            if (reason.IsSet && reason.Value == null)
+                throw new JsonException("Property is not nullable for class EmailMessageSummary: reason.");
 
             if (lastEventAt.IsSet && lastEventAt.Value == null)
                 throw new JsonException("Property is not nullable for class EmailMessageSummary: last_event_at.");
 
-            return new EmailMessageSummary(messageId.Value!, status.Value!, lastEventAt.Value!);
+            return new EmailMessageSummary(messageId.Value!, recipient.Value!, status.Value!.Value!, reason.Value!, lastEventAt.Value!);
         }
 
         /// <summary>
@@ -203,7 +242,12 @@ namespace PidginHost.Sdk.Model
         {
             writer.WriteString("message_id", emailMessageSummary.MessageId);
 
-            writer.WriteString("status", emailMessageSummary.Status);
+            writer.WriteString("recipient", emailMessageSummary.Recipient);
+
+            var statusRawValue = EmailMessageStatusEnumValueConverter.ToJsonValue(emailMessageSummary.Status);
+            writer.WriteString("status", statusRawValue);
+
+            writer.WriteString("reason", emailMessageSummary.Reason);
 
             writer.WriteString("last_event_at", emailMessageSummary.LastEventAt);
         }

@@ -38,21 +38,21 @@ namespace PidginHost.Sdk.Model
         /// <param name="domain">domain</param>
         /// <param name="pattern">pattern</param>
         /// <param name="mode">mode</param>
-        /// <param name="createdAt">createdAt</param>
         /// <param name="webhookUrl">webhookUrl</param>
         /// <param name="forwardTo">forwardTo</param>
         /// <param name="active">active</param>
+        /// <param name="createdAt">createdAt</param>
         [JsonConstructor]
-        public InboundRoute(int id, int domain, string pattern, ModeEnum mode, string createdAt, Option<string?> webhookUrl = default, Option<string?> forwardTo = default, Option<bool?> active = default)
+        internal InboundRoute(int id, int domain, string pattern, ModeEnum mode, string webhookUrl, string forwardTo, bool active, string createdAt)
         {
             Id = id;
             Domain = domain;
             Pattern = pattern;
             Mode = mode;
+            WebhookUrl = webhookUrl;
+            ForwardTo = forwardTo;
+            Active = active;
             CreatedAt = createdAt;
-            WebhookUrlOption = webhookUrl;
-            ForwardToOption = forwardTo;
-            ActiveOption = active;
             OnCreated();
         }
 
@@ -62,7 +62,7 @@ namespace PidginHost.Sdk.Model
         /// Gets or Sets Mode
         /// </summary>
         [JsonPropertyName("mode")]
-        public ModeEnum Mode { get; set; }
+        public ModeEnum Mode { get; }
 
         /// <summary>
         /// Gets or Sets Id
@@ -80,52 +80,31 @@ namespace PidginHost.Sdk.Model
         /// Gets or Sets Pattern
         /// </summary>
         [JsonPropertyName("pattern")]
-        public string Pattern { get; set; }
+        public string Pattern { get; }
+
+        /// <summary>
+        /// Gets or Sets WebhookUrl
+        /// </summary>
+        [JsonPropertyName("webhook_url")]
+        public string WebhookUrl { get; }
+
+        /// <summary>
+        /// Gets or Sets ForwardTo
+        /// </summary>
+        [JsonPropertyName("forward_to")]
+        public string ForwardTo { get; }
+
+        /// <summary>
+        /// Gets or Sets Active
+        /// </summary>
+        [JsonPropertyName("active")]
+        public bool Active { get; }
 
         /// <summary>
         /// Gets or Sets CreatedAt
         /// </summary>
         [JsonPropertyName("created_at")]
         public string CreatedAt { get; }
-
-        /// <summary>
-        /// Used to track the state of WebhookUrl
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<string?> WebhookUrlOption { get; private set; }
-
-        /// <summary>
-        /// Gets or Sets WebhookUrl
-        /// </summary>
-        [JsonPropertyName("webhook_url")]
-        public string? WebhookUrl { get { return this.WebhookUrlOption.Value; } set { this.WebhookUrlOption = new(value); } }
-
-        /// <summary>
-        /// Used to track the state of ForwardTo
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<string?> ForwardToOption { get; private set; }
-
-        /// <summary>
-        /// Gets or Sets ForwardTo
-        /// </summary>
-        [JsonPropertyName("forward_to")]
-        public string? ForwardTo { get { return this.ForwardToOption.Value; } set { this.ForwardToOption = new(value); } }
-
-        /// <summary>
-        /// Used to track the state of Active
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<bool?> ActiveOption { get; private set; }
-
-        /// <summary>
-        /// Gets or Sets Active
-        /// </summary>
-        [JsonPropertyName("active")]
-        public bool? Active { get { return this.ActiveOption.Value; } set { this.ActiveOption = new(value); } }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -139,10 +118,10 @@ namespace PidginHost.Sdk.Model
             sb.Append("  Domain: ").Append(Domain).Append("\n");
             sb.Append("  Pattern: ").Append(Pattern).Append("\n");
             sb.Append("  Mode: ").Append(Mode).Append("\n");
-            sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  WebhookUrl: ").Append(WebhookUrl).Append("\n");
             sb.Append("  ForwardTo: ").Append(ForwardTo).Append("\n");
             sb.Append("  Active: ").Append(Active).Append("\n");
+            sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -154,24 +133,6 @@ namespace PidginHost.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Pattern (string) maxLength
-            if (this.Pattern != null && this.Pattern.Length > 128)
-            {
-                yield return new ValidationResult("Invalid value for Pattern, length must be less than 128.", new [] { "Pattern" });
-            }
-
-            // WebhookUrl (string) maxLength
-            if (this.WebhookUrl != null && this.WebhookUrl.Length > 200)
-            {
-                yield return new ValidationResult("Invalid value for WebhookUrl, length must be less than 200.", new [] { "WebhookUrl" });
-            }
-
-            // ForwardTo (string) maxLength
-            if (this.ForwardTo != null && this.ForwardTo.Length > 254)
-            {
-                yield return new ValidationResult("Invalid value for ForwardTo, length must be less than 254.", new [] { "ForwardTo" });
-            }
-
             yield break;
         }
     }
@@ -212,10 +173,10 @@ namespace PidginHost.Sdk.Model
             Option<int?> domain = default;
             Option<string?> pattern = default;
             Option<ModeEnum?> mode = default;
-            Option<string?> createdAt = default;
             Option<string?> webhookUrl = default;
             Option<string?> forwardTo = default;
             Option<bool?> active = default;
+            Option<string?> createdAt = default;
 
             while (utf8JsonReader.Read())
             {
@@ -244,9 +205,6 @@ namespace PidginHost.Sdk.Model
                         case "mode":
                             mode = new Option<ModeEnum?>(JsonSerializer.Deserialize<ModeEnum?>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
-                        case "created_at":
-                            createdAt = new Option<string?>(utf8JsonReader.GetString()!);
-                            break;
                         case "webhook_url":
                             webhookUrl = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -255,6 +213,9 @@ namespace PidginHost.Sdk.Model
                             break;
                         case "active":
                             active = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "created_at":
+                            createdAt = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         default:
                             break;
@@ -274,6 +235,15 @@ namespace PidginHost.Sdk.Model
             if (!mode.IsSet)
                 throw new JsonException("Property is required for class InboundRoute: mode.");
 
+            if (!webhookUrl.IsSet)
+                throw new JsonException("Property is required for class InboundRoute: webhook_url.");
+
+            if (!forwardTo.IsSet)
+                throw new JsonException("Property is required for class InboundRoute: forward_to.");
+
+            if (!active.IsSet)
+                throw new JsonException("Property is required for class InboundRoute: active.");
+
             if (!createdAt.IsSet)
                 throw new JsonException("Property is required for class InboundRoute: created_at.");
 
@@ -289,9 +259,6 @@ namespace PidginHost.Sdk.Model
             if (mode.IsSet && mode.Value == null)
                 throw new JsonException("Property is not nullable for class InboundRoute: mode.");
 
-            if (createdAt.IsSet && createdAt.Value == null)
-                throw new JsonException("Property is not nullable for class InboundRoute: created_at.");
-
             if (webhookUrl.IsSet && webhookUrl.Value == null)
                 throw new JsonException("Property is not nullable for class InboundRoute: webhook_url.");
 
@@ -301,7 +268,10 @@ namespace PidginHost.Sdk.Model
             if (active.IsSet && active.Value == null)
                 throw new JsonException("Property is not nullable for class InboundRoute: active.");
 
-            return new InboundRoute(id.Value!.Value!, domain.Value!.Value!, pattern.Value!, mode.Value!.Value!, createdAt.Value!, webhookUrl, forwardTo, active);
+            if (createdAt.IsSet && createdAt.Value == null)
+                throw new JsonException("Property is not nullable for class InboundRoute: created_at.");
+
+            return new InboundRoute(id.Value!.Value!, domain.Value!.Value!, pattern.Value!, mode.Value!.Value!, webhookUrl.Value!, forwardTo.Value!, active.Value!.Value!, createdAt.Value!);
         }
 
         /// <summary>
@@ -326,15 +296,6 @@ namespace PidginHost.Sdk.Model
         /// <param name="jsonSerializerOptions"></param>
         public void WriteProperties(Utf8JsonWriter writer, InboundRoute inboundRoute, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (inboundRoute.WebhookUrlOption.IsSet && inboundRoute.WebhookUrl == null)
-                throw new JsonException("Cannot write null property InboundRoute.WebhookUrl to non-nullable JSON property 'webhook_url'.");
-
-            if (inboundRoute.ForwardToOption.IsSet && inboundRoute.ForwardTo == null)
-                throw new JsonException("Cannot write null property InboundRoute.ForwardTo to non-nullable JSON property 'forward_to'.");
-
-            if (inboundRoute.ActiveOption.IsSet && inboundRoute.Active == null)
-                throw new JsonException("Cannot write null property InboundRoute.Active to non-nullable JSON property 'active'.");
-
             writer.WriteNumber("id", inboundRoute.Id);
 
             writer.WriteNumber("domain", inboundRoute.Domain);
@@ -344,16 +305,13 @@ namespace PidginHost.Sdk.Model
             var modeRawValue = ModeEnumValueConverter.ToJsonValue(inboundRoute.Mode);
             writer.WriteString("mode", modeRawValue);
 
+            writer.WriteString("webhook_url", inboundRoute.WebhookUrl);
+
+            writer.WriteString("forward_to", inboundRoute.ForwardTo);
+
+            writer.WriteBoolean("active", inboundRoute.Active);
+
             writer.WriteString("created_at", inboundRoute.CreatedAt);
-
-            if (inboundRoute.WebhookUrlOption.IsSet)
-                writer.WriteString("webhook_url", inboundRoute.WebhookUrl);
-
-            if (inboundRoute.ForwardToOption.IsSet)
-                writer.WriteString("forward_to", inboundRoute.ForwardTo);
-
-            if (inboundRoute.ActiveOption.IsSet)
-                writer.WriteBoolean("active", inboundRoute.ActiveOption.Value!.Value);
         }
     }
 }

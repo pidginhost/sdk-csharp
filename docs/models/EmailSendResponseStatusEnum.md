@@ -1,5 +1,5 @@
 # PidginHost.Sdk.Model.EmailSendResponseStatusEnum
-* `queued` - queued
+* `queued` - queued * `partial` - partial
 
 ## Properties
 

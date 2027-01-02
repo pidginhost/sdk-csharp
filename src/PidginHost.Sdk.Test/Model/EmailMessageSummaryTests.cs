@@ -64,12 +64,30 @@ namespace PidginHost.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Recipient'
+        /// </summary>
+        [Fact]
+        public void RecipientTest()
+        {
+            // TODO unit test for the property 'Recipient'
+        }
+
+        /// <summary>
         /// Test the property 'Status'
         /// </summary>
         [Fact]
         public void StatusTest()
         {
             // TODO unit test for the property 'Status'
+        }
+
+        /// <summary>
+        /// Test the property 'Reason'
+        /// </summary>
+        [Fact]
+        public void ReasonTest()
+        {
+            // TODO unit test for the property 'Reason'
         }
 
         /// <summary>

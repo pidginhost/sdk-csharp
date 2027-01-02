@@ -9,17 +9,13 @@ All URIs are relative to *https://www.pidginhost.com*
 | [**EmailApiCredentialsList**](EmailApi.md#emailapicredentialslist) | **GET** /api/email/api_credentials/ |  |
 | [**EmailApiCredentialsRetrieve**](EmailApi.md#emailapicredentialsretrieve) | **GET** /api/email/api_credentials/{id}/ |  |
 | [**EmailDomainsCreate**](EmailApi.md#emaildomainscreate) | **POST** /api/email/domains/ |  |
-| [**EmailDomainsInboundRoutesCreate**](EmailApi.md#emaildomainsinboundroutescreate) | **POST** /api/email/domains/{domain_pk}/inbound_routes/ |  |
+| [**EmailDomainsDestroy**](EmailApi.md#emaildomainsdestroy) | **DELETE** /api/email/domains/{id}/ |  |
 | [**EmailDomainsInboundRoutesList**](EmailApi.md#emaildomainsinboundrouteslist) | **GET** /api/email/domains/{domain_pk}/inbound_routes/ |  |
 | [**EmailDomainsList**](EmailApi.md#emaildomainslist) | **GET** /api/email/domains/ |  |
 | [**EmailDomainsRetrieve**](EmailApi.md#emaildomainsretrieve) | **GET** /api/email/domains/{id}/ |  |
 | [**EmailDomainsRotateDkimCreate**](EmailApi.md#emaildomainsrotatedkimcreate) | **POST** /api/email/domains/{id}/rotate_dkim/ |  |
-| [**EmailDomainsToggleInboundCreate**](EmailApi.md#emaildomainstoggleinboundcreate) | **POST** /api/email/domains/{id}/toggle_inbound/ |  |
 | [**EmailDomainsVerifyCreate**](EmailApi.md#emaildomainsverifycreate) | **POST** /api/email/domains/{id}/verify/ |  |
-| [**EmailInboundRoutesCreate**](EmailApi.md#emailinboundroutescreate) | **POST** /api/email/inbound_routes/ |  |
-| [**EmailInboundRoutesDestroy**](EmailApi.md#emailinboundroutesdestroy) | **DELETE** /api/email/inbound_routes/{id}/ |  |
 | [**EmailInboundRoutesList**](EmailApi.md#emailinboundrouteslist) | **GET** /api/email/inbound_routes/ |  |
-| [**EmailInboundRoutesPartialUpdate**](EmailApi.md#emailinboundroutespartialupdate) | **PATCH** /api/email/inbound_routes/{id}/ |  |
 | [**EmailInboundRoutesRetrieve**](EmailApi.md#emailinboundroutesretrieve) | **GET** /api/email/inbound_routes/{id}/ |  |
 | [**EmailMessagesRetrieve**](EmailApi.md#emailmessagesretrieve) | **GET** /api/email/messages/{message_id}/ |  |
 | [**EmailSandboxAddressesCreate**](EmailApi.md#emailsandboxaddressescreate) | **POST** /api/email/sandbox_addresses/ |  |
@@ -32,8 +28,6 @@ All URIs are relative to *https://www.pidginhost.com*
 | [**EmailServicesCancelCreate**](EmailApi.md#emailservicescancelcreate) | **POST** /api/email/services/{id}/cancel/ |  |
 | [**EmailServicesChangeTierPartialUpdate**](EmailApi.md#emailserviceschangetierpartialupdate) | **PATCH** /api/email/services/{id}/change_tier/ |  |
 | [**EmailServicesCreate**](EmailApi.md#emailservicescreate) | **POST** /api/email/services/ |  |
-| [**EmailServicesDedicatedIpCreate**](EmailApi.md#emailservicesdedicatedipcreate) | **POST** /api/email/services/{id}/dedicated_ip/ |  |
-| [**EmailServicesDedicatedIpDestroy**](EmailApi.md#emailservicesdedicatedipdestroy) | **DELETE** /api/email/services/{id}/dedicated_ip/ |  |
 | [**EmailServicesDomainsCreate**](EmailApi.md#emailservicesdomainscreate) | **POST** /api/email/services/{service_pk}/domains/ |  |
 | [**EmailServicesDomainsList**](EmailApi.md#emailservicesdomainslist) | **GET** /api/email/services/{service_pk}/domains/ |  |
 | [**EmailServicesList**](EmailApi.md#emailserviceslist) | **GET** /api/email/services/ |  |
@@ -236,9 +230,9 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-<a id="emaildomainsinboundroutescreate"></a>
-# **EmailDomainsInboundRoutesCreate**
-> InboundRouteWriteResponse EmailDomainsInboundRoutesCreate (int domainPk, InboundRouteCreateRequest inboundRouteCreateRequest)
+<a id="emaildomainsdestroy"></a>
+# **EmailDomainsDestroy**
+> void EmailDomainsDestroy (int id)
 
 
 
@@ -249,12 +243,11 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **domainPk** | **int** |  |  |
-| **inboundRouteCreateRequest** | [**InboundRouteCreateRequest**](InboundRouteCreateRequest.md) |  |  |
+| **id** | **int** | A unique integer value identifying this sending domain. |  |
 
 ### Return type
 
-[**InboundRouteWriteResponse**](InboundRouteWriteResponse.md)
+void (empty response body)
 
 ### Authorization
 
@@ -262,14 +255,14 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 
 ### HTTP request headers
 
- - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** |  |  -  |
+| **204** | No response body |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -279,7 +272,7 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 
 
 
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
 
 ### Parameters
@@ -388,7 +381,7 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 
 
 
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+Create a new DKIM key. The old one signs mail until the new DNS record is verified.  With manual DNS, publish the returned `dkim_record` under the new `dkim_selector`, then call verify. Keep the record of `dkim_previous_selector` until `dkim_previous_retire_at`.
 
 
 ### Parameters
@@ -408,43 +401,6 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
-<a id="emaildomainstoggleinboundcreate"></a>
-# **EmailDomainsToggleInboundCreate**
-> SendingDomain EmailDomainsToggleInboundCreate (int id, ToggleInboundRequest toggleInboundRequest = null)
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **id** | **int** | A unique integer value identifying this sending domain. |  |
-| **toggleInboundRequest** | [**ToggleInboundRequest**](ToggleInboundRequest.md) |  | [optional]  |
-
-### Return type
-
-[**SendingDomain**](SendingDomain.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -491,85 +447,13 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-<a id="emailinboundroutescreate"></a>
-# **EmailInboundRoutesCreate**
-> InboundRouteWriteResponse EmailInboundRoutesCreate (InboundRouteCreateRequest inboundRouteCreateRequest)
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **inboundRouteCreateRequest** | [**InboundRouteCreateRequest**](InboundRouteCreateRequest.md) |  |  |
-
-### Return type
-
-[**InboundRouteWriteResponse**](InboundRouteWriteResponse.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **201** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
-<a id="emailinboundroutesdestroy"></a>
-# **EmailInboundRoutesDestroy**
-> void EmailInboundRoutesDestroy (int id)
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **id** | **int** | A unique integer value identifying this inbound route. |  |
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: Not defined
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **204** | No response body |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
 <a id="emailinboundrouteslist"></a>
 # **EmailInboundRoutesList**
 > PaginatedInboundRouteList EmailInboundRoutesList (int page = null)
 
 
 
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
 
 ### Parameters
@@ -599,50 +483,13 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-<a id="emailinboundroutespartialupdate"></a>
-# **EmailInboundRoutesPartialUpdate**
-> InboundRouteWriteResponse EmailInboundRoutesPartialUpdate (int id, PatchedInboundRouteCreateRequest patchedInboundRouteCreateRequest = null)
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **id** | **int** | A unique integer value identifying this inbound route. |  |
-| **patchedInboundRouteCreateRequest** | [**PatchedInboundRouteCreateRequest**](PatchedInboundRouteCreateRequest.md) |  | [optional]  |
-
-### Return type
-
-[**InboundRouteWriteResponse**](InboundRouteWriteResponse.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
 <a id="emailinboundroutesretrieve"></a>
 # **EmailInboundRoutesRetrieve**
 > InboundRoute EmailInboundRoutesRetrieve (int id)
 
 
 
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
 
 ### Parameters
@@ -674,11 +521,11 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 
 <a id="emailmessagesretrieve"></a>
 # **EmailMessagesRetrieve**
-> Dictionary&lt;string, Object&gt; EmailMessagesRetrieve (string messageId)
+> EmailMessageDetail EmailMessagesRetrieve (string messageId)
 
 
 
-Look up a single message via Postal v3 legacy API using the server's own token.
+Show what happened to one message.
 
 
 ### Parameters
@@ -689,7 +536,7 @@ Look up a single message via Postal v3 legacy API using the server's own token.
 
 ### Return type
 
-**Dictionary<string, Object>**
+[**EmailMessageDetail**](EmailMessageDetail.md)
 
 ### Authorization
 
@@ -883,6 +730,7 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** |  |  -  |
+| **503** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -1069,78 +917,6 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-<a id="emailservicesdedicatedipcreate"></a>
-# **EmailServicesDedicatedIpCreate**
-> EmailService EmailServicesDedicatedIpCreate (int id)
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **id** | **int** | A unique integer value identifying this email service. |  |
-
-### Return type
-
-[**EmailService**](EmailService.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
-<a id="emailservicesdedicatedipdestroy"></a>
-# **EmailServicesDedicatedIpDestroy**
-> EmailService EmailServicesDedicatedIpDestroy (int id)
-
-
-
-Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **id** | **int** | A unique integer value identifying this email service. |  |
-
-### Return type
-
-[**EmailService**](EmailService.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** |  |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
 <a id="emailservicesdomainscreate"></a>
 # **EmailServicesDomainsCreate**
 > SendingDomain EmailServicesDomainsCreate (int servicePk, DomainAddRequest domainAddRequest)
@@ -1253,11 +1029,11 @@ Intersect the beta gate and IAM with the configured API permissions.  Keeping th
 
 <a id="emailservicesmessagesretrieve"></a>
 # **EmailServicesMessagesRetrieve**
-> EmailMessageList EmailServicesMessagesRetrieve (int servicePk, int page = null, int perPage = null)
+> EmailMessageList EmailServicesMessagesRetrieve (int servicePk, int page = null, int perPage = null, string recipient = null)
 
 
 
-List recently observed messages for a customer's email service.  Postal v3 legacy API exposes per-message lookups only; phclient builds the list locally from webhook events. Each message_id is deduped, keeping the most recent event_type as the message status.
+List the messages an email service sent in the last 90 days, one row per recipient.
 
 
 ### Parameters
@@ -1267,6 +1043,7 @@ List recently observed messages for a customer's email service.  Postal v3 legac
 | **servicePk** | **int** |  |  |
 | **page** | **int** | Page number, starting at 1. | [optional]  |
 | **perPage** | **int** | Page size, capped at 200; defaults to 50. | [optional]  |
+| **recipient** | **string** | Show only recipients whose address contains this text. | [optional]  |
 
 ### Return type
 

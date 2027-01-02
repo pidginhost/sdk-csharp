@@ -27,15 +27,20 @@ using PidginHost.Sdk.Client;
 namespace PidginHost.Sdk.Model
 {
     /// <summary>
-    /// * &#x60;queued&#x60; - queued
+    /// * &#x60;queued&#x60; - queued * &#x60;partial&#x60; - partial
     /// </summary>
-    /// <value>* &#x60;queued&#x60; - queued</value>
+    /// <value>* &#x60;queued&#x60; - queued * &#x60;partial&#x60; - partial</value>
     public enum EmailSendResponseStatusEnum
     {
         /// <summary>
         /// Enum Queued for value: queued
         /// </summary>
-        Queued = 1
+        Queued = 1,
+
+        /// <summary>
+        /// Enum Partial for value: partial
+        /// </summary>
+        Partial = 2
     }
 
     /// <summary>
@@ -53,6 +58,9 @@ namespace PidginHost.Sdk.Model
             if (value.Equals("queued"))
                 return EmailSendResponseStatusEnum.Queued;
 
+            if (value.Equals("partial"))
+                return EmailSendResponseStatusEnum.Partial;
+
             throw new NotImplementedException($"Could not convert value to type EmailSendResponseStatusEnum: '{value}'");
         }
 
@@ -65,6 +73,9 @@ namespace PidginHost.Sdk.Model
         {
             if (value.Equals("queued"))
                 return EmailSendResponseStatusEnum.Queued;
+
+            if (value.Equals("partial"))
+                return EmailSendResponseStatusEnum.Partial;
 
             return null;
         }
@@ -79,6 +90,9 @@ namespace PidginHost.Sdk.Model
         {
             if (value == EmailSendResponseStatusEnum.Queued)
                 return "queued";
+
+            if (value == EmailSendResponseStatusEnum.Partial)
+                return "partial";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }

@@ -149,6 +149,18 @@ namespace PidginHost.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test CloudBucketsRetryProvisionCreate
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task CloudBucketsRetryProvisionCreateAsyncTest()
+        {
+            int id = default!;
+            var response = await _instance.CloudBucketsRetryProvisionCreateAsync(id);
+            var model = response.Accepted();
+            Assert.IsType<PidginHost.Sdk.Model.Bucket>(model);
+        }
+
+        /// <summary>
         /// Test CloudBucketsVisibilityCreate
         /// </summary>
         [Fact (Skip = "not implemented")]

@@ -70,12 +70,6 @@ namespace PidginHost.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Address (string) maxLength
-            if (this.Address != null && this.Address.Length > 254)
-            {
-                yield return new ValidationResult("Invalid value for Address, length must be less than 254.", new [] { "Address" });
-            }
-
             // Address (string) minLength
             if (this.Address != null && this.Address.Length < 1)
             {

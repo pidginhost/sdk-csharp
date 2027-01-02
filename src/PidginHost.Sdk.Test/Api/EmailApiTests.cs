@@ -110,16 +110,13 @@ namespace PidginHost.Sdk.Test.Api
         }
 
         /// <summary>
-        /// Test EmailDomainsInboundRoutesCreate
+        /// Test EmailDomainsDestroy
         /// </summary>
         [Fact (Skip = "not implemented")]
-        public async Task EmailDomainsInboundRoutesCreateAsyncTest()
+        public async Task EmailDomainsDestroyAsyncTest()
         {
-            int domainPk = default!;
-            InboundRouteCreateRequest inboundRouteCreateRequest = default!;
-            var response = await _instance.EmailDomainsInboundRoutesCreateAsync(domainPk, inboundRouteCreateRequest);
-            var model = response.Created();
-            Assert.IsType<PidginHost.Sdk.Model.InboundRouteWriteResponse>(model);
+            int id = default!;
+            await _instance.EmailDomainsDestroyAsync(id);
         }
 
         /// <summary>
@@ -172,19 +169,6 @@ namespace PidginHost.Sdk.Test.Api
         }
 
         /// <summary>
-        /// Test EmailDomainsToggleInboundCreate
-        /// </summary>
-        [Fact (Skip = "not implemented")]
-        public async Task EmailDomainsToggleInboundCreateAsyncTest()
-        {
-            int id = default!;
-            Client.Option<ToggleInboundRequest> toggleInboundRequest = default!;
-            var response = await _instance.EmailDomainsToggleInboundCreateAsync(id, toggleInboundRequest);
-            var model = response.Ok();
-            Assert.IsType<PidginHost.Sdk.Model.SendingDomain>(model);
-        }
-
-        /// <summary>
         /// Test EmailDomainsVerifyCreate
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -197,28 +181,6 @@ namespace PidginHost.Sdk.Test.Api
         }
 
         /// <summary>
-        /// Test EmailInboundRoutesCreate
-        /// </summary>
-        [Fact (Skip = "not implemented")]
-        public async Task EmailInboundRoutesCreateAsyncTest()
-        {
-            InboundRouteCreateRequest inboundRouteCreateRequest = default!;
-            var response = await _instance.EmailInboundRoutesCreateAsync(inboundRouteCreateRequest);
-            var model = response.Created();
-            Assert.IsType<PidginHost.Sdk.Model.InboundRouteWriteResponse>(model);
-        }
-
-        /// <summary>
-        /// Test EmailInboundRoutesDestroy
-        /// </summary>
-        [Fact (Skip = "not implemented")]
-        public async Task EmailInboundRoutesDestroyAsyncTest()
-        {
-            int id = default!;
-            await _instance.EmailInboundRoutesDestroyAsync(id);
-        }
-
-        /// <summary>
         /// Test EmailInboundRoutesList
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -228,19 +190,6 @@ namespace PidginHost.Sdk.Test.Api
             var response = await _instance.EmailInboundRoutesListAsync(page);
             var model = response.Ok();
             Assert.IsType<PidginHost.Sdk.Model.PaginatedInboundRouteList>(model);
-        }
-
-        /// <summary>
-        /// Test EmailInboundRoutesPartialUpdate
-        /// </summary>
-        [Fact (Skip = "not implemented")]
-        public async Task EmailInboundRoutesPartialUpdateAsyncTest()
-        {
-            int id = default!;
-            Client.Option<PatchedInboundRouteCreateRequest> patchedInboundRouteCreateRequest = default!;
-            var response = await _instance.EmailInboundRoutesPartialUpdateAsync(id, patchedInboundRouteCreateRequest);
-            var model = response.Ok();
-            Assert.IsType<PidginHost.Sdk.Model.InboundRouteWriteResponse>(model);
         }
 
         /// <summary>
@@ -264,7 +213,7 @@ namespace PidginHost.Sdk.Test.Api
             string messageId = default!;
             var response = await _instance.EmailMessagesRetrieveAsync(messageId);
             var model = response.Ok();
-            Assert.IsType<Dictionary<string, Object>>(model);
+            Assert.IsType<PidginHost.Sdk.Model.EmailMessageDetail>(model);
         }
 
         /// <summary>
@@ -389,30 +338,6 @@ namespace PidginHost.Sdk.Test.Api
         }
 
         /// <summary>
-        /// Test EmailServicesDedicatedIpCreate
-        /// </summary>
-        [Fact (Skip = "not implemented")]
-        public async Task EmailServicesDedicatedIpCreateAsyncTest()
-        {
-            int id = default!;
-            var response = await _instance.EmailServicesDedicatedIpCreateAsync(id);
-            var model = response.Ok();
-            Assert.IsType<PidginHost.Sdk.Model.EmailService>(model);
-        }
-
-        /// <summary>
-        /// Test EmailServicesDedicatedIpDestroy
-        /// </summary>
-        [Fact (Skip = "not implemented")]
-        public async Task EmailServicesDedicatedIpDestroyAsyncTest()
-        {
-            int id = default!;
-            var response = await _instance.EmailServicesDedicatedIpDestroyAsync(id);
-            var model = response.Ok();
-            Assert.IsType<PidginHost.Sdk.Model.EmailService>(model);
-        }
-
-        /// <summary>
         /// Test EmailServicesDomainsCreate
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -459,7 +384,8 @@ namespace PidginHost.Sdk.Test.Api
             int servicePk = default!;
             Client.Option<int> page = default!;
             Client.Option<int> perPage = default!;
-            var response = await _instance.EmailServicesMessagesRetrieveAsync(servicePk, page, perPage);
+            Client.Option<string> recipient = default!;
+            var response = await _instance.EmailServicesMessagesRetrieveAsync(servicePk, page, perPage, recipient);
             var model = response.Ok();
             Assert.IsType<PidginHost.Sdk.Model.EmailMessageList>(model);
         }

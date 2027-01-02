@@ -66,6 +66,29 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
+        /// Add a domain registered elsewhere. Set the returned nameservers at its registrar, or publish the TXT record first if the domain already has working DNS. We check every ten minutes and then create the zone. Repeat the call to read the same request again.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="addExternalDomainRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsAddDomainCreateApiResponse"/>&gt;</returns>
+        Task<IFreednsDnsAddDomainCreateApiResponse> FreednsDnsAddDomainCreateAsync(AddExternalDomainRequest addExternalDomainRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Add a domain registered elsewhere. Set the returned nameservers at its registrar, or publish the TXT record first if the domain already has working DNS. We check every ten minutes and then create the zone. Repeat the call to read the same request again.
+        /// </remarks>
+        /// <param name="addExternalDomainRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsAddDomainCreateApiResponse"/>?&gt;</returns>
+        Task<IFreednsDnsAddDomainCreateApiResponse?> FreednsDnsAddDomainCreateOrDefaultAsync(AddExternalDomainRequest addExternalDomainRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
         /// Add or edit a DNS record. To edit an existing record, include the &#39;line&#39; field with its line number. Required type-specific fields depend on &#39;type&#39;: A/AAAA → address; CNAME → cname; MX → preference, exchange; SRV → priority, weight, port, target; TXT → txtdata, unencoded; TYPE257 (CAA) → flag, tag, value.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
@@ -143,6 +166,27 @@ namespace PidginHost.Sdk.Api
         /// 
         /// </summary>
         /// <remarks>
+        /// List the domains registered elsewhere that you added, with the nameservers each one needs.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsExternalDomainsListApiResponse"/>&gt;</returns>
+        Task<IFreednsDnsExternalDomainsListApiResponse> FreednsDnsExternalDomainsListAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// List the domains registered elsewhere that you added, with the nameservers each one needs.
+        /// </remarks>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsExternalDomainsListApiResponse"/>?&gt;</returns>
+        Task<IFreednsDnsExternalDomainsListApiResponse?> FreednsDnsExternalDomainsListOrDefaultAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
         /// List all domains with active FreeDNS for the authenticated user.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
@@ -184,12 +228,47 @@ namespace PidginHost.Sdk.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsRecordsListApiResponse"/>?&gt;</returns>
         Task<IFreednsDnsRecordsListApiResponse?> FreednsDnsRecordsListOrDefaultAsync(string domain, string source, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Remove a domain you added, with its DNS zone, or cancel its request.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="removeExternalDomainRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsRemoveDomainCreateApiResponse"/>&gt;</returns>
+        Task<IFreednsDnsRemoveDomainCreateApiResponse> FreednsDnsRemoveDomainCreateAsync(RemoveExternalDomainRequest removeExternalDomainRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// Remove a domain you added, with its DNS zone, or cancel its request.
+        /// </remarks>
+        /// <param name="removeExternalDomainRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsRemoveDomainCreateApiResponse"/>?&gt;</returns>
+        Task<IFreednsDnsRemoveDomainCreateApiResponse?> FreednsDnsRemoveDomainCreateOrDefaultAsync(RemoveExternalDomainRequest removeExternalDomainRequest, System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>
     /// The <see cref="IFreednsDnsActivateCreateApiResponse"/>
     /// </summary>
     public interface IFreednsDnsActivateCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.ActivateFreeDNSResponse?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IFreednsDnsAddDomainCreateApiResponse"/>
+    /// </summary>
+    public interface IFreednsDnsAddDomainCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.ExternalDomain?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -241,6 +320,18 @@ namespace PidginHost.Sdk.Api
     }
 
     /// <summary>
+    /// The <see cref="IFreednsDnsExternalDomainsListApiResponse"/>
+    /// </summary>
+    public interface IFreednsDnsExternalDomainsListApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<List<ExternalDomain>?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IFreednsDnsListApiResponse"/>
     /// </summary>
     public interface IFreednsDnsListApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<List<FreeDNSDomain>?>
@@ -256,6 +347,18 @@ namespace PidginHost.Sdk.Api
     /// The <see cref="IFreednsDnsRecordsListApiResponse"/>
     /// </summary>
     public interface IFreednsDnsRecordsListApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<List<DNSRecord>?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IFreednsDnsRemoveDomainCreateApiResponse"/>
+    /// </summary>
+    public interface IFreednsDnsRemoveDomainCreateApiResponse : PidginHost.Sdk.Client.IApiResponse, IOk<PidginHost.Sdk.Model.RemoveExternalDomainResponse?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -287,6 +390,26 @@ namespace PidginHost.Sdk.Api
         internal void ExecuteOnErrorFreednsDnsActivateCreate(Exception exception)
         {
             OnErrorFreednsDnsActivateCreate?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnFreednsDnsAddDomainCreate;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorFreednsDnsAddDomainCreate;
+
+        internal void ExecuteOnFreednsDnsAddDomainCreate(FreednsApi.FreednsDnsAddDomainCreateApiResponse apiResponse)
+        {
+            OnFreednsDnsAddDomainCreate?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorFreednsDnsAddDomainCreate(Exception exception)
+        {
+            OnErrorFreednsDnsAddDomainCreate?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -352,6 +475,26 @@ namespace PidginHost.Sdk.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnFreednsDnsExternalDomainsList;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorFreednsDnsExternalDomainsList;
+
+        internal void ExecuteOnFreednsDnsExternalDomainsList(FreednsApi.FreednsDnsExternalDomainsListApiResponse apiResponse)
+        {
+            OnFreednsDnsExternalDomainsList?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorFreednsDnsExternalDomainsList(Exception exception)
+        {
+            OnErrorFreednsDnsExternalDomainsList?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs>? OnFreednsDnsList;
 
         /// <summary>
@@ -387,6 +530,26 @@ namespace PidginHost.Sdk.Api
         internal void ExecuteOnErrorFreednsDnsRecordsList(Exception exception)
         {
             OnErrorFreednsDnsRecordsList?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnFreednsDnsRemoveDomainCreate;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorFreednsDnsRemoveDomainCreate;
+
+        internal void ExecuteOnFreednsDnsRemoveDomainCreate(FreednsApi.FreednsDnsRemoveDomainCreateApiResponse apiResponse)
+        {
+            OnFreednsDnsRemoveDomainCreate?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorFreednsDnsRemoveDomainCreate(Exception exception)
+        {
+            OnErrorFreednsDnsRemoveDomainCreate?.Invoke(this, new ExceptionEventArgs(exception));
         }
     }
 
@@ -687,6 +850,280 @@ namespace PidginHost.Sdk.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.ActivateFreeDNSResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatFreednsDnsAddDomainCreate(AddExternalDomainRequest addExternalDomainRequest);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="addExternalDomainRequest"></param>
+        /// <returns></returns>
+        private void ValidateFreednsDnsAddDomainCreate(AddExternalDomainRequest addExternalDomainRequest)
+        {
+            if (addExternalDomainRequest == null)
+                throw new ArgumentNullException(nameof(addExternalDomainRequest));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="addExternalDomainRequest"></param>
+        private void AfterFreednsDnsAddDomainCreateDefaultImplementation(IFreednsDnsAddDomainCreateApiResponse apiResponseLocalVar, AddExternalDomainRequest addExternalDomainRequest)
+        {
+            bool suppressDefaultLog = false;
+            AfterFreednsDnsAddDomainCreate(ref suppressDefaultLog, apiResponseLocalVar, addExternalDomainRequest);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="addExternalDomainRequest"></param>
+        partial void AfterFreednsDnsAddDomainCreate(ref bool suppressDefaultLog, IFreednsDnsAddDomainCreateApiResponse apiResponseLocalVar, AddExternalDomainRequest addExternalDomainRequest);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="addExternalDomainRequest"></param>
+        private void OnErrorFreednsDnsAddDomainCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, AddExternalDomainRequest addExternalDomainRequest)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorFreednsDnsAddDomainCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, addExternalDomainRequest);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="addExternalDomainRequest"></param>
+        partial void OnErrorFreednsDnsAddDomainCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, AddExternalDomainRequest addExternalDomainRequest);
+
+        /// <summary>
+        ///  Add a domain registered elsewhere. Set the returned nameservers at its registrar, or publish the TXT record first if the domain already has working DNS. We check every ten minutes and then create the zone. Repeat the call to read the same request again.
+        /// </summary>
+        /// <param name="addExternalDomainRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsAddDomainCreateApiResponse"/>&gt;</returns>
+        public async Task<IFreednsDnsAddDomainCreateApiResponse?> FreednsDnsAddDomainCreateOrDefaultAsync(AddExternalDomainRequest addExternalDomainRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await FreednsDnsAddDomainCreateAsync(addExternalDomainRequest, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///  Add a domain registered elsewhere. Set the returned nameservers at its registrar, or publish the TXT record first if the domain already has working DNS. We check every ten minutes and then create the zone. Repeat the call to read the same request again.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="addExternalDomainRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsAddDomainCreateApiResponse"/>&gt;</returns>
+        public async Task<IFreednsDnsAddDomainCreateApiResponse> FreednsDnsAddDomainCreateAsync(AddExternalDomainRequest addExternalDomainRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateFreednsDnsAddDomainCreate(addExternalDomainRequest);
+
+                FormatFreednsDnsAddDomainCreate(addExternalDomainRequest);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/api/freedns/dns/add-domain/"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/freedns/dns/add-domain/");
+
+                    httpRequestMessageLocalVar.Content = (addExternalDomainRequest as object) is PidginHost.Sdk.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(addExternalDomainRequest, _jsonSerializerOptions));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Post;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        FreednsDnsAddDomainCreateApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/freedns/dns/add-domain/", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterFreednsDnsAddDomainCreateDefaultImplementation(apiResponseLocalVar, addExternalDomainRequest);
+
+                        Events.ExecuteOnFreednsDnsAddDomainCreate(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorFreednsDnsAddDomainCreateDefaultImplementation(e, "/api/freedns/dns/add-domain/", uriBuilderLocalVar.Path, addExternalDomainRequest);
+                Events.ExecuteOnErrorFreednsDnsAddDomainCreate(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="FreednsDnsAddDomainCreateApiResponse"/>
+        /// </summary>
+        public partial class FreednsDnsAddDomainCreateApiResponse : PidginHost.Sdk.Client.ApiResponse, IFreednsDnsAddDomainCreateApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<FreednsApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="FreednsDnsAddDomainCreateApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public FreednsDnsAddDomainCreateApiResponse(ILogger<FreednsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="FreednsDnsAddDomainCreateApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public FreednsDnsAddDomainCreateApiResponse(ILogger<FreednsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.ExternalDomain? Ok()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.ExternalDomain? result = null;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.ExternalDomain? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.ExternalDomain>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.ExternalDomain? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.ExternalDomain? result)
             {
                 result = null;
 
@@ -1642,6 +2079,244 @@ namespace PidginHost.Sdk.Api
         /// Processes the server response
         /// </summary>
         /// <param name="apiResponseLocalVar"></param>
+        private void AfterFreednsDnsExternalDomainsListDefaultImplementation(IFreednsDnsExternalDomainsListApiResponse apiResponseLocalVar)
+        {
+            bool suppressDefaultLog = false;
+            AfterFreednsDnsExternalDomainsList(ref suppressDefaultLog, apiResponseLocalVar);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        partial void AfterFreednsDnsExternalDomainsList(ref bool suppressDefaultLog, IFreednsDnsExternalDomainsListApiResponse apiResponseLocalVar);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        private void OnErrorFreednsDnsExternalDomainsListDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorFreednsDnsExternalDomainsList(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        partial void OnErrorFreednsDnsExternalDomainsList(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar);
+
+        /// <summary>
+        ///  List the domains registered elsewhere that you added, with the nameservers each one needs.
+        /// </summary>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsExternalDomainsListApiResponse"/>&gt;</returns>
+        public async Task<IFreednsDnsExternalDomainsListApiResponse?> FreednsDnsExternalDomainsListOrDefaultAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await FreednsDnsExternalDomainsListAsync(cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///  List the domains registered elsewhere that you added, with the nameservers each one needs.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsExternalDomainsListApiResponse"/>&gt;</returns>
+        public async Task<IFreednsDnsExternalDomainsListApiResponse> FreednsDnsExternalDomainsListAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/api/freedns/dns/external-domains/"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/freedns/dns/external-domains/");
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        FreednsDnsExternalDomainsListApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/freedns/dns/external-domains/", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterFreednsDnsExternalDomainsListDefaultImplementation(apiResponseLocalVar);
+
+                        Events.ExecuteOnFreednsDnsExternalDomainsList(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorFreednsDnsExternalDomainsListDefaultImplementation(e, "/api/freedns/dns/external-domains/", uriBuilderLocalVar.Path);
+                Events.ExecuteOnErrorFreednsDnsExternalDomainsList(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="FreednsDnsExternalDomainsListApiResponse"/>
+        /// </summary>
+        public partial class FreednsDnsExternalDomainsListApiResponse : PidginHost.Sdk.Client.ApiResponse, IFreednsDnsExternalDomainsListApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<FreednsApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="FreednsDnsExternalDomainsListApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public FreednsDnsExternalDomainsListApiResponse(ILogger<FreednsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="FreednsDnsExternalDomainsListApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public FreednsDnsExternalDomainsListApiResponse(ILogger<FreednsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public List<ExternalDomain>? Ok()
+            {
+                bool suppressDefault = false;
+                List<ExternalDomain>? result = null;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private List<ExternalDomain>? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<List<ExternalDomain>>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref List<ExternalDomain>? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out List<ExternalDomain>? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
         private void AfterFreednsDnsListDefaultImplementation(IFreednsDnsListApiResponse apiResponseLocalVar)
         {
             bool suppressDefaultLog = false;
@@ -2129,6 +2804,280 @@ namespace PidginHost.Sdk.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryOk([NotNullWhen(true)]out List<DNSRecord>? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatFreednsDnsRemoveDomainCreate(RemoveExternalDomainRequest removeExternalDomainRequest);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="removeExternalDomainRequest"></param>
+        /// <returns></returns>
+        private void ValidateFreednsDnsRemoveDomainCreate(RemoveExternalDomainRequest removeExternalDomainRequest)
+        {
+            if (removeExternalDomainRequest == null)
+                throw new ArgumentNullException(nameof(removeExternalDomainRequest));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="removeExternalDomainRequest"></param>
+        private void AfterFreednsDnsRemoveDomainCreateDefaultImplementation(IFreednsDnsRemoveDomainCreateApiResponse apiResponseLocalVar, RemoveExternalDomainRequest removeExternalDomainRequest)
+        {
+            bool suppressDefaultLog = false;
+            AfterFreednsDnsRemoveDomainCreate(ref suppressDefaultLog, apiResponseLocalVar, removeExternalDomainRequest);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="removeExternalDomainRequest"></param>
+        partial void AfterFreednsDnsRemoveDomainCreate(ref bool suppressDefaultLog, IFreednsDnsRemoveDomainCreateApiResponse apiResponseLocalVar, RemoveExternalDomainRequest removeExternalDomainRequest);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="removeExternalDomainRequest"></param>
+        private void OnErrorFreednsDnsRemoveDomainCreateDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, RemoveExternalDomainRequest removeExternalDomainRequest)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorFreednsDnsRemoveDomainCreate(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, removeExternalDomainRequest);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="removeExternalDomainRequest"></param>
+        partial void OnErrorFreednsDnsRemoveDomainCreate(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, RemoveExternalDomainRequest removeExternalDomainRequest);
+
+        /// <summary>
+        ///  Remove a domain you added, with its DNS zone, or cancel its request.
+        /// </summary>
+        /// <param name="removeExternalDomainRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsRemoveDomainCreateApiResponse"/>&gt;</returns>
+        public async Task<IFreednsDnsRemoveDomainCreateApiResponse?> FreednsDnsRemoveDomainCreateOrDefaultAsync(RemoveExternalDomainRequest removeExternalDomainRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await FreednsDnsRemoveDomainCreateAsync(removeExternalDomainRequest, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///  Remove a domain you added, with its DNS zone, or cancel its request.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="removeExternalDomainRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFreednsDnsRemoveDomainCreateApiResponse"/>&gt;</returns>
+        public async Task<IFreednsDnsRemoveDomainCreateApiResponse> FreednsDnsRemoveDomainCreateAsync(RemoveExternalDomainRequest removeExternalDomainRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateFreednsDnsRemoveDomainCreate(removeExternalDomainRequest);
+
+                FormatFreednsDnsRemoveDomainCreate(removeExternalDomainRequest);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/api/freedns/dns/remove-domain/"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/api/freedns/dns/remove-domain/");
+
+                    httpRequestMessageLocalVar.Content = (removeExternalDomainRequest as object) is PidginHost.Sdk.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(removeExternalDomainRequest, _jsonSerializerOptions));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Authorization", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Post;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        FreednsDnsRemoveDomainCreateApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/freedns/dns/remove-domain/", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterFreednsDnsRemoveDomainCreateDefaultImplementation(apiResponseLocalVar, removeExternalDomainRequest);
+
+                        Events.ExecuteOnFreednsDnsRemoveDomainCreate(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorFreednsDnsRemoveDomainCreateDefaultImplementation(e, "/api/freedns/dns/remove-domain/", uriBuilderLocalVar.Path, removeExternalDomainRequest);
+                Events.ExecuteOnErrorFreednsDnsRemoveDomainCreate(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="FreednsDnsRemoveDomainCreateApiResponse"/>
+        /// </summary>
+        public partial class FreednsDnsRemoveDomainCreateApiResponse : PidginHost.Sdk.Client.ApiResponse, IFreednsDnsRemoveDomainCreateApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<FreednsApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="FreednsDnsRemoveDomainCreateApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public FreednsDnsRemoveDomainCreateApiResponse(ILogger<FreednsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="FreednsDnsRemoveDomainCreateApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public FreednsDnsRemoveDomainCreateApiResponse(ILogger<FreednsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public PidginHost.Sdk.Model.RemoveExternalDomainResponse? Ok()
+            {
+                bool suppressDefault = false;
+                PidginHost.Sdk.Model.RemoveExternalDomainResponse? result = null;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private PidginHost.Sdk.Model.RemoveExternalDomainResponse? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<PidginHost.Sdk.Model.RemoveExternalDomainResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref PidginHost.Sdk.Model.RemoveExternalDomainResponse? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out PidginHost.Sdk.Model.RemoveExternalDomainResponse? result)
             {
                 result = null;
 

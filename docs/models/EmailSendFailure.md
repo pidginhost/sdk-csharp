@@ -1,13 +1,11 @@
-# PidginHost.Sdk.Model.PatchedInboundRouteCreateRequest
+# PidginHost.Sdk.Model.EmailSendFailure
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Pattern** | **string** |  | [optional] 
-**Mode** | **ModeEnum** |  | [optional] 
-**WebhookUrl** | **string** |  | [optional] 
-**ForwardTo** | **string** |  | [optional] 
+**Message** | **string** |  | 
+**Messages** | [**List&lt;SentMessage&gt;**](SentMessage.md) |  | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)
 

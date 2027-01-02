@@ -1251,6 +1251,31 @@ paths:
       - cookieAuth: []
       tags:
       - cloud
+  /api/cloud/buckets/{id}/retry-provision/:
+    post:
+      description: Retry a bucket that could not be created
+      operationId: cloud_buckets_retry_provision_create
+      parameters:
+      - description: A unique integer value identifying this S3 bucket.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bucket"
+          description: ""
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      tags:
+      - cloud
   /api/cloud/buckets/{id}/visibility/:
     post:
       description: Set bucket visibility
@@ -7374,13 +7399,7 @@ paths:
       - email
   /api/email/domains/{domain_pk}/inbound_routes/:
     get:
-      description: |-
-        Intersect the beta gate and IAM with the configured API permissions.
-
-        Keeping the gate additive preserves authentication, custom-token scope,
-        and OAuth scope checks when the customer-facing feature flag is open.
-        Per-action permission overrides (the staff-only restore action) remain in
-        the same intersection.
+      description: Inbound mail is not offered. Routes saved earlier stay readable.
       operationId: email_domains_inbound_routes_list
       parameters:
       - explode: false
@@ -7410,7 +7429,8 @@ paths:
       - cookieAuth: []
       tags:
       - email
-    post:
+  /api/email/domains/{id}/:
+    delete:
       description: |-
         Intersect the beta gate and IAM with the configured API permissions.
 
@@ -7418,34 +7438,24 @@ paths:
         and OAuth scope checks when the customer-facing feature flag is open.
         Per-action permission overrides (the staff-only restore action) remain in
         the same intersection.
-      operationId: email_domains_inbound_routes_create
+      operationId: email_domains_destroy
       parameters:
-      - explode: false
+      - description: A unique integer value identifying this sending domain.
+        explode: false
         in: path
-        name: domain_pk
+        name: id
         required: true
         schema:
           type: integer
         style: simple
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/InboundRouteCreateRequest"
-        required: true
       responses:
-        "201":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/InboundRouteWriteResponse"
-          description: ""
+        "204":
+          description: No response body
       security:
       - tokenAuth: []
       - cookieAuth: []
       tags:
       - email
-  /api/email/domains/{id}/:
     get:
       description: |-
         Intersect the beta gate and IAM with the configured API permissions.
@@ -7479,12 +7489,10 @@ paths:
   /api/email/domains/{id}/rotate_dkim/:
     post:
       description: |-
-        Intersect the beta gate and IAM with the configured API permissions.
+        Create a new DKIM key. The old one signs mail until the new DNS record is verified.
 
-        Keeping the gate additive preserves authentication, custom-token scope,
-        and OAuth scope checks when the customer-facing feature flag is open.
-        Per-action permission overrides (the staff-only restore action) remain in
-        the same intersection.
+        With manual DNS, publish the returned `dkim_record` under the new `dkim_selector`, then call verify.
+        Keep the record of `dkim_previous_selector` until `dkim_previous_retire_at`.
       operationId: email_domains_rotate_dkim_create
       parameters:
       - description: A unique integer value identifying this sending domain.
@@ -7495,42 +7503,6 @@ paths:
         schema:
           type: integer
         style: simple
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SendingDomain"
-          description: ""
-      security:
-      - tokenAuth: []
-      - cookieAuth: []
-      tags:
-      - email
-  /api/email/domains/{id}/toggle_inbound/:
-    post:
-      description: |-
-        Intersect the beta gate and IAM with the configured API permissions.
-
-        Keeping the gate additive preserves authentication, custom-token scope,
-        and OAuth scope checks when the customer-facing feature flag is open.
-        Per-action permission overrides (the staff-only restore action) remain in
-        the same intersection.
-      operationId: email_domains_toggle_inbound_create
-      parameters:
-      - description: A unique integer value identifying this sending domain.
-        explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          type: integer
-        style: simple
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ToggleInboundRequest"
       responses:
         "200":
           content:
@@ -7576,13 +7548,7 @@ paths:
       - email
   /api/email/inbound_routes/:
     get:
-      description: |-
-        Intersect the beta gate and IAM with the configured API permissions.
-
-        Keeping the gate additive preserves authentication, custom-token scope,
-        and OAuth scope checks when the customer-facing feature flag is open.
-        Per-action permission overrides (the staff-only restore action) remain in
-        the same intersection.
+      description: Inbound mail is not offered. Routes saved earlier stay readable.
       operationId: email_inbound_routes_list
       parameters:
       - description: A page number within the paginated result set.
@@ -7605,68 +7571,9 @@ paths:
       - cookieAuth: []
       tags:
       - email
-    post:
-      description: |-
-        Intersect the beta gate and IAM with the configured API permissions.
-
-        Keeping the gate additive preserves authentication, custom-token scope,
-        and OAuth scope checks when the customer-facing feature flag is open.
-        Per-action permission overrides (the staff-only restore action) remain in
-        the same intersection.
-      operationId: email_inbound_routes_create
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/InboundRouteCreateRequest"
-        required: true
-      responses:
-        "201":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/InboundRouteWriteResponse"
-          description: ""
-      security:
-      - tokenAuth: []
-      - cookieAuth: []
-      tags:
-      - email
   /api/email/inbound_routes/{id}/:
-    delete:
-      description: |-
-        Intersect the beta gate and IAM with the configured API permissions.
-
-        Keeping the gate additive preserves authentication, custom-token scope,
-        and OAuth scope checks when the customer-facing feature flag is open.
-        Per-action permission overrides (the staff-only restore action) remain in
-        the same intersection.
-      operationId: email_inbound_routes_destroy
-      parameters:
-      - description: A unique integer value identifying this inbound route.
-        explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          type: integer
-        style: simple
-      responses:
-        "204":
-          description: No response body
-      security:
-      - tokenAuth: []
-      - cookieAuth: []
-      tags:
-      - email
     get:
-      description: |-
-        Intersect the beta gate and IAM with the configured API permissions.
-
-        Keeping the gate additive preserves authentication, custom-token scope,
-        and OAuth scope checks when the customer-facing feature flag is open.
-        Per-action permission overrides (the staff-only restore action) remain in
-        the same intersection.
+      description: Inbound mail is not offered. Routes saved earlier stay readable.
       operationId: email_inbound_routes_retrieve
       parameters:
       - description: A unique integer value identifying this inbound route.
@@ -7689,45 +7596,9 @@ paths:
       - cookieAuth: []
       tags:
       - email
-    patch:
-      description: |-
-        Intersect the beta gate and IAM with the configured API permissions.
-
-        Keeping the gate additive preserves authentication, custom-token scope,
-        and OAuth scope checks when the customer-facing feature flag is open.
-        Per-action permission overrides (the staff-only restore action) remain in
-        the same intersection.
-      operationId: email_inbound_routes_partial_update
-      parameters:
-      - description: A unique integer value identifying this inbound route.
-        explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          type: integer
-        style: simple
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/PatchedInboundRouteCreateRequest"
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/InboundRouteWriteResponse"
-          description: ""
-      security:
-      - tokenAuth: []
-      - cookieAuth: []
-      tags:
-      - email
   /api/email/messages/{message_id}/:
     get:
-      description: Look up a single message via Postal v3 legacy API using the server's
-        own token.
+      description: Show what happened to one message.
       operationId: email_messages_retrieve
       parameters:
       - explode: false
@@ -7742,8 +7613,7 @@ paths:
           content:
             application/json:
               schema:
-                additionalProperties: {}
-                type: object
+                $ref: "#/components/schemas/EmailMessageDetail"
           description: ""
       security:
       - tokenAuth: []
@@ -7880,6 +7750,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/EmailSendResponse"
+          description: ""
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmailSendFailure"
           description: ""
       security:
       - emailApiKey: []
@@ -8072,67 +7948,6 @@ paths:
       - cookieAuth: []
       tags:
       - email
-  /api/email/services/{id}/dedicated_ip/:
-    delete:
-      description: |-
-        Intersect the beta gate and IAM with the configured API permissions.
-
-        Keeping the gate additive preserves authentication, custom-token scope,
-        and OAuth scope checks when the customer-facing feature flag is open.
-        Per-action permission overrides (the staff-only restore action) remain in
-        the same intersection.
-      operationId: email_services_dedicated_ip_destroy
-      parameters:
-      - description: A unique integer value identifying this email service.
-        explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          type: integer
-        style: simple
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/EmailService"
-          description: ""
-      security:
-      - tokenAuth: []
-      - cookieAuth: []
-      tags:
-      - email
-    post:
-      description: |-
-        Intersect the beta gate and IAM with the configured API permissions.
-
-        Keeping the gate additive preserves authentication, custom-token scope,
-        and OAuth scope checks when the customer-facing feature flag is open.
-        Per-action permission overrides (the staff-only restore action) remain in
-        the same intersection.
-      operationId: email_services_dedicated_ip_create
-      parameters:
-      - description: A unique integer value identifying this email service.
-        explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          type: integer
-        style: simple
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/EmailService"
-          description: ""
-      security:
-      - tokenAuth: []
-      - cookieAuth: []
-      tags:
-      - email
   /api/email/services/{service_pk}/api_credentials/:
     get:
       description: |-
@@ -8280,12 +8095,8 @@ paths:
       - email
   /api/email/services/{service_pk}/messages/:
     get:
-      description: |-
-        List recently observed messages for a customer's email service.
-
-        Postal v3 legacy API exposes per-message lookups only; phclient builds the
-        list locally from webhook events. Each message_id is deduped, keeping the
-        most recent event_type as the message status.
+      description: "List the messages an email service sent in the last 90 days, one\
+        \ row per recipient."
       operationId: email_services_messages_retrieve
       parameters:
       - description: "Page number, starting at 1."
@@ -8303,6 +8114,14 @@ paths:
         required: false
         schema:
           type: integer
+        style: form
+      - description: Show only recipients whose address contains this text.
+        explode: true
+        in: query
+        name: recipient
+        required: false
+        schema:
+          type: string
         style: form
       - explode: false
         in: path
@@ -8869,6 +8688,31 @@ paths:
       - cookieAuth: []
       tags:
       - freedns
+  /api/freedns/dns/add-domain/:
+    post:
+      description: "Add a domain registered elsewhere. Set the returned nameservers\
+        \ at its registrar, or publish the TXT record first if the domain already\
+        \ has working DNS. We check every ten minutes and then create the zone. Repeat\
+        \ the call to read the same request again."
+      operationId: freedns_dns_add_domain_create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddExternalDomainRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExternalDomain"
+          description: ""
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      tags:
+      - freedns
   /api/freedns/dns/add-record/:
     post:
       description: "Add or edit a DNS record. To edit an existing record, include\
@@ -8981,6 +8825,25 @@ paths:
       - cookieAuth: []
       tags:
       - freedns
+  /api/freedns/dns/external-domains/:
+    get:
+      description: "List the domains registered elsewhere that you added, with the\
+        \ nameservers each one needs."
+      operationId: freedns_dns_external_domains_list
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ExternalDomain"
+                type: array
+          description: ""
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      tags:
+      - freedns
   /api/freedns/dns/records/:
     get:
       description: List all DNS records for a domain with active FreeDNS.
@@ -9010,6 +8873,28 @@ paths:
                 items:
                   $ref: "#/components/schemas/DNSRecord"
                 type: array
+          description: ""
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      tags:
+      - freedns
+  /api/freedns/dns/remove-domain/:
+    post:
+      description: "Remove a domain you added, with its DNS zone, or cancel its request."
+      operationId: freedns_dns_remove_domain_create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RemoveExternalDomainRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RemoveExternalDomainResponse"
           description: ""
       security:
       - tokenAuth: []
@@ -13327,6 +13212,25 @@ components:
       required:
       - logs
       type: object
+    AddExternalDomainRequest:
+      example:
+        domain: domain
+        ip: ip
+      properties:
+        domain:
+          description: "The registered domain, without a subdomain."
+          minLength: 1
+          type: string
+        ip:
+          description: IPv4 address for the zone's default records. Leave it out to
+            start with an empty zone.
+          format: ipv4
+          minLength: 1
+          nullable: true
+          type: string
+      required:
+      - domain
+      type: object
     AddServerResponse:
       example:
         created: true
@@ -13609,12 +13513,15 @@ components:
         data: data
       properties:
         name:
+          maxLength: 255
           minLength: 1
           type: string
         content_type:
+          maxLength: 255
           minLength: 1
           type: string
         data:
+          description: "The file, encoded in base64."
           minLength: 1
           type: string
       required:
@@ -13672,6 +13579,14 @@ components:
       - name
       - slug
       type: object
+    BounceTypeEnum:
+      description: |-
+        * `hard` - Hard
+        * `soft` - Soft
+      enum:
+      - hard
+      - soft
+      type: string
     Bucket:
       example:
         billing: ""
@@ -16599,14 +16514,100 @@ components:
       - read
       - subject
       type: object
+    EmailMessageDetail:
+      example:
+        message_id: message_id
+        recipient: recipient
+        status: accepted
+        reason: reason
+        last_event_at: last_event_at
+        events:
+        - status: null
+          time: time
+          bounce_type: hard
+          classification: classification
+          response_code: 0
+          response_text: response_text
+        - status: null
+          time: time
+          bounce_type: hard
+          classification: classification
+          response_code: 0
+          response_text: response_text
+      properties:
+        message_id:
+          type: string
+        recipient:
+          type: string
+        status:
+          $ref: "#/components/schemas/EmailMessageStatusEnum"
+        reason:
+          description: Why the message is delayed or was not delivered. Empty otherwise.
+          type: string
+        last_event_at:
+          type: string
+        events:
+          items:
+            $ref: "#/components/schemas/EmailMessageEvent"
+          type: array
+      required:
+      - events
+      - last_event_at
+      - message_id
+      - reason
+      - recipient
+      - status
+      type: object
+    EmailMessageEvent:
+      example:
+        status: null
+        time: time
+        bounce_type: hard
+        classification: classification
+        response_code: 0
+        response_text: response_text
+      properties:
+        status:
+          $ref: "#/components/schemas/EmailMessageStatusEnum"
+        time:
+          type: string
+        bounce_type:
+          enum:
+          - hard
+          - soft
+          - ""
+          readOnly: true
+          type: string
+        classification:
+          readOnly: true
+          type: string
+        response_code:
+          nullable: true
+          readOnly: true
+          type: integer
+        response_text:
+          readOnly: true
+          type: string
+      required:
+      - bounce_type
+      - classification
+      - response_code
+      - response_text
+      - status
+      - time
+      type: object
     EmailMessageList:
       example:
         results:
         - message_id: message_id
-          status: status
+          recipient: recipient
+          status: accepted
+          reason: reason
           last_event_at: last_event_at
         - message_id: message_id
-          status: status
+          recipient: recipient
+          status: accepted
+          reason: reason
           last_event_at: last_event_at
         count: 0
         page: 6
@@ -16628,21 +16629,46 @@ components:
       - per_page
       - results
       type: object
+    EmailMessageStatusEnum:
+      description: |-
+        * `accepted` - Accepted
+        * `delivered` - Delivered
+        * `deferred` - Deferred
+        * `bounced` - Bounced
+        * `expired` - Expired
+        * `complained` - Complained
+      enum:
+      - accepted
+      - delivered
+      - deferred
+      - bounced
+      - expired
+      - complained
+      type: string
     EmailMessageSummary:
       example:
         message_id: message_id
-        status: status
+        recipient: recipient
+        status: accepted
+        reason: reason
         last_event_at: last_event_at
       properties:
         message_id:
           type: string
+        recipient:
+          type: string
         status:
+          $ref: "#/components/schemas/EmailMessageStatusEnum"
+        reason:
+          description: Why the message is delayed or was not delivered. Empty otherwise.
           type: string
         last_event_at:
           type: string
       required:
       - last_event_at
       - message_id
+      - reason
+      - recipient
       - status
       type: object
     EmailReputation:
@@ -16666,27 +16692,69 @@ components:
       - msgs_sent_24h
       - msgs_sent_30d
       type: object
+    EmailSendFailure:
+      example:
+        message: message
+        messages:
+        - address: address
+          message_id: message_id
+          status: ""
+        - address: address
+          message_id: message_id
+          status: ""
+      properties:
+        message:
+          type: string
+        messages:
+          items:
+            $ref: "#/components/schemas/SentMessage"
+          type: array
+      required:
+      - message
+      type: object
     EmailSendResponse:
       example:
-        message_id: ""
+        message_id: message_id
         queued_at: queued_at
-        status: queued
+        status: ""
+        messages:
+        - address: address
+          message_id: message_id
+          status: ""
+        - address: address
+          message_id: message_id
+          status: ""
       properties:
         message_id:
-          nullable: true
+          description: Id of the message to the first recipient.
+          type: string
         queued_at:
           type: string
         status:
-          $ref: "#/components/schemas/EmailSendResponseStatusEnum"
+          allOf:
+          - $ref: "#/components/schemas/EmailSendResponseStatusEnum"
+          description: |-
+            Partial means that some recipients were refused. See messages.
+
+            * `queued` - queued
+            * `partial` - partial
+        messages:
+          items:
+            $ref: "#/components/schemas/SentMessage"
+          type: array
       required:
       - message_id
+      - messages
       - queued_at
       - status
       type: object
     EmailSendResponseStatusEnum:
-      description: '* `queued` - queued'
+      description: |-
+        * `queued` - queued
+        * `partial` - partial
       enum:
       - queued
+      - partial
       type: string
     EmailService:
       example:
@@ -16904,6 +16972,66 @@ components:
       - expiration_date
       - name
       type: object
+    ExternalDomain:
+      example:
+        domain: domain
+        status: ""
+        nameservers:
+        - nameservers
+        - nameservers
+        txt_name: txt_name
+        txt_value: txt_value
+        ends_at: ends_at
+      properties:
+        domain:
+          readOnly: true
+          type: string
+        status:
+          allOf:
+          - $ref: "#/components/schemas/ExternalDomainStatusEnum"
+          readOnly: true
+        nameservers:
+          description: Set exactly these at the domain's registrar.
+          items:
+            type: string
+          readOnly: true
+          type: array
+        txt_name:
+          description: Name of the TXT record that also proves control.
+          nullable: true
+          readOnly: true
+          type: string
+        txt_value:
+          description: Value of that TXT record.
+          nullable: true
+          readOnly: true
+          type: string
+        ends_at:
+          description: When the domain is dropped if nothing changes. Null when it
+            is in use.
+          nullable: true
+          readOnly: true
+          type: string
+      required:
+      - domain
+      - ends_at
+      - nameservers
+      - status
+      - txt_name
+      - txt_value
+      type: object
+    ExternalDomainStatusEnum:
+      description: |-
+        * `waiting_for_proof` - Waiting for proof of control
+        * `contact_support` - Proved, but support has to add it
+        * `waiting_for_nameservers` - Added, the registry does not show the nameservers yet
+        * `active` - Added
+      enum:
+      - waiting_for_proof
+      - contact_support
+      - waiting_for_nameservers
+      - active
+      type: string
     FeatureUpgradeRequest:
       example:
         feature_name: feature_name
@@ -19653,8 +19781,8 @@ components:
         id: 0
         domain: 6
         pattern: pattern
-        mode: webhook
-        webhook_url: https://openapi-generator.tech
+        mode: ""
+        webhook_url: webhook_url
         forward_to: forward_to
         active: true
         created_at: created_at
@@ -19666,99 +19794,34 @@ components:
           readOnly: true
           type: integer
         pattern:
-          maxLength: 128
+          readOnly: true
           type: string
         mode:
-          $ref: "#/components/schemas/ModeEnum"
+          allOf:
+          - $ref: "#/components/schemas/ModeEnum"
+          readOnly: true
         webhook_url:
-          format: uri
-          maxLength: 200
+          readOnly: true
           type: string
         forward_to:
           format: email
-          maxLength: 254
+          readOnly: true
           type: string
         active:
+          readOnly: true
           type: boolean
         created_at:
           readOnly: true
           type: string
       required:
+      - active
       - created_at
       - domain
+      - forward_to
       - id
       - mode
       - pattern
-      type: object
-    InboundRouteCreateRequest:
-      example:
-        pattern: pattern
-        mode: webhook
-        webhook_url: https://openapi-generator.tech
-        forward_to: forward_to
-      properties:
-        pattern:
-          maxLength: 128
-          minLength: 1
-          type: string
-        mode:
-          $ref: "#/components/schemas/ModeEnum"
-        webhook_url:
-          format: uri
-          maxLength: 200
-          type: string
-        forward_to:
-          format: email
-          maxLength: 254
-          type: string
-      required:
-      - mode
-      - pattern
-      type: object
-    InboundRouteWriteResponse:
-      example:
-        id: 0
-        domain: 6
-        pattern: pattern
-        mode: webhook
-        webhook_url: https://openapi-generator.tech
-        forward_to: forward_to
-        active: true
-        created_at: created_at
-        webhook_secret: webhook_secret
-      properties:
-        id:
-          readOnly: true
-          type: integer
-        domain:
-          readOnly: true
-          type: integer
-        pattern:
-          maxLength: 128
-          type: string
-        mode:
-          $ref: "#/components/schemas/ModeEnum"
-        webhook_url:
-          format: uri
-          maxLength: 200
-          type: string
-        forward_to:
-          format: email
-          maxLength: 254
-          type: string
-        active:
-          type: boolean
-        created_at:
-          readOnly: true
-          type: string
-        webhook_secret:
-          type: string
-      required:
-      - created_at
-      - domain
-      - id
-      - mode
-      - pattern
+      - webhook_url
       type: object
     InvoiceDetail:
       example:
@@ -22351,16 +22414,16 @@ components:
         - id: 0
           domain: 6
           pattern: pattern
-          mode: webhook
-          webhook_url: https://openapi-generator.tech
+          mode: ""
+          webhook_url: webhook_url
           forward_to: forward_to
           active: true
           created_at: created_at
         - id: 0
           domain: 6
           pattern: pattern
-          mode: webhook
-          webhook_url: https://openapi-generator.tech
+          mode: ""
+          webhook_url: webhook_url
           forward_to: forward_to
           active: true
           created_at: created_at
@@ -23077,11 +23140,16 @@ components:
           use_inbound: true
           dkim_selector: dkim_selector
           dkim_record: dkim_record
+          dkim_previous_selector: dkim_previous_selector
+          dkim_previous_retire_at: dkim_previous_retire_at
+          return_path_record: return_path_record
           spf_record: spf_record
           dmarc_record: dmarc_record
           verified_at: verified_at
           last_check_at: last_check_at
-          last_check_errors: ""
+          last_check_errors:
+          - last_check_errors
+          - last_check_errors
         - id: 0
           name: name
           status: ""
@@ -23089,11 +23157,16 @@ components:
           use_inbound: true
           dkim_selector: dkim_selector
           dkim_record: dkim_record
+          dkim_previous_selector: dkim_previous_selector
+          dkim_previous_retire_at: dkim_previous_retire_at
+          return_path_record: return_path_record
           spf_record: spf_record
           dmarc_record: dmarc_record
           verified_at: verified_at
           last_check_at: last_check_at
-          last_check_errors: ""
+          last_check_errors:
+          - last_check_errors
+          - last_check_errors
       properties:
         count:
           example: 123
@@ -24137,28 +24210,6 @@ components:
             \ the cluster documentation shows."
           type: boolean
       type: object
-    PatchedInboundRouteCreateRequest:
-      example:
-        pattern: pattern
-        mode: webhook
-        webhook_url: https://openapi-generator.tech
-        forward_to: forward_to
-      properties:
-        pattern:
-          maxLength: 128
-          minLength: 1
-          type: string
-        mode:
-          $ref: "#/components/schemas/ModeEnum"
-        webhook_url:
-          format: uri
-          maxLength: 200
-          type: string
-        forward_to:
-          format: email
-          maxLength: 254
-          type: string
-      type: object
     PatchedK8sPortForwardRequest:
       example:
         internal_ip: internal_ip
@@ -25083,6 +25134,26 @@ components:
       required:
       - message
       type: object
+    RemoveExternalDomainRequest:
+      example:
+        domain: domain
+      properties:
+        domain:
+          description: "A domain you added, or one that still waits for proof."
+          minLength: 1
+          type: string
+      required:
+      - domain
+      type: object
+    RemoveExternalDomainResponse:
+      example:
+        message: message
+      properties:
+        message:
+          type: string
+      required:
+      - message
+      type: object
     RemoveServerResponse:
       example:
         removed: true
@@ -25521,7 +25592,6 @@ components:
           type: integer
         address:
           format: email
-          maxLength: 254
           type: string
         verified_at:
           nullable: true
@@ -25542,7 +25612,6 @@ components:
       properties:
         address:
           format: email
-          maxLength: 254
           minLength: 1
           type: string
       required:
@@ -25562,10 +25631,19 @@ components:
         to:
         - to
         - to
+        - to
+        - to
+        - to
         cc:
         - cc
         - cc
+        - cc
+        - cc
+        - cc
         bcc:
+        - bcc
+        - bcc
+        - bcc
         - bcc
         - bcc
         reply_to: reply_to
@@ -25593,6 +25671,7 @@ components:
             format: email
             minLength: 1
             type: string
+          maxItems: 50
           minItems: 1
           type: array
         cc:
@@ -25600,12 +25679,14 @@ components:
             format: email
             minLength: 1
             type: string
+          maxItems: 50
           type: array
         bcc:
           items:
             format: email
             minLength: 1
             type: string
+          maxItems: 50
           type: array
         reply_to:
           format: email
@@ -25648,11 +25729,16 @@ components:
         use_inbound: true
         dkim_selector: dkim_selector
         dkim_record: dkim_record
+        dkim_previous_selector: dkim_previous_selector
+        dkim_previous_retire_at: dkim_previous_retire_at
+        return_path_record: return_path_record
         spf_record: spf_record
         dmarc_record: dmarc_record
         verified_at: verified_at
         last_check_at: last_check_at
-        last_check_errors: ""
+        last_check_errors:
+        - last_check_errors
+        - last_check_errors
       properties:
         id:
           readOnly: true
@@ -25675,12 +25761,27 @@ components:
           readOnly: true
           type: string
         dkim_record:
+          description: Required. TXT value for <dkim_selector>._domainkey.<name>.
+          readOnly: true
+          type: string
+        dkim_previous_selector:
+          readOnly: true
+          type: string
+        dkim_previous_retire_at:
+          nullable: true
+          readOnly: true
+          type: string
+        return_path_record:
+          description: Required. CNAME target for psrp.<name>.
           readOnly: true
           type: string
         spf_record:
+          description: Always empty. Keep your own SPF record as it is.
           readOnly: true
           type: string
         dmarc_record:
+          description: Optional. TXT value for _dmarc.<name> if neither it nor a parent
+            domain has a DMARC policy.
           readOnly: true
           type: string
         verified_at:
@@ -25692,8 +25793,13 @@ components:
           readOnly: true
           type: string
         last_check_errors:
+          items:
+            type: string
           readOnly: true
+          type: array
       required:
+      - dkim_previous_retire_at
+      - dkim_previous_selector
       - dkim_record
       - dkim_selector
       - dmarc_record
@@ -25702,6 +25808,7 @@ components:
       - last_check_at
       - last_check_errors
       - name
+      - return_path_record
       - spf_record
       - status
       - use_inbound
@@ -25720,6 +25827,41 @@ components:
       - verified
       - failed
       - suspended
+      type: string
+    SentMessage:
+      example:
+        address: address
+        message_id: message_id
+        status: ""
+      properties:
+        address:
+          type: string
+        message_id:
+          description: Id of the message to this recipient in the message history.
+          type: string
+        status:
+          allOf:
+          - $ref: "#/components/schemas/SentMessageStatusEnum"
+          description: |-
+            An unknown message may have been sent. Check the history before you send it again.
+
+            * `queued` - queued
+            * `failed` - failed
+            * `unknown` - unknown
+      required:
+      - address
+      - message_id
+      - status
+      type: object
+    SentMessageStatusEnum:
+      description: |-
+        * `queued` - queued
+        * `failed` - failed
+        * `unknown` - unknown
+      enum:
+      - queued
+      - failed
+      - unknown
       type: string
     Server:
       example:
@@ -28154,13 +28296,6 @@ components:
       required:
       - enabled
       - message
-      type: object
-    ToggleInboundRequest:
-      example:
-        enable: true
-      properties:
-        enable:
-          type: boolean
       type: object
     TransferRoDomainRequest:
       example:

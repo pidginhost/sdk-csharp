@@ -55,6 +55,15 @@ namespace PidginHost.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'MessageId'
+        /// </summary>
+        [Fact]
+        public void MessageIdTest()
+        {
+            // TODO unit test for the property 'MessageId'
+        }
+
+        /// <summary>
         /// Test the property 'QueuedAt'
         /// </summary>
         [Fact]
@@ -73,12 +82,12 @@ namespace PidginHost.Sdk.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'MessageId'
+        /// Test the property 'Messages'
         /// </summary>
         [Fact]
-        public void MessageIdTest()
+        public void MessagesTest()
         {
-            // TODO unit test for the property 'MessageId'
+            // TODO unit test for the property 'Messages'
         }
     }
 }

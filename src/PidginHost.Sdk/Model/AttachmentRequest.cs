@@ -36,7 +36,7 @@ namespace PidginHost.Sdk.Model
         /// </summary>
         /// <param name="name">name</param>
         /// <param name="contentType">contentType</param>
-        /// <param name="data">data</param>
+        /// <param name="data">The file, encoded in base64.</param>
         [JsonConstructor]
         public AttachmentRequest(string name, string contentType, string data)
         {
@@ -61,8 +61,9 @@ namespace PidginHost.Sdk.Model
         public string ContentType { get; set; }
 
         /// <summary>
-        /// Gets or Sets Data
+        /// The file, encoded in base64.
         /// </summary>
+        /// <value>The file, encoded in base64.</value>
         [JsonPropertyName("data")]
         public string Data { get; set; }
 
@@ -88,10 +89,22 @@ namespace PidginHost.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Name (string) maxLength
+            if (this.Name != null && this.Name.Length > 255)
+            {
+                yield return new ValidationResult("Invalid value for Name, length must be less than 255.", new [] { "Name" });
+            }
+
             // Name (string) minLength
             if (this.Name != null && this.Name.Length < 1)
             {
                 yield return new ValidationResult("Invalid value for Name, length must be greater than 1.", new [] { "Name" });
+            }
+
+            // ContentType (string) maxLength
+            if (this.ContentType != null && this.ContentType.Length > 255)
+            {
+                yield return new ValidationResult("Invalid value for ContentType, length must be less than 255.", new [] { "ContentType" });
             }
 
             // ContentType (string) minLength

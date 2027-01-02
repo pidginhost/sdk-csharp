@@ -146,6 +146,8 @@ namespace PidginHost.Sdk.Client
                     : "false";
             if (obj is BlankEnum blankEnum)
                 return BlankEnumValueConverter.ToJsonValue(blankEnum);
+            if (obj is BounceTypeEnum bounceTypeEnum)
+                return BounceTypeEnumValueConverter.ToJsonValue(bounceTypeEnum);
             if (obj is CLISessionPollResponseStatusEnum cLISessionPollResponseStatusEnum)
                 return CLISessionPollResponseStatusEnumValueConverter.ToJsonValue(cLISessionPollResponseStatusEnum);
             if (obj is CategoryEnum categoryEnum)
@@ -170,12 +172,18 @@ namespace PidginHost.Sdk.Client
                 return DepositStatusEnumValueConverter.ToJsonValue(depositStatusEnum);
             if (obj is DnsSourceEnum dnsSourceEnum)
                 return DnsSourceEnumValueConverter.ToJsonValue(dnsSourceEnum);
+            if (obj is EmailMessageEvent.BounceTypeEnum emailMessageEventBounceTypeEnum)
+                return EmailMessageEvent.BounceTypeEnumToJsonValue(emailMessageEventBounceTypeEnum);
+            if (obj is EmailMessageStatusEnum emailMessageStatusEnum)
+                return EmailMessageStatusEnumValueConverter.ToJsonValue(emailMessageStatusEnum);
             if (obj is EmailSendResponseStatusEnum emailSendResponseStatusEnum)
                 return EmailSendResponseStatusEnumValueConverter.ToJsonValue(emailSendResponseStatusEnum);
             if (obj is EncryptionModeEnum encryptionModeEnum)
                 return EncryptionModeEnumValueConverter.ToJsonValue(encryptionModeEnum);
             if (obj is EncryptionReasonCodeEnum encryptionReasonCodeEnum)
                 return EncryptionReasonCodeEnumValueConverter.ToJsonValue(encryptionReasonCodeEnum);
+            if (obj is ExternalDomainStatusEnum externalDomainStatusEnum)
+                return ExternalDomainStatusEnumValueConverter.ToJsonValue(externalDomainStatusEnum);
             if (obj is FeaturesEnum featuresEnum)
                 return FeaturesEnumValueConverter.ToJsonValue(featuresEnum);
             if (obj is FirewallRuleDirectionEnum firewallRuleDirectionEnum)
@@ -260,6 +268,8 @@ namespace PidginHost.Sdk.Client
                 return ScopeEnumValueConverter.ToJsonValue(scopeEnum);
             if (obj is SendingDomainStatusEnum sendingDomainStatusEnum)
                 return SendingDomainStatusEnumValueConverter.ToJsonValue(sendingDomainStatusEnum);
+            if (obj is SentMessageStatusEnum sentMessageStatusEnum)
+                return SentMessageStatusEnumValueConverter.ToJsonValue(sentMessageStatusEnum);
             if (obj is ServiceStatusEnum serviceStatusEnum)
                 return ServiceStatusEnumValueConverter.ToJsonValue(serviceStatusEnum);
             if (obj is SourceEnum sourceEnum)

@@ -118,6 +118,24 @@ namespace PidginHost.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'DkimPreviousSelector'
+        /// </summary>
+        [Fact]
+        public void DkimPreviousSelectorTest()
+        {
+            // TODO unit test for the property 'DkimPreviousSelector'
+        }
+
+        /// <summary>
+        /// Test the property 'ReturnPathRecord'
+        /// </summary>
+        [Fact]
+        public void ReturnPathRecordTest()
+        {
+            // TODO unit test for the property 'ReturnPathRecord'
+        }
+
+        /// <summary>
         /// Test the property 'SpfRecord'
         /// </summary>
         [Fact]
@@ -136,6 +154,24 @@ namespace PidginHost.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'LastCheckErrors'
+        /// </summary>
+        [Fact]
+        public void LastCheckErrorsTest()
+        {
+            // TODO unit test for the property 'LastCheckErrors'
+        }
+
+        /// <summary>
+        /// Test the property 'DkimPreviousRetireAt'
+        /// </summary>
+        [Fact]
+        public void DkimPreviousRetireAtTest()
+        {
+            // TODO unit test for the property 'DkimPreviousRetireAt'
+        }
+
+        /// <summary>
         /// Test the property 'VerifiedAt'
         /// </summary>
         [Fact]
@@ -151,15 +187,6 @@ namespace PidginHost.Sdk.Test.Model
         public void LastCheckAtTest()
         {
             // TODO unit test for the property 'LastCheckAt'
-        }
-
-        /// <summary>
-        /// Test the property 'LastCheckErrors'
-        /// </summary>
-        [Fact]
-        public void LastCheckErrorsTest()
-        {
-            // TODO unit test for the property 'LastCheckErrors'
         }
     }
 }

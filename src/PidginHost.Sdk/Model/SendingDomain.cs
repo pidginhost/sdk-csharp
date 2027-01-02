@@ -40,14 +40,17 @@ namespace PidginHost.Sdk.Model
         /// <param name="dnsSource">dnsSource</param>
         /// <param name="useInbound">useInbound</param>
         /// <param name="dkimSelector">dkimSelector</param>
-        /// <param name="dkimRecord">dkimRecord</param>
-        /// <param name="spfRecord">spfRecord</param>
-        /// <param name="dmarcRecord">dmarcRecord</param>
+        /// <param name="dkimRecord">Required. TXT value for &lt;dkim_selector&gt;._domainkey.&lt;name&gt;.</param>
+        /// <param name="dkimPreviousSelector">dkimPreviousSelector</param>
+        /// <param name="returnPathRecord">Required. CNAME target for psrp.&lt;name&gt;.</param>
+        /// <param name="spfRecord">Always empty. Keep your own SPF record as it is.</param>
+        /// <param name="dmarcRecord">Optional. TXT value for _dmarc.&lt;name&gt; if neither it nor a parent domain has a DMARC policy.</param>
+        /// <param name="lastCheckErrors">lastCheckErrors</param>
+        /// <param name="dkimPreviousRetireAt">dkimPreviousRetireAt</param>
         /// <param name="verifiedAt">verifiedAt</param>
         /// <param name="lastCheckAt">lastCheckAt</param>
-        /// <param name="lastCheckErrors">lastCheckErrors</param>
         [JsonConstructor]
-        internal SendingDomain(int id, string name, SendingDomainStatusEnum status, DnsSourceEnum dnsSource, bool useInbound, string dkimSelector, string dkimRecord, string spfRecord, string dmarcRecord, string? verifiedAt = default, string? lastCheckAt = default, Object? lastCheckErrors = default)
+        internal SendingDomain(int id, string name, SendingDomainStatusEnum status, DnsSourceEnum dnsSource, bool useInbound, string dkimSelector, string dkimRecord, string dkimPreviousSelector, string returnPathRecord, string spfRecord, string dmarcRecord, List<string> lastCheckErrors, string? dkimPreviousRetireAt = default, string? verifiedAt = default, string? lastCheckAt = default)
         {
             Id = id;
             Name = name;
@@ -56,11 +59,14 @@ namespace PidginHost.Sdk.Model
             UseInbound = useInbound;
             DkimSelector = dkimSelector;
             DkimRecord = dkimRecord;
+            DkimPreviousSelector = dkimPreviousSelector;
+            ReturnPathRecord = returnPathRecord;
             SpfRecord = spfRecord;
             DmarcRecord = dmarcRecord;
+            LastCheckErrors = lastCheckErrors;
+            DkimPreviousRetireAt = dkimPreviousRetireAt;
             VerifiedAt = verifiedAt;
             LastCheckAt = lastCheckAt;
-            LastCheckErrors = lastCheckErrors;
             OnCreated();
         }
 
@@ -103,22 +109,50 @@ namespace PidginHost.Sdk.Model
         public string DkimSelector { get; }
 
         /// <summary>
-        /// Gets or Sets DkimRecord
+        /// Required. TXT value for &lt;dkim_selector&gt;._domainkey.&lt;name&gt;.
         /// </summary>
+        /// <value>Required. TXT value for &lt;dkim_selector&gt;._domainkey.&lt;name&gt;.</value>
         [JsonPropertyName("dkim_record")]
         public string DkimRecord { get; }
 
         /// <summary>
-        /// Gets or Sets SpfRecord
+        /// Gets or Sets DkimPreviousSelector
         /// </summary>
+        [JsonPropertyName("dkim_previous_selector")]
+        public string DkimPreviousSelector { get; }
+
+        /// <summary>
+        /// Required. CNAME target for psrp.&lt;name&gt;.
+        /// </summary>
+        /// <value>Required. CNAME target for psrp.&lt;name&gt;.</value>
+        [JsonPropertyName("return_path_record")]
+        public string ReturnPathRecord { get; }
+
+        /// <summary>
+        /// Always empty. Keep your own SPF record as it is.
+        /// </summary>
+        /// <value>Always empty. Keep your own SPF record as it is.</value>
         [JsonPropertyName("spf_record")]
         public string SpfRecord { get; }
 
         /// <summary>
-        /// Gets or Sets DmarcRecord
+        /// Optional. TXT value for _dmarc.&lt;name&gt; if neither it nor a parent domain has a DMARC policy.
         /// </summary>
+        /// <value>Optional. TXT value for _dmarc.&lt;name&gt; if neither it nor a parent domain has a DMARC policy.</value>
         [JsonPropertyName("dmarc_record")]
         public string DmarcRecord { get; }
+
+        /// <summary>
+        /// Gets or Sets LastCheckErrors
+        /// </summary>
+        [JsonPropertyName("last_check_errors")]
+        public List<string> LastCheckErrors { get; }
+
+        /// <summary>
+        /// Gets or Sets DkimPreviousRetireAt
+        /// </summary>
+        [JsonPropertyName("dkim_previous_retire_at")]
+        public string? DkimPreviousRetireAt { get; }
 
         /// <summary>
         /// Gets or Sets VerifiedAt
@@ -131,12 +165,6 @@ namespace PidginHost.Sdk.Model
         /// </summary>
         [JsonPropertyName("last_check_at")]
         public string? LastCheckAt { get; }
-
-        /// <summary>
-        /// Gets or Sets LastCheckErrors
-        /// </summary>
-        [JsonPropertyName("last_check_errors")]
-        public Object? LastCheckErrors { get; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -153,11 +181,14 @@ namespace PidginHost.Sdk.Model
             sb.Append("  UseInbound: ").Append(UseInbound).Append("\n");
             sb.Append("  DkimSelector: ").Append(DkimSelector).Append("\n");
             sb.Append("  DkimRecord: ").Append(DkimRecord).Append("\n");
+            sb.Append("  DkimPreviousSelector: ").Append(DkimPreviousSelector).Append("\n");
+            sb.Append("  ReturnPathRecord: ").Append(ReturnPathRecord).Append("\n");
             sb.Append("  SpfRecord: ").Append(SpfRecord).Append("\n");
             sb.Append("  DmarcRecord: ").Append(DmarcRecord).Append("\n");
+            sb.Append("  LastCheckErrors: ").Append(LastCheckErrors).Append("\n");
+            sb.Append("  DkimPreviousRetireAt: ").Append(DkimPreviousRetireAt).Append("\n");
             sb.Append("  VerifiedAt: ").Append(VerifiedAt).Append("\n");
             sb.Append("  LastCheckAt: ").Append(LastCheckAt).Append("\n");
-            sb.Append("  LastCheckErrors: ").Append(LastCheckErrors).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -212,11 +243,14 @@ namespace PidginHost.Sdk.Model
             Option<bool?> useInbound = default;
             Option<string?> dkimSelector = default;
             Option<string?> dkimRecord = default;
+            Option<string?> dkimPreviousSelector = default;
+            Option<string?> returnPathRecord = default;
             Option<string?> spfRecord = default;
             Option<string?> dmarcRecord = default;
+            Option<List<string>?> lastCheckErrors = default;
+            Option<string?> dkimPreviousRetireAt = default;
             Option<string?> verifiedAt = default;
             Option<string?> lastCheckAt = default;
-            Option<Object?> lastCheckErrors = default;
 
             while (utf8JsonReader.Read())
             {
@@ -254,20 +288,29 @@ namespace PidginHost.Sdk.Model
                         case "dkim_record":
                             dkimRecord = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "dkim_previous_selector":
+                            dkimPreviousSelector = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "return_path_record":
+                            returnPathRecord = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "spf_record":
                             spfRecord = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "dmarc_record":
                             dmarcRecord = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "last_check_errors":
+                            lastCheckErrors = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "dkim_previous_retire_at":
+                            dkimPreviousRetireAt = new Option<string?>(utf8JsonReader.GetString());
+                            break;
                         case "verified_at":
                             verifiedAt = new Option<string?>(utf8JsonReader.GetString());
                             break;
                         case "last_check_at":
                             lastCheckAt = new Option<string?>(utf8JsonReader.GetString());
-                            break;
-                        case "last_check_errors":
-                            lastCheckErrors = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         default:
                             break;
@@ -296,20 +339,29 @@ namespace PidginHost.Sdk.Model
             if (!dkimRecord.IsSet)
                 throw new JsonException("Property is required for class SendingDomain: dkim_record.");
 
+            if (!dkimPreviousSelector.IsSet)
+                throw new JsonException("Property is required for class SendingDomain: dkim_previous_selector.");
+
+            if (!returnPathRecord.IsSet)
+                throw new JsonException("Property is required for class SendingDomain: return_path_record.");
+
             if (!spfRecord.IsSet)
                 throw new JsonException("Property is required for class SendingDomain: spf_record.");
 
             if (!dmarcRecord.IsSet)
                 throw new JsonException("Property is required for class SendingDomain: dmarc_record.");
 
+            if (!lastCheckErrors.IsSet)
+                throw new JsonException("Property is required for class SendingDomain: last_check_errors.");
+
+            if (!dkimPreviousRetireAt.IsSet)
+                throw new JsonException("Property is required for class SendingDomain: dkim_previous_retire_at.");
+
             if (!verifiedAt.IsSet)
                 throw new JsonException("Property is required for class SendingDomain: verified_at.");
 
             if (!lastCheckAt.IsSet)
                 throw new JsonException("Property is required for class SendingDomain: last_check_at.");
-
-            if (!lastCheckErrors.IsSet)
-                throw new JsonException("Property is required for class SendingDomain: last_check_errors.");
 
             if (id.IsSet && id.Value == null)
                 throw new JsonException("Property is not nullable for class SendingDomain: id.");
@@ -332,13 +384,22 @@ namespace PidginHost.Sdk.Model
             if (dkimRecord.IsSet && dkimRecord.Value == null)
                 throw new JsonException("Property is not nullable for class SendingDomain: dkim_record.");
 
+            if (dkimPreviousSelector.IsSet && dkimPreviousSelector.Value == null)
+                throw new JsonException("Property is not nullable for class SendingDomain: dkim_previous_selector.");
+
+            if (returnPathRecord.IsSet && returnPathRecord.Value == null)
+                throw new JsonException("Property is not nullable for class SendingDomain: return_path_record.");
+
             if (spfRecord.IsSet && spfRecord.Value == null)
                 throw new JsonException("Property is not nullable for class SendingDomain: spf_record.");
 
             if (dmarcRecord.IsSet && dmarcRecord.Value == null)
                 throw new JsonException("Property is not nullable for class SendingDomain: dmarc_record.");
 
-            return new SendingDomain(id.Value!.Value!, name.Value!, status.Value!.Value!, dnsSource.Value!.Value!, useInbound.Value!.Value!, dkimSelector.Value!, dkimRecord.Value!, spfRecord.Value!, dmarcRecord.Value!, verifiedAt.Value!, lastCheckAt.Value!, lastCheckErrors.Value!);
+            if (lastCheckErrors.IsSet && lastCheckErrors.Value == null)
+                throw new JsonException("Property is not nullable for class SendingDomain: last_check_errors.");
+
+            return new SendingDomain(id.Value!.Value!, name.Value!, status.Value!.Value!, dnsSource.Value!.Value!, useInbound.Value!.Value!, dkimSelector.Value!, dkimRecord.Value!, dkimPreviousSelector.Value!, returnPathRecord.Value!, spfRecord.Value!, dmarcRecord.Value!, lastCheckErrors.Value!, dkimPreviousRetireAt.Value!, verifiedAt.Value!, lastCheckAt.Value!);
         }
 
         /// <summary>
@@ -379,9 +440,20 @@ namespace PidginHost.Sdk.Model
 
             writer.WriteString("dkim_record", sendingDomain.DkimRecord);
 
+            writer.WriteString("dkim_previous_selector", sendingDomain.DkimPreviousSelector);
+
+            writer.WriteString("return_path_record", sendingDomain.ReturnPathRecord);
+
             writer.WriteString("spf_record", sendingDomain.SpfRecord);
 
             writer.WriteString("dmarc_record", sendingDomain.DmarcRecord);
+
+            writer.WritePropertyName("last_check_errors");
+            JsonSerializer.Serialize(writer, sendingDomain.LastCheckErrors, jsonSerializerOptions);
+            if (sendingDomain.DkimPreviousRetireAt != null)
+                writer.WriteString("dkim_previous_retire_at", sendingDomain.DkimPreviousRetireAt);
+            else
+                writer.WriteNull("dkim_previous_retire_at");
 
             if (sendingDomain.VerifiedAt != null)
                 writer.WriteString("verified_at", sendingDomain.VerifiedAt);
@@ -392,14 +464,6 @@ namespace PidginHost.Sdk.Model
                 writer.WriteString("last_check_at", sendingDomain.LastCheckAt);
             else
                 writer.WriteNull("last_check_at");
-
-            if (sendingDomain.LastCheckErrors != null)
-            {
-                writer.WritePropertyName("last_check_errors");
-                JsonSerializer.Serialize(writer, sendingDomain.LastCheckErrors, jsonSerializerOptions);
-            }
-            else
-                writer.WriteNull("last_check_errors");
         }
     }
 }

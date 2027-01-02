@@ -5,6 +5,60 @@ All notable changes to the PidginHost C#/.NET SDK are documented here.
 This SDK is auto-generated from the [PidginHost API schema](https://www.pidginhost.com/api/schema/).
 Version bumps reflect schema changes, not hand-written code changes.
 
+## v0.24.0
+
+### Added
+
+- `CloudBucketsRetryProvisionCreateAsync` starts the creation of a failed
+  bucket again.
+- `FreednsDnsAddDomainCreateAsync`, `FreednsDnsExternalDomainsListAsync` and
+  `FreednsDnsRemoveDomainCreateAsync` manage DNS for domains registered
+  elsewhere.
+- `EmailDomainsDestroyAsync` deletes a sending domain.
+- `EmailServicesMessagesRetrieveAsync` filters by `recipient`, and each
+  message shows its recipient and the reason of a failure.
+- `EmailSendResponse` has `Messages`, the result for each recipient. Its
+  status is `partial` when some were refused.
+- HTTP 503 responses when sending email can include a result for each
+  recipient.
+- Sending domains show the previous DKIM selector and when you can remove
+  its DNS record.
+
+### Changed
+
+- **Breaking.** The success response from `EmailMessagesRetrieveAsync` now
+  exposes `EmailMessageDetail` through `Ok()`.
+- **Breaking.** `EmailServicesMessagesRetrieveAsync` takes `recipient` before
+  `cancellationToken`.
+- **Breaking.** The `EmailSendResponse` and `EmailMessageSummary` constructors
+  take the new required fields.
+- **Breaking.** Email send results require `Messages` and a string
+  `MessageId` identifying the first recipient's message.
+- **Breaking.** Message summaries require `Recipient` and `Reason`, and
+  `Status` must be a value from `EmailMessageStatusEnum`.
+- **Breaking.** Sending domains require `DkimPreviousSelector`,
+  `ReturnPathRecord` and a nullable `DkimPreviousRetireAt`.
+- **Breaking.** Sending domain checks now report `LastCheckErrors` as a list
+  of strings.
+- **Breaking.** Saved inbound routes are read-only and no longer have a
+  public constructor.
+- **Breaking.** `WebhookUrl`, `ForwardTo` and `Active` on saved inbound routes
+  are no longer optional.
+- **Breaking.** Attachment validation now limits the length of names and
+  content types.
+- Publish the required return-path CNAME using `ReturnPathRecord` and leave
+  your SPF record unchanged.
+
+### Removed
+
+- **Breaking.** You can still read saved inbound routes, but the SDK no longer
+  includes `EmailDomainsInboundRoutesCreateAsync`,
+  `EmailInboundRoutesCreateAsync`, `EmailInboundRoutesPartialUpdateAsync`,
+  `EmailInboundRoutesDestroyAsync` or `EmailDomainsToggleInboundCreateAsync`.
+- **Breaking.** The dedicated sending IP calls
+  `EmailServicesDedicatedIpCreateAsync` and
+  `EmailServicesDedicatedIpDestroyAsync` are gone.
+
 ## v0.23.0
 
 ### Added

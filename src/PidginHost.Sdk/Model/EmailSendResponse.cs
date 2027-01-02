@@ -34,25 +34,35 @@ namespace PidginHost.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="EmailSendResponse" /> class.
         /// </summary>
+        /// <param name="messageId">Id of the message to the first recipient.</param>
         /// <param name="queuedAt">queuedAt</param>
-        /// <param name="status">status</param>
-        /// <param name="messageId">messageId</param>
+        /// <param name="status">Partial means that some recipients were refused. See messages.  * &#x60;queued&#x60; - queued * &#x60;partial&#x60; - partial</param>
+        /// <param name="messages">messages</param>
         [JsonConstructor]
-        public EmailSendResponse(string queuedAt, EmailSendResponseStatusEnum status, Object? messageId = default)
+        public EmailSendResponse(string messageId, string queuedAt, EmailSendResponseStatusEnum status, List<SentMessage> messages)
         {
+            MessageId = messageId;
             QueuedAt = queuedAt;
             Status = status;
-            MessageId = messageId;
+            Messages = messages;
             OnCreated();
         }
 
         partial void OnCreated();
 
         /// <summary>
-        /// Gets or Sets Status
+        /// Partial means that some recipients were refused. See messages.  * &#x60;queued&#x60; - queued * &#x60;partial&#x60; - partial
         /// </summary>
+        /// <value>Partial means that some recipients were refused. See messages.  * &#x60;queued&#x60; - queued * &#x60;partial&#x60; - partial</value>
         [JsonPropertyName("status")]
         public EmailSendResponseStatusEnum Status { get; set; }
+
+        /// <summary>
+        /// Id of the message to the first recipient.
+        /// </summary>
+        /// <value>Id of the message to the first recipient.</value>
+        [JsonPropertyName("message_id")]
+        public string MessageId { get; set; }
 
         /// <summary>
         /// Gets or Sets QueuedAt
@@ -61,10 +71,10 @@ namespace PidginHost.Sdk.Model
         public string QueuedAt { get; set; }
 
         /// <summary>
-        /// Gets or Sets MessageId
+        /// Gets or Sets Messages
         /// </summary>
-        [JsonPropertyName("message_id")]
-        public Object? MessageId { get; set; }
+        [JsonPropertyName("messages")]
+        public List<SentMessage> Messages { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -74,9 +84,10 @@ namespace PidginHost.Sdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class EmailSendResponse {\n");
+            sb.Append("  MessageId: ").Append(MessageId).Append("\n");
             sb.Append("  QueuedAt: ").Append(QueuedAt).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
-            sb.Append("  MessageId: ").Append(MessageId).Append("\n");
+            sb.Append("  Messages: ").Append(Messages).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -124,9 +135,10 @@ namespace PidginHost.Sdk.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<string?> messageId = default;
             Option<string?> queuedAt = default;
             Option<EmailSendResponseStatusEnum?> status = default;
-            Option<Object?> messageId = default;
+            Option<List<SentMessage>?> messages = default;
 
             while (utf8JsonReader.Read())
             {
@@ -143,14 +155,17 @@ namespace PidginHost.Sdk.Model
 
                     switch (localVarJsonPropertyName)
                     {
+                        case "message_id":
+                            messageId = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "queued_at":
                             queuedAt = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "status":
                             status = new Option<EmailSendResponseStatusEnum?>(JsonSerializer.Deserialize<EmailSendResponseStatusEnum?>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
-                        case "message_id":
-                            messageId = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
+                        case "messages":
+                            messages = new Option<List<SentMessage>?>(JsonSerializer.Deserialize<List<SentMessage>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         default:
                             break;
@@ -158,14 +173,20 @@ namespace PidginHost.Sdk.Model
                 }
             }
 
+            if (!messageId.IsSet)
+                throw new JsonException("Property is required for class EmailSendResponse: message_id.");
+
             if (!queuedAt.IsSet)
                 throw new JsonException("Property is required for class EmailSendResponse: queued_at.");
 
             if (!status.IsSet)
                 throw new JsonException("Property is required for class EmailSendResponse: status.");
 
-            if (!messageId.IsSet)
-                throw new JsonException("Property is required for class EmailSendResponse: message_id.");
+            if (!messages.IsSet)
+                throw new JsonException("Property is required for class EmailSendResponse: messages.");
+
+            if (messageId.IsSet && messageId.Value == null)
+                throw new JsonException("Property is not nullable for class EmailSendResponse: message_id.");
 
             if (queuedAt.IsSet && queuedAt.Value == null)
                 throw new JsonException("Property is not nullable for class EmailSendResponse: queued_at.");
@@ -173,7 +194,10 @@ namespace PidginHost.Sdk.Model
             if (status.IsSet && status.Value == null)
                 throw new JsonException("Property is not nullable for class EmailSendResponse: status.");
 
-            return new EmailSendResponse(queuedAt.Value!, status.Value!.Value!, messageId.Value!);
+            if (messages.IsSet && messages.Value == null)
+                throw new JsonException("Property is not nullable for class EmailSendResponse: messages.");
+
+            return new EmailSendResponse(messageId.Value!, queuedAt.Value!, status.Value!.Value!, messages.Value!);
         }
 
         /// <summary>
@@ -198,18 +222,15 @@ namespace PidginHost.Sdk.Model
         /// <param name="jsonSerializerOptions"></param>
         public void WriteProperties(Utf8JsonWriter writer, EmailSendResponse emailSendResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            writer.WriteString("message_id", emailSendResponse.MessageId);
+
             writer.WriteString("queued_at", emailSendResponse.QueuedAt);
 
             var statusRawValue = EmailSendResponseStatusEnumValueConverter.ToJsonValue(emailSendResponse.Status);
             writer.WriteString("status", statusRawValue);
 
-            if (emailSendResponse.MessageId != null)
-            {
-                writer.WritePropertyName("message_id");
-                JsonSerializer.Serialize(writer, emailSendResponse.MessageId, jsonSerializerOptions);
-            }
-            else
-                writer.WriteNull("message_id");
+            writer.WritePropertyName("messages");
+            JsonSerializer.Serialize(writer, emailSendResponse.Messages, jsonSerializerOptions);
         }
     }
 }

@@ -1,13 +1,10 @@
-# PidginHost.Sdk.Model.InboundRouteCreateRequest
+# PidginHost.Sdk.Model.RemoveExternalDomainResponse
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Pattern** | **string** |  | 
-**Mode** | **ModeEnum** |  | 
-**WebhookUrl** | **string** |  | [optional] 
-**ForwardTo** | **string** |  | [optional] 
+**Message** | **string** |  | 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)
 

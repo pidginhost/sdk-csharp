@@ -27,35 +27,28 @@ using PidginHost.Sdk.Client;
 namespace PidginHost.Sdk.Model
 {
     /// <summary>
-    /// ToggleInboundRequest
+    /// RemoveExternalDomainResponse
     /// </summary>
-    public partial class ToggleInboundRequest : IValidatableObject
+    public partial class RemoveExternalDomainResponse : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ToggleInboundRequest" /> class.
+        /// Initializes a new instance of the <see cref="RemoveExternalDomainResponse" /> class.
         /// </summary>
-        /// <param name="enable">enable</param>
+        /// <param name="message">message</param>
         [JsonConstructor]
-        public ToggleInboundRequest(Option<bool?> enable = default)
+        public RemoveExternalDomainResponse(string message)
         {
-            EnableOption = enable;
+            Message = message;
             OnCreated();
         }
 
         partial void OnCreated();
 
         /// <summary>
-        /// Used to track the state of Enable
+        /// Gets or Sets Message
         /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<bool?> EnableOption { get; private set; }
-
-        /// <summary>
-        /// Gets or Sets Enable
-        /// </summary>
-        [JsonPropertyName("enable")]
-        public bool? Enable { get { return this.EnableOption.Value; } set { this.EnableOption = new(value); } }
+        [JsonPropertyName("message")]
+        public string Message { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -64,8 +57,8 @@ namespace PidginHost.Sdk.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class ToggleInboundRequest {\n");
-            sb.Append("  Enable: ").Append(Enable).Append("\n");
+            sb.Append("class RemoveExternalDomainResponse {\n");
+            sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -82,29 +75,29 @@ namespace PidginHost.Sdk.Model
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="ToggleInboundRequest" />
+    /// A Json converter for type <see cref="RemoveExternalDomainResponse" />
     /// </summary>
-    public partial class ToggleInboundRequestJsonConverter : JsonConverter<ToggleInboundRequest>
+    public partial class RemoveExternalDomainResponseJsonConverter : JsonConverter<RemoveExternalDomainResponse>
     {
         partial void OnCreated();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ToggleInboundRequestJsonConverter" /> class.
+        /// Initializes a new instance of the <see cref="RemoveExternalDomainResponseJsonConverter" /> class.
         /// </summary>
-        public ToggleInboundRequestJsonConverter()
+        public RemoveExternalDomainResponseJsonConverter()
         {
             OnCreated();
         }
 
         /// <summary>
-        /// Deserializes json to <see cref="ToggleInboundRequest" />
+        /// Deserializes json to <see cref="RemoveExternalDomainResponse" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override ToggleInboundRequest Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override RemoveExternalDomainResponse Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -113,7 +106,7 @@ namespace PidginHost.Sdk.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<bool?> enable = default;
+            Option<string?> message = default;
 
             while (utf8JsonReader.Read())
             {
@@ -130,8 +123,8 @@ namespace PidginHost.Sdk.Model
 
                     switch (localVarJsonPropertyName)
                     {
-                        case "enable":
-                            enable = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                        case "message":
+                            message = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         default:
                             break;
@@ -139,39 +132,38 @@ namespace PidginHost.Sdk.Model
                 }
             }
 
-            if (enable.IsSet && enable.Value == null)
-                throw new JsonException("Property is not nullable for class ToggleInboundRequest: enable.");
+            if (!message.IsSet)
+                throw new JsonException("Property is required for class RemoveExternalDomainResponse: message.");
 
-            return new ToggleInboundRequest(enable);
+            if (message.IsSet && message.Value == null)
+                throw new JsonException("Property is not nullable for class RemoveExternalDomainResponse: message.");
+
+            return new RemoveExternalDomainResponse(message.Value!);
         }
 
         /// <summary>
-        /// Serializes a <see cref="ToggleInboundRequest" />
+        /// Serializes a <see cref="RemoveExternalDomainResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="toggleInboundRequest"></param>
+        /// <param name="removeExternalDomainResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public override void Write(Utf8JsonWriter writer, ToggleInboundRequest toggleInboundRequest, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, RemoveExternalDomainResponse removeExternalDomainResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, toggleInboundRequest, jsonSerializerOptions);
+            WriteProperties(writer, removeExternalDomainResponse, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="ToggleInboundRequest" />
+        /// Serializes the properties of <see cref="RemoveExternalDomainResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="toggleInboundRequest"></param>
+        /// <param name="removeExternalDomainResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        public void WriteProperties(Utf8JsonWriter writer, ToggleInboundRequest toggleInboundRequest, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, RemoveExternalDomainResponse removeExternalDomainResponse, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (toggleInboundRequest.EnableOption.IsSet && toggleInboundRequest.Enable == null)
-                throw new JsonException("Cannot write null property ToggleInboundRequest.Enable to non-nullable JSON property 'enable'.");
-
-            if (toggleInboundRequest.EnableOption.IsSet)
-                writer.WriteBoolean("enable", toggleInboundRequest.EnableOption.Value!.Value);
+            writer.WriteString("message", removeExternalDomainResponse.Message);
         }
     }
 }

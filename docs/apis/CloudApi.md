@@ -12,6 +12,7 @@ All URIs are relative to *https://www.pidginhost.com*
 | [**CloudBucketsList**](CloudApi.md#cloudbucketslist) | **GET** /api/cloud/buckets/ |  |
 | [**CloudBucketsResizeCreate**](CloudApi.md#cloudbucketsresizecreate) | **POST** /api/cloud/buckets/{id}/resize/ |  |
 | [**CloudBucketsRetrieve**](CloudApi.md#cloudbucketsretrieve) | **GET** /api/cloud/buckets/{id}/ |  |
+| [**CloudBucketsRetryProvisionCreate**](CloudApi.md#cloudbucketsretryprovisioncreate) | **POST** /api/cloud/buckets/{id}/retry-provision/ |  |
 | [**CloudBucketsVisibilityCreate**](CloudApi.md#cloudbucketsvisibilitycreate) | **POST** /api/cloud/buckets/{id}/visibility/ |  |
 | [**CloudFirewallRulesSetCreate**](CloudApi.md#cloudfirewallrulessetcreate) | **POST** /api/cloud/firewall-rules-set/ |  |
 | [**CloudFirewallRulesSetDestroy**](CloudApi.md#cloudfirewallrulessetdestroy) | **DELETE** /api/cloud/firewall-rules-set/{id}/ |  |
@@ -454,6 +455,42 @@ Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection wi
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="cloudbucketsretryprovisioncreate"></a>
+# **CloudBucketsRetryProvisionCreate**
+> Bucket CloudBucketsRetryProvisionCreate (int id)
+
+
+
+Retry a bucket that could not be created
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **id** | **int** | A unique integer value identifying this S3 bucket. |  |
+
+### Return type
+
+[**Bucket**](Bucket.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
